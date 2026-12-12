@@ -2471,6 +2471,60 @@ Thank You!`;
 
 <!-- EmailJS Library -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- =========================================
+     EMAILJS INTEGRATION
+     Configure these IDs from your EmailJS dashboard.
+========================================= -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+    // These are the values present in your supplied source.
+    // Verify the Service ID in EmailJS Dashboard before publishing.
+    const EMAILJS_PUBLIC_KEY = "M8FqBU-c25qolFTCL";
+    const EMAILJS_SERVICE_ID = "service_connect";
+    const EMAILJS_TEMPLATE_ID = "template_jibh4yi";
+
+    emailjs.init({
+        publicKey: EMAILJS_PUBLIC_KEY
+    });
+
+    async function sendEmail() {
+        const form = document.getElementById("enquiryForm");
+        const button = document.getElementById("emailButton");
+        const status = document.getElementById("emailStatus");
+
+        // Use browser validation before sending.
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        const originalButtonHTML = button.innerHTML;
+        button.disabled = true;
+        button.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Sending...';
+        status.textContent = "Sending your enquiry...";
+        status.style.color = "#aab8d0";
+
+        try {
+            const response = await emailjs.sendForm(
+                EMAILJS_SERVICE_ID,
+                EMAILJS_TEMPLATE_ID,
+                form
+            );
+
+            console.log("EmailJS success:", response.status, response.text);
+            status.textContent = "✓ Your enquiry has been sent successfully. Thank you for contacting KRIYASH Technologies!";
+            status.style.color = "#22c55e";
+            form.reset();
+        } catch (error) {
+            console.error("EmailJS sending error:", error);
+            status.textContent = "✕ Email could not be sent. Please check your internet connection and EmailJS Service ID, Template ID, and template variables, then try again.";
+            status.style.color = "#ef4444";
+        } finally {
+            button.disabled = false;
+            button.innerHTML = originalButtonHTML;
+        }
+    }
+</script>
 
 <script>
   // Initialize EmailJS
@@ -2520,6 +2574,9 @@ Thank You!`;
   });
 </script>
 
+
+</body>
+</html>
 
 </body>
 </html>
