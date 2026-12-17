@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kriyashtechnologies.netlify.app/sitemap.xml
