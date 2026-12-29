@@ -1,649 +1,160 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- =========================================================
-       KRIYASH TECHNOLOGIES - SINGLE PAGE WEBSITE
-       File: index.html
-       Framework: Bootstrap 5.3.3 + Bootstrap Icons
-       ========================================================= -->
-
-  <!-- Basic page information and responsive viewport -->
+  <!-- KRIYASH TECHNOLOGIES | Single-page responsive website -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="KRIYASH Technologies offers practical IT training, programming courses, school coding classes and software development services. Learn, Code and Build your future.">
   <meta name="keywords" content="KRIYASH Technologies, IT Training, Java Course, Python Course, C Programming, Web Development, Online Coding Classes">
   <meta name="author" content="KRIYASH Technologies">
   <meta name="theme-color" content="#071426">
-
   <title>KRIYASH TECHNOLOGIES | Learn • Code • Build</title>
 
-  <!-- Bootstrap CSS: responsive grid, navbar, cards, forms and modal -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Bootstrap Icons: icons used throughout the website -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-  <!-- Google Fonts -->
+  <!-- External libraries -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="icon" href="icon.png">
   <style>
-    /* =========================================================
-       1. GLOBAL THEME VARIABLES
-       Change these values to customize the website colors.
-       ========================================================= */
     :root {
-      --navy: #071426;
-      --navy-light: #0c1d35;
-      --panel: #102541;
-      --panel-light: #142e50;
-      --blue: #3b82f6;
-      --cyan: #38bdf8;
-      --gold: #f5c76a;
-      --white: #f8fafc;
-      --muted: #a9b8ca;
-      --border: rgba(255,255,255,.10);
-      --shadow: 0 18px 50px rgba(0,0,0,.25);
-      --radius: 20px;
+      --navy:#071426; --navy2:#091a30; --panel:#102541; --panel2:#142e50;
+      --blue:#3b82f6; --cyan:#38bdf8; --gold:#f5c76a; --white:#f8fafc;
+      --muted:#a9b8ca; --border:rgba(255,255,255,.11);
+      --shadow:0 18px 50px rgba(0,0,0,.25); --radius:20px;
     }
-
-    /* Basic reset and smooth scrolling */
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      margin: 0;
-      background: var(--navy);
-      color: var(--white);
-      font-family: "DM Sans", sans-serif;
-      overflow-x: hidden;
-    }
-    h1, h2, h3, h4, h5, .navbar-brand {
-      font-family: "Outfit", sans-serif;
-    }
-    a { text-decoration: none; }
-    section { padding: 96px 0; position: relative; }
-    .text-muted-custom { color: var(--muted) !important; }
-    .section-kicker {
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 2.5px;
-      font-size: .78rem;
-      font-weight: 700;
-    }
-    .section-title {
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.12;
-      margin: 12px 0 16px;
-    }
-    .section-description {
-      color: var(--muted);
-      max-width: 680px;
-      line-height: 1.8;
-    }
-    .gradient-text {
-      background: linear-gradient(90deg, #fff, var(--cyan), var(--gold));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .btn-brand {
-      background: linear-gradient(135deg, var(--blue), #2563eb);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 999px;
-      padding: 13px 23px;
-      font-weight: 700;
-      box-shadow: 0 10px 28px rgba(37,99,235,.25);
-      transition: .25s ease;
-    }
-    .btn-brand:hover {
-      color: #fff;
-      transform: translateY(-3px);
-      box-shadow: 0 15px 34px rgba(37,99,235,.38);
-    }
-    .btn-outline-brand {
-      color: #fff;
-      border: 1px solid rgba(255,255,255,.28);
-      border-radius: 999px;
-      padding: 12px 22px;
-      font-weight: 700;
-      transition: .25s ease;
-    }
-    .btn-outline-brand:hover {
-      color: var(--gold);
-      border-color: var(--gold);
-      background: rgba(245,199,106,.08);
-      transform: translateY(-2px);
-    }
-
-    /* =========================================================
-       2. NAVBAR
-       Sticky navbar with active-section highlighting.
-       ========================================================= */
-    .navbar {
-      background: rgba(7,20,38,.88);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      transition: .3s ease;
-    }
-    .navbar.scrolled { box-shadow: 0 10px 35px rgba(0,0,0,.25); }
-    .navbar-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #fff !important;
-      font-weight: 800;
-      letter-spacing: .5px;
-    }
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      border-radius: 12px;
-      background: rgba(255,255,255,.06);
-    }
-    .brand-fallback {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--blue), var(--gold));
-      color: #061326;
-      font-weight: 900;
-    }
-    .navbar-nav .nav-link {
-      color: #c7d3e2;
-      font-size: .91rem;
-      font-weight: 600;
-      margin: 0 3px;
-      position: relative;
-      transition: .2s ease;
-    }
-    .navbar-nav .nav-link::after {
-      content: "";
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 3px;
-      height: 2px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transition: .25s ease;
-    }
-    .navbar-nav .nav-link:hover,
-    .navbar-nav .nav-link.active { color: #fff; }
-    .navbar-nav .nav-link:hover::after,
-    .navbar-nav .nav-link.active::after { transform: scaleX(1); }
-    .navbar-toggler { border-color: var(--border); }
-    .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(56,189,248,.2); }
-    .navbar-toggler-icon { filter: invert(1); }
-
-    /* =========================================================
-       3. HERO SECTION
-       Main first impression area.
-       ========================================================= */
-    .hero {
-      min-height: 100vh;
-      padding: 145px 0 80px;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 80% 25%, rgba(59,130,246,.20), transparent 32%),
-        radial-gradient(circle at 12% 80%, rgba(56,189,248,.10), transparent 30%),
-        linear-gradient(135deg, #071426, #0a1c34 60%, #08172a);
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 520px;
-      height: 520px;
-      right: -170px;
-      top: 100px;
-      border: 1px solid rgba(56,189,248,.13);
-      border-radius: 50%;
-      box-shadow: 0 0 0 45px rgba(56,189,248,.025), 0 0 0 90px rgba(56,189,248,.02);
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border: 1px solid rgba(245,199,106,.28);
-      border-radius: 999px;
-      color: var(--gold);
-      background: rgba(245,199,106,.07);
-      font-size: .83rem;
-      font-weight: 700;
-    }
-    .hero h1 {
-      font-size: clamp(2.8rem, 6vw, 5.2rem);
-      line-height: 1.02;
-      font-weight: 800;
-      margin: 22px 0;
-      letter-spacing: -1.5px;
-    }
-    .hero-copy {
-      max-width: 620px;
-      color: #b8c7d9;
-      font-size: 1.08rem;
-      line-height: 1.85;
-    }
-    .hero-visual {
-      min-height: 440px;
-      display: grid;
-      place-items: center;
-      position: relative;
-    }
-    .hero-orbit {
-      width: min(390px, 85vw);
-      aspect-ratio: 1;
-      border: 1px solid rgba(56,189,248,.25);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 70px rgba(59,130,246,.12), inset 0 0 70px rgba(59,130,246,.08);
-      animation: float 6s ease-in-out infinite;
-    }
-    .hero-core {
-      width: 68%;
-      aspect-ratio: 1;
-      border-radius: 32%;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      background: linear-gradient(145deg, rgba(59,130,246,.28), rgba(20,46,80,.9));
-      border: 1px solid rgba(255,255,255,.18);
-      box-shadow: 18px 22px 50px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.2);
-      transform: rotate(-7deg);
-    }
-    .hero-core-inner { transform: rotate(7deg); }
-    .hero-core i { font-size: 4.5rem; color: var(--gold); }
-    .hero-core strong { display: block; font-size: 1.4rem; margin-top: 12px; }
-    .floating-chip {
-      position: absolute;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: rgba(16,37,65,.92);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      color: #e8f1fb;
-      font-weight: 700;
-      animation: float 5s ease-in-out infinite;
-    }
-    .chip-one { top: 12%; left: 0; }
-    .chip-two { right: -2%; top: 34%; animation-delay: 1s; }
-    .chip-three { left: 5%; bottom: 10%; animation-delay: 2s; }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-13px); } }
-
-    /* Small achievement counters */
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 28px;
-      margin-top: 38px;
-    }
-    .hero-stat strong { display: block; color: #fff; font: 800 1.55rem "Outfit"; }
-    .hero-stat span { color: var(--muted); font-size: .85rem; }
-
-    /* =========================================================
-       4. COMMON CARDS AND HOVER EFFECTS
-       Shared card design for courses, services and features.
-       ========================================================= */
-    .surface-card {
-      height: 100%;
-      background: linear-gradient(145deg, rgba(20,46,80,.92), rgba(12,29,53,.96));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 10px 35px rgba(0,0,0,.12);
-      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-      overflow: hidden;
-    }
-    .surface-card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(56,189,248,.45);
-      box-shadow: 0 22px 48px rgba(0,0,0,.25);
-    }
-    .icon-box {
-      width: 56px;
-      height: 56px;
-      display: grid;
-      place-items: center;
-      border-radius: 17px;
-      background: linear-gradient(135deg, rgba(59,130,246,.25), rgba(56,189,248,.12));
-      border: 1px solid rgba(56,189,248,.22);
-      color: var(--cyan);
-      font-size: 1.55rem;
-    }
-    .soft-tag {
-      display: inline-block;
-      color: var(--gold);
-      background: rgba(245,199,106,.08);
-      border: 1px solid rgba(245,199,106,.2);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: .75rem;
-      font-weight: 700;
-    }
-
-    /* =========================================================
-       5. ABOUT AND TRAINER
-       ========================================================= */
-    .about-section { background: #091a30; }
-    .about-visual {
-      min-height: 370px;
-      border-radius: 28px;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(56,189,248,.22), transparent 38%),
-        linear-gradient(145deg, #102b4c, #0b1b31);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .about-visual i { font-size: 8rem; color: rgba(245,199,106,.85); }
-    .about-visual::after {
-      content: "LEARN • CODE • BUILD";
-      position: absolute;
-      bottom: 25px;
-      color: rgba(255,255,255,.18);
-      font: 800 clamp(1rem, 3vw, 1.7rem) "Outfit";
-      letter-spacing: 3px;
-    }
-    .check-line { display: flex; gap: 12px; margin: 14px 0; color: #d9e5f2; }
-    .check-line i { color: var(--gold); font-size: 1.15rem; }
-    .trainer-photo {
-      width: 100%;
-      max-width: 360px;
-      height: 390px;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: 24px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    /* =========================================================
-       6. COURSE CARDS
-       Each course has a data-syllabus attribute that points to
-       its syllabus page. Change the paths if your files differ.
-       ========================================================= */
-    .course-image {
-      height: 175px;
-      width: 100%;
-      object-fit: cover;
-      background: #0c1d35;
-    }
-    .course-card-body { padding: 23px; }
-    .course-title { font-size: 1.25rem; font-weight: 800; }
-    .course-meta { color: var(--muted); font-size: .88rem; }
-    .course-card .btn { width: 100%; }
-    .filter-btn {
-      border: 1px solid var(--border);
-      color: #d6e2f0;
-      background: transparent;
-      border-radius: 999px;
-      padding: 9px 17px;
-      margin: 4px;
-      font-weight: 600;
-      transition: .2s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      color: #071426;
-      background: var(--gold);
-      border-color: var(--gold);
-    }
-
-    /* =========================================================
-       7. SCHOOL CODING AND SERVICES
-       ========================================================= */
-    .school-card { padding: 26px; }
-    .grade-number {
-      font: 800 2.3rem "Outfit";
-      color: var(--gold);
-    }
-    .service-card { padding: 28px; }
-    .service-card p { color: var(--muted); line-height: 1.7; }
-
-    /* =========================================================
-       8. HOW IT WORKS
-       ========================================================= */
-    .step-number {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--gold);
-      color: #071426;
-      font-weight: 900;
-      margin-bottom: 18px;
-    }
-
-    /* =========================================================
-       9. FAQ ACCORDION
-       ========================================================= */
-    .accordion-item {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: #fff;
-      border-radius: 14px !important;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-    .accordion-button {
-      background: var(--panel);
-      color: #fff;
-      font-weight: 700;
-      box-shadow: none !important;
-    }
-    .accordion-button:not(.collapsed) { background: var(--panel-light); color: var(--gold); }
-    .accordion-button::after { filter: invert(1); }
-    .accordion-body { color: var(--muted); line-height: 1.75; }
-
-    /* =========================================================
-       10. CONTACT AND FOOTER
-       ========================================================= */
-    .contact-section { background: #091a30; }
-    .contact-panel {
-      background: linear-gradient(145deg, #102b4c, #0c1d35);
-      border: 1px solid var(--border);
-      border-radius: 25px;
-      padding: clamp(24px, 5vw, 45px);
-    }
-    .contact-link {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      color: #e6eef8;
-      margin: 18px 0;
-    }
-    .contact-link i { color: var(--gold); font-size: 1.3rem; }
-    .form-control, .form-select {
-      background: rgba(3,13,27,.55);
-      border: 1px solid rgba(255,255,255,.16);
-      color: #fff;
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .form-control:focus, .form-select:focus {
-      background: rgba(3,13,27,.75);
-      color: #fff;
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 .2rem rgba(56,189,248,.12);
-    }
-    .form-control::placeholder { color: #8fa2b9; }
-    .form-select option { background: #102541; color: #fff; }
-    footer {
-      padding: 32px 0;
-      background: #061120;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .social-link {
-      width: 40px;
-      height: 40px;
-      display: inline-grid;
-      place-items: center;
-      color: #fff;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      margin-left: 7px;
-      transition: .2s;
-    }
-    .social-link:hover { color: var(--gold); border-color: var(--gold); transform: translateY(-3px); }
-
-    /* Floating WhatsApp and back-to-top controls */
-    .whatsapp-float {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 1030;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: #25d366;
-      color: #fff;
-      font-size: 1.8rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,.3);
-      transition: .2s;
-    }
-    .whatsapp-float:hover { color: #fff; transform: scale(1.08); }
-    .back-to-top {
-      position: fixed;
-      right: 28px;
-      bottom: 90px;
-      z-index: 1029;
-      display: none;
-      width: 42px;
-      height: 42px;
-      border: 0;
-      border-radius: 50%;
-      color: #071426;
-      background: var(--gold);
-      box-shadow: var(--shadow);
-    }
-
-    /* Scroll reveal animation: elements fade/slide into view */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* =========================================================
-       11. ENQUIRY / SYLLABUS GATE MODAL
-       The syllabus link is not opened directly. It is held in
-       pendingSyllabus until the visitor confirms the enquiry.
-       ========================================================= */
-    .modal-content {
-      color: #fff;
-      background: #0c2039;
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 22px;
-      box-shadow: var(--shadow);
-    }
-    .modal-header, .modal-footer { border-color: var(--border); }
-    .btn-close { filter: invert(1); }
-    .gate-step {
-      display: flex;
-      gap: 10px;
-      color: var(--muted);
-      font-size: .9rem;
-      margin: 10px 0;
-    }
-    .gate-step i { color: var(--gold); }
-
-    /* Mobile layout refinements */
-    @media (max-width: 991px) {
-      section { padding: 76px 0; }
-      .navbar-collapse {
-        background: #0b1c32;
-        border: 1px solid var(--border);
-        border-radius: 15px;
-        padding: 14px;
-        margin-top: 12px;
-      }
-      .hero { min-height: auto; padding-top: 125px; }
-      .hero-visual { min-height: 350px; margin-top: 20px; }
-      .chip-two { right: 0; }
-    }
-    @media (max-width: 575px) {
-      .hero h1 { font-size: 2.65rem; }
-      .hero-stats { gap: 18px; }
-      .hero-visual { min-height: 300px; }
-      .floating-chip { font-size: .78rem; padding: 9px 11px; }
-      .hero-core i { font-size: 3.3rem; }
-      .trainer-photo { height: 330px; }
-    }
-
-    /* Respect visitors who prefer reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-      .reveal { opacity: 1; transform: none; }
-    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--navy);color:var(--white);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    h1,h2,h3,h4,h5,.navbar-brand{font-family:"Outfit",sans-serif}
+    a{text-decoration:none}
+    section{padding:88px 0;position:relative}
+    .text-muted-custom{color:var(--muted)!important}
+    .section-kicker{color:var(--gold);text-transform:uppercase;letter-spacing:2.3px;font-size:.78rem;font-weight:700}
+    .section-title{font-size:clamp(2rem,4vw,3.15rem);font-weight:800;line-height:1.12;margin:12px 0 16px}
+    .section-description{color:var(--muted);max-width:680px;line-height:1.8}
+    .gradient-text{background:linear-gradient(90deg,#fff,var(--cyan),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .btn-brand{background:linear-gradient(135deg,var(--blue),#2563eb);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:12px 22px;font-weight:700;box-shadow:0 10px 28px rgba(37,99,235,.25);transition:.25s}
+    .btn-brand:hover{color:#fff;transform:translateY(-3px);box-shadow:0 15px 34px rgba(37,99,235,.38)}
+    .btn-outline-brand{color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:11px 21px;font-weight:700;transition:.25s}
+    .btn-outline-brand:hover{color:var(--gold);border-color:var(--gold);background:rgba(245,199,106,.08);transform:translateY(-2px)}
+    .navbar{background:rgba(7,20,38,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:.3s}
+    .navbar.scrolled{box-shadow:0 10px 35px rgba(0,0,0,.25)}
+    .navbar-brand{display:flex;align-items:center;gap:10px;color:#fff!important;font-weight:800;letter-spacing:.5px}
+    .brand-logo,.brand-fallback{width:42px;height:42px;border-radius:12px}
+    .brand-logo{object-fit:contain;background:rgba(255,255,255,.06)}
+    .brand-fallback{display:none;place-items:center;background:linear-gradient(135deg,var(--blue),var(--gold));color:#061326;font-weight:900}
+    .navbar-nav .nav-link{color:#c7d3e2;font-size:.9rem;font-weight:600;margin:0 3px;position:relative;transition:.2s}
+    .navbar-nav .nav-link:after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:2px;background:var(--gold);transform:scaleX(0);transition:.25s}
+    .navbar-nav .nav-link:hover,.navbar-nav .nav-link.active{color:#fff}
+    .navbar-nav .nav-link:hover:after,.navbar-nav .nav-link.active:after{transform:scaleX(1)}
+    .navbar-toggler{border-color:var(--border)} .navbar-toggler:focus{box-shadow:0 0 0 .2rem rgba(56,189,248,.2)} .navbar-toggler-icon{filter:invert(1)}
+    .hero{min-height:100vh;padding:145px 0 80px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(circle at 80% 25%,rgba(59,130,246,.2),transparent 32%),radial-gradient(circle at 12% 80%,rgba(56,189,248,.1),transparent 30%),linear-gradient(135deg,#071426,#0a1c34 60%,#08172a)}
+    .hero:before{content:"";position:absolute;width:520px;height:520px;right:-170px;top:100px;border:1px solid rgba(56,189,248,.13);border-radius:50%;box-shadow:0 0 0 45px rgba(56,189,248,.025),0 0 0 90px rgba(56,189,248,.02)}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(245,199,106,.28);border-radius:999px;color:var(--gold);background:rgba(245,199,106,.07);font-size:.83rem;font-weight:700}
+    .hero h1{font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.02;font-weight:800;margin:22px 0;letter-spacing:-1.5px}
+    .hero-copy{max-width:620px;color:#b8c7d9;font-size:1.08rem;line-height:1.85}
+    .hero-visual{min-height:420px;display:grid;place-items:center;position:relative}
+    .hero-orbit{width:min(380px,82vw);aspect-ratio:1;border:1px solid rgba(56,189,248,.25);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 70px rgba(59,130,246,.12),inset 0 0 70px rgba(59,130,246,.08);animation:float 6s ease-in-out infinite}
+    .hero-core{width:68%;aspect-ratio:1;border-radius:32%;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,rgba(59,130,246,.28),rgba(20,46,80,.9));border:1px solid rgba(255,255,255,.18);box-shadow:18px 22px 50px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.2);transform:rotate(-7deg)}
+    .hero-core-inner{transform:rotate(7deg)} .hero-core i{font-size:4.3rem;color:var(--gold)} .hero-core strong{display:block;font-size:1.25rem;margin-top:12px}
+    .floating-chip{position:absolute;padding:11px 15px;border-radius:14px;background:rgba(16,37,65,.95);border:1px solid var(--border);box-shadow:var(--shadow);color:#e8f1fb;font-weight:700;animation:float 5s ease-in-out infinite}
+    .chip-one{top:12%;left:0}.chip-two{right:-2%;top:34%;animation-delay:1s}.chip-three{left:5%;bottom:10%;animation-delay:2s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    .hero-stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:35px}
+    .hero-stat strong{display:block;color:#fff;font:800 1.5rem "Outfit"}.hero-stat span{color:var(--muted);font-size:.85rem}
+    .about-section,.contact-section{background:var(--navy2)}
+    .surface-card{height:100%;background:linear-gradient(145deg,rgba(20,46,80,.94),rgba(12,29,53,.98));border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 10px 35px rgba(0,0,0,.12);transition:transform .3s,border-color .3s,box-shadow .3s;overflow:hidden}
+    .surface-card:hover,.grade-card:hover{transform:translateY(-7px);border-color:rgba(56,189,248,.45);box-shadow:0 22px 48px rgba(0,0,0,.25)}
+    .icon-box{width:56px;height:56px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(135deg,rgba(59,130,246,.25),rgba(56,189,248,.12));border:1px solid rgba(56,189,248,.22);color:var(--cyan);font-size:1.55rem}
+    .soft-tag{display:inline-block;color:var(--gold);background:rgba(245,199,106,.08);border:1px solid rgba(245,199,106,.2);border-radius:999px;padding:5px 11px;font-size:.75rem;font-weight:700}
+    .about-visual{min-height:350px;border-radius:28px;background:radial-gradient(circle at 30% 25%,rgba(56,189,248,.22),transparent 38%),linear-gradient(145deg,#102b4c,#0b1b31);border:1px solid var(--border);display:grid;place-items:center;position:relative;overflow:hidden}
+    .about-visual i{font-size:8rem;color:rgba(245,199,106,.85)}
+    .about-visual:after{content:"LEARN • CODE • BUILD";position:absolute;bottom:25px;color:rgba(255,255,255,.18);font:800 clamp(1rem,3vw,1.7rem) "Outfit";letter-spacing:3px}
+    .check-line{display:flex;gap:12px;margin:14px 0;color:#d9e5f2}.check-line i{color:var(--gold);font-size:1.15rem}
+    .trainer-photo{width:100%;max-width:360px;height:390px;object-fit:cover;object-position:center top;border-radius:24px;border:1px solid var(--border);box-shadow:var(--shadow)}
+    .course-image{height:175px;width:100%;object-fit:cover;background:#0c1d35}
+    .course-card-body{padding:22px}.course-title{font-size:1.25rem;font-weight:800}.course-meta{color:var(--muted);font-size:.88rem}.course-card .btn{width:100%}
+    .filter-btn{border:1px solid var(--border);color:#d6e2f0;background:transparent;border-radius:999px;padding:9px 17px;margin:4px;font-weight:600;transition:.2s}
+    .filter-btn.active,.filter-btn:hover{color:#071426;background:var(--gold);border-color:var(--gold)}
+    .school-section{background:linear-gradient(180deg,#071426,#0a1b31)}
+    .grade-card{height:100%;background:linear-gradient(145deg,#142e50,#0c1d35);color:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:.3s}
+    .grade-image-wrapper{height:175px;position:relative;overflow:hidden;background:#102541}
+    .grade-image{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .grade-card:hover .grade-image{transform:scale(1.06)}
+    .grade-badge{position:absolute;top:13px;right:13px;background:var(--gold);color:#071426;border-radius:30px;padding:5px 12px;font-size:.75rem;font-weight:800}
+    .grade-label{color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:1.5px}
+    .grade-title{font-weight:800;margin:8px 0}.grade-description{color:var(--muted);font-size:.9rem;line-height:1.65}
+    .grade-features{padding-left:18px;color:#d7e2ef;font-size:.88rem;line-height:1.9;min-height:125px}
+    .grade-btn{display:flex;justify-content:space-between;align-items:center;width:100%;border:1px solid rgba(56,189,248,.45);border-radius:12px;color:#fff;padding:10px 13px;font-weight:700}
+    .grade-btn:hover{background:var(--blue);color:#fff}
+    .service-card{padding:27px}.service-card p{color:var(--muted);line-height:1.7}
+    .step-number{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#071426;font-weight:900;margin-bottom:18px}
+    .accordion-item{background:var(--panel);border:1px solid var(--border);color:#fff;border-radius:14px!important;overflow:hidden;margin-bottom:12px}
+    .accordion-button{background:var(--panel);color:#fff;font-weight:700;box-shadow:none!important}
+    .accordion-button:not(.collapsed){background:var(--panel2);color:var(--gold)}
+    .accordion-button:after{filter:invert(1)}.accordion-body{color:var(--muted);line-height:1.75}
+    .contact-panel{background:linear-gradient(145deg,#102b4c,#0c1d35);border:1px solid var(--border);border-radius:25px;padding:clamp(24px,5vw,45px)}
+    .contact-link{display:flex;gap:14px;align-items:center;color:#e6eef8;margin:18px 0}.contact-link i{color:var(--gold);font-size:1.3rem}
+    .form-control,.form-select{background:rgba(3,13,27,.55);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:12px 14px}
+    .form-control:focus,.form-select:focus{background:rgba(3,13,27,.75);color:#fff;border-color:var(--cyan);box-shadow:0 0 0 .2rem rgba(56,189,248,.12)}
+    .form-control::placeholder{color:#8fa2b9}.form-select option{background:#102541;color:#fff}
+    .form-check-input{background-color:#102541;border-color:#8293a8}.form-check-input:checked{background-color:var(--blue);border-color:var(--blue)}
+    footer{padding:32px 0;background:#061120;border-top:1px solid var(--border);color:var(--muted)}
+    .social-link{width:40px;height:40px;display:inline-grid;place-items:center;color:#fff;border:1px solid var(--border);border-radius:50%;margin-left:7px;transition:.2s}
+    .social-link:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-3px)}
+    .whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:1030;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;font-size:1.8rem;box-shadow:0 10px 25px rgba(0,0,0,.3);transition:.2s}
+    .whatsapp-float:hover{color:#fff;transform:scale(1.08)}
+    .back-to-top{position:fixed;right:28px;bottom:90px;z-index:1029;display:none;width:42px;height:42px;border:0;border-radius:50%;color:#071426;background:var(--gold);box-shadow:var(--shadow)}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:translateY(0)}
+    .modal-content{color:#fff;background:#0c2039;border:1px solid rgba(255,255,255,.14);border-radius:22px;box-shadow:var(--shadow)}
+    .modal-header,.modal-footer{border-color:var(--border)}.btn-close{filter:invert(1)}
+    .gate-step{display:flex;gap:10px;color:var(--muted);font-size:.9rem;margin:10px 0}.gate-step i{color:var(--gold)}
+    .form-status{font-size:.88rem;min-height:22px}
+    @media(max-width:991px){section{padding:72px 0}.navbar-collapse{background:#0b1c32;border:1px solid var(--border);border-radius:15px;padding:14px;margin-top:12px}.hero{min-height:auto;padding-top:125px}.hero-visual{min-height:340px;margin-top:15px}.chip-two{right:0}}
+    @media(max-width:575px){.hero h1{font-size:2.65rem}.hero-stats{gap:18px}.hero-visual{min-height:295px}.floating-chip{font-size:.76rem;padding:8px 10px}.hero-core i{font-size:3.2rem}.trainer-photo{height:330px}.grade-features{min-height:0}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 
 <body>
-  <!-- =========================================================
-       NAVBAR
-       Every nav link points to a section ID on this same page.
-       ========================================================= -->
+  <!-- NAVIGATION -->
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNavbar">
     <div class="container">
       <a class="navbar-brand" href="#home" aria-label="KRIYASH Technologies home">
-        <!-- If logo image is missing, the text mark will be shown -->
         <img src="kriyash_assets/kriyash-logo.webp" class="brand-logo" alt="KRIYASH logo"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-        <span class="brand-fallback" style="display:none;">K</span>
-        <span>KRIYASH <small class="d-block text-muted-custom" style="font:600 .62rem 'DM Sans'; letter-spacing:2px;">TECHNOLOGIES</small></span>
+             onerror="this.hidden=true;this.nextElementSibling.style.display='grid'">
+        <span class="brand-fallback">K</span>
+        <span>KRIYASH <small class="d-block text-muted-custom" style="font:600 .62rem 'DM Sans';letter-spacing:2px">TECHNOLOGIES</small></span>
       </a>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
-              aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-
       <div class="collapse navbar-collapse" id="mainMenu">
         <ul class="navbar-nav ms-auto align-items-lg-center">
           <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
           <li class="nav-item"><a class="nav-link" href="#trainer">Trainer</a></li>
           <li class="nav-item"><a class="nav-link" href="#courses">IT Courses</a></li>
-          <li class="nav-item"><a class="nav-link" href="#school">School Coding</a></li>
+          <li class="nav-item"><a class="nav-link" href="#school-courses">School Coding</a></li>
           <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
           <li class="nav-item"><a class="nav-link" href="#process">How It Works</a></li>
-          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-            <a class="btn btn-brand btn-sm" href="#contact">Enquire Now <i class="bi bi-arrow-right"></i></a>
-          </li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-brand btn-sm" href="#contact">Enquire Now <i class="bi bi-arrow-right"></i></a></li>
         </ul>
       </div>
     </div>
   </nav>
 
   <main>
-    <!-- =======================================================
-         HERO
-         ======================================================= -->
+    <!-- HERO -->
     <section class="hero" id="home">
       <div class="container position-relative">
         <div class="row align-items-center g-5">
           <div class="col-lg-7 reveal">
             <span class="hero-badge"><i class="bi bi-stars"></i> Practical Learning • Real-World Skills</span>
             <h1>Learn Skills.<br><span class="gradient-text">Build Your Future.</span></h1>
-            <p class="hero-copy">
-              Learn programming, develop real projects and build confidence with practical IT training.
-              KRIYASH Technologies helps students turn knowledge into skills through guided learning and hands-on practice.
-            </p>
+            <p class="hero-copy">Learn programming, develop real projects and build confidence with practical IT training. KRIYASH Technologies helps students turn knowledge into skills through guided learning and hands-on practice.</p>
             <div class="d-flex flex-wrap gap-3 mt-4">
               <a href="#courses" class="btn btn-brand">Explore IT Courses <i class="bi bi-arrow-right ms-1"></i></a>
               <a href="#contact" class="btn btn-outline-brand">Talk to a Trainer</a>
@@ -651,21 +162,15 @@
             <div class="hero-stats">
               <div class="hero-stat"><strong>5+ Years</strong><span>Teaching Experience</span></div>
               <div class="hero-stat"><strong>100+</strong><span>Students Trained</span></div>
-              <div class="hero-stat"><strong>Project</strong><span>Focused Learning</span></div>
+              <div class="hero-stat"><strong>Projects</strong><span>Focused Learning</span></div>
             </div>
           </div>
-
           <div class="col-lg-5 reveal">
             <div class="hero-visual">
-              <div class="hero-orbit">
-                <div class="hero-core">
-                  <div class="hero-core-inner">
-                    <i class="bi bi-code-slash"></i>
-                    <strong>Learn • Code • Build</strong>
-                    <span class="text-muted-custom small">Your learning journey starts here</span>
-                  </div>
-                </div>
-              </div>
+              <div class="hero-orbit"><div class="hero-core"><div class="hero-core-inner">
+                <i class="bi bi-code-slash"></i><strong>Learn • Code • Build</strong>
+                <span class="text-muted-custom small">Your learning journey starts here</span>
+              </div></div></div>
               <div class="floating-chip chip-one"><i class="bi bi-laptop me-2 text-info"></i>IT Training</div>
               <div class="floating-chip chip-two"><i class="bi bi-braces me-2 text-warning"></i>Programming</div>
               <div class="floating-chip chip-three"><i class="bi bi-rocket-takeoff me-2 text-info"></i>Real Projects</div>
@@ -675,66 +180,46 @@
       </div>
     </section>
 
-    <!-- =======================================================
-         ABOUT
-         ======================================================= -->
+    <!-- ABOUT -->
     <section class="about-section" id="about">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-5 reveal">
-            <div class="about-visual">
-              <i class="bi bi-lightbulb"></i>
+      <div class="container"><div class="row align-items-center g-5">
+        <div class="col-lg-5 reveal"><div class="about-visual"><i class="bi bi-lightbulb"></i></div></div>
+        <div class="col-lg-7 reveal">
+          <span class="section-kicker">About KRIYASH</span>
+          <h2 class="section-title">Knowledge becomes powerful when you <span class="gradient-text">apply it.</span></h2>
+          <p class="section-description">KRIYASH Technologies is focused on practical IT education and software development. Our goal is to make technology easier to understand through clear concepts, coding practice, assignments and real-world projects.</p>
+          <div class="row mt-4">
+            <div class="col-sm-6">
+              <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Concept-based teaching</span></div>
+              <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Hands-on coding practice</span></div>
+            </div>
+            <div class="col-sm-6">
+              <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Practical assignments</span></div>
+              <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Project guidance</span></div>
             </div>
           </div>
-          <div class="col-lg-7 reveal">
-            <span class="section-kicker">About KRIYASH</span>
-            <h2 class="section-title">Knowledge becomes powerful when you <span class="gradient-text">apply it.</span></h2>
-            <p class="section-description">
-              KRIYASH Technologies is focused on practical IT education and software development.
-              Our goal is to make technology easier to understand through clear concepts, coding practice,
-              assignments and real-world projects.
-            </p>
-            <div class="row mt-4">
-              <div class="col-sm-6">
-                <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Concept-based teaching</span></div>
-                <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Hands-on coding practice</span></div>
-              </div>
-              <div class="col-sm-6">
-                <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Practical assignments</span></div>
-                <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Project guidance</span></div>
-              </div>
-            </div>
-            <a href="#contact" class="btn btn-outline-brand mt-3">Start Learning <i class="bi bi-arrow-up-right ms-1"></i></a>
-          </div>
+          <a href="#contact" class="btn btn-outline-brand mt-3">Start Learning <i class="bi bi-arrow-up-right ms-1"></i></a>
         </div>
-      </div>
+      </div></div>
     </section>
 
-    <!-- =======================================================
-         TRAINER
-         Replace Profile.png with the exact trainer photo filename
-         you have uploaded in the kriyash_assets folder.
-         ======================================================= -->
+    <!-- TRAINER -->
     <section id="trainer">
       <div class="container">
-        <div class="text-center mb-5 reveal">
-          <span class="section-kicker">Meet Your Trainer</span>
+        <div class="text-center mb-5 reveal"><span class="section-kicker">Meet Your Trainer</span>
           <h2 class="section-title">Learn with <span class="gradient-text">practical guidance.</span></h2>
           <p class="section-description mx-auto">Understand concepts, practise code and gain confidence with personal guidance.</p>
         </div>
         <div class="row align-items-center justify-content-center g-5">
           <div class="col-md-5 col-lg-4 text-center reveal">
             <img src="kriyash_assets/Profile.png" alt="Yashwant Ghole - IT Trainer" class="trainer-photo"
-                 onerror="this.onerror=null; this.src='kriyash_assets/about.jpg';">
+                 onerror="this.onerror=null;this.src='kriyash_assets/about.jpg'">
           </div>
           <div class="col-md-7 col-lg-6 reveal">
             <span class="soft-tag">FULL STACK SOFTWARE TRAINER</span>
-            <h3 class="mt-3 mb-1" style="font-size:2rem;font-weight:800;">Yashwant Ghole</h3>
+            <h3 class="mt-3 mb-1" style="font-size:2rem;font-weight:800">Yashwant Ghole</h3>
             <p class="text-muted-custom">IT Trainer • Developer • Lifelong Learner</p>
-            <p class="text-muted-custom" style="line-height:1.85;">
-              Focused on helping students understand programming from fundamentals to practical application.
-              Training emphasizes coding exercises, real-time examples, project development and interview preparation.
-            </p>
+            <p class="text-muted-custom" style="line-height:1.85">Focused on helping students understand programming from fundamentals to practical application. Training emphasizes coding exercises, real-time examples, project development and interview preparation.</p>
             <div class="row g-3 mt-3">
               <div class="col-6"><div class="surface-card p-3"><h4 class="text-warning mb-1">5+ Years</h4><small class="text-muted-custom">Teaching Experience</small></div></div>
               <div class="col-6"><div class="surface-card p-3"><h4 class="text-warning mb-1">100+ Students</h4><small class="text-muted-custom">Trained</small></div></div>
@@ -742,135 +227,83 @@
             <p class="mt-4 mb-2 fw-bold">Technologies</p>
             <div class="d-flex flex-wrap gap-2">
               <span class="soft-tag">C</span><span class="soft-tag">Java</span><span class="soft-tag">Python</span>
-              <span class="soft-tag">Spring Boot</span><span class="soft-tag">JavaScript</span>
-              <span class="soft-tag">Bootstrap</span><span class="soft-tag">MySQL</span>
+              <span class="soft-tag">Spring Boot</span><span class="soft-tag">JavaScript</span><span class="soft-tag">Bootstrap</span><span class="soft-tag">MySQL</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =======================================================
-         IT COURSES
-         IMPORTANT: data-syllabus contains the syllabus destination.
-         The JavaScript below intercepts clicks and opens the enquiry
-         gate instead of navigating directly to the syllabus.
-         ======================================================= -->
+    <!-- IT COURSES -->
     <section class="about-section" id="courses">
       <div class="container">
-        <div class="text-center mb-4 reveal">
-          <span class="section-kicker">Career-Oriented Learning</span>
+        <div class="text-center mb-4 reveal"><span class="section-kicker">Career-Oriented Learning</span>
           <h2 class="section-title">Explore Our <span class="gradient-text">IT Courses</span></h2>
           <p class="section-description mx-auto">Build strong fundamentals, improve coding skills and learn by creating practical programs and projects.</p>
         </div>
-
-        <!-- Course filters: JavaScript filters cards by category -->
         <div class="text-center mb-4 reveal">
-          <button class="filter-btn active" data-filter="all">All Courses</button>
-          <button class="filter-btn" data-filter="programming">Programming</button>
-          <button class="filter-btn" data-filter="development">Development</button>
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All Courses</button>
+          <button class="filter-btn" type="button" data-filter="programming" aria-pressed="false">Programming</button>
+          <button class="filter-btn" type="button" data-filter="development" aria-pressed="false">Development</button>
         </div>
-
         <div class="row g-4">
-          <!-- C Programming course -->
           <div class="col-md-6 col-lg-4 course-item reveal" data-category="programming">
             <article class="surface-card course-card">
-              <img src="kriyash_assets/c-programming.jpg" class="course-image" alt="C Programming course"
-                   onerror="this.style.display='none';">
-              <div class="course-card-body">
-                <span class="soft-tag">Programming Fundamentals</span>
-                <h3 class="course-title mt-3">C Programming</h3>
+              <img src="kriyash_assets/c-programming.jpg" class="course-image" alt="C Programming course" loading="lazy" onerror="this.hidden=true">
+              <div class="course-card-body"><span class="soft-tag">Programming Fundamentals</span><h3 class="course-title mt-3">C Programming</h3>
                 <p class="course-meta"><i class="bi bi-code-square me-2"></i>Logic • Conditions • Loops • Arrays • Functions</p>
                 <p class="text-muted-custom small">Build a strong foundation in programming logic and problem-solving.</p>
-                <button class="btn btn-outline-brand syllabus-btn" data-course="C Programming" data-syllabus="c-syllabus.html">
-                  Enquire & View Syllabus <i class="bi bi-lock ms-1"></i>
-                </button>
+                <button class="btn btn-outline-brand syllabus-btn" type="button" data-course="C Programming" data-syllabus="c-syllabus.html">Enquire & View Syllabus <i class="bi bi-lock ms-1"></i></button>
               </div>
             </article>
           </div>
-
-          <!-- Core Java course -->
           <div class="col-md-6 col-lg-4 course-item reveal" data-category="programming">
             <article class="surface-card course-card">
-              <img src="kriyash_assets/core-java.jpg" class="course-image" alt="Core Java course"
-                   onerror="this.style.display='none';">
-              <div class="course-card-body">
-                <span class="soft-tag">Object-Oriented Programming</span>
-                <h3 class="course-title mt-3">Core Java</h3>
+              <img src="kriyash_assets/core-java.jpg" class="course-image" alt="Core Java course" loading="lazy" onerror="this.hidden=true">
+              <div class="course-card-body"><span class="soft-tag">Object-Oriented Programming</span><h3 class="course-title mt-3">Core Java</h3>
                 <p class="course-meta"><i class="bi bi-cup-hot me-2"></i>OOP • Classes • Inheritance • Collections</p>
                 <p class="text-muted-custom small">Understand Java programming with examples, exercises and mini projects.</p>
-                <button class="btn btn-outline-brand syllabus-btn" data-course="Core Java" data-syllabus="core-java-syllabus.html">
-                  Enquire & View Syllabus <i class="bi bi-lock ms-1"></i>
-                </button>
+                <button class="btn btn-outline-brand syllabus-btn" type="button" data-course="Core Java" data-syllabus="core-java-syllabus.html">Enquire & View Syllabus <i class="bi bi-lock ms-1"></i></button>
               </div>
             </article>
           </div>
-
-          <!-- Advanced Java and JDBC course -->
           <div class="col-md-6 col-lg-4 course-item reveal" data-category="development">
             <article class="surface-card course-card">
-              <img src="kriyash_assets/advanced-java-jdbc.jpg" class="course-image" alt="Advanced Java and JDBC course"
-                   onerror="this.style.display='none';">
-              <div class="course-card-body">
-                <span class="soft-tag">Web Application Development</span>
-                <h3 class="course-title mt-3">Advanced Java & JDBC</h3>
+              <img src="kriyash_assets/advanced-java-jdbc.jpg" class="course-image" alt="Advanced Java and JDBC course" loading="lazy" onerror="this.hidden=true">
+              <div class="course-card-body"><span class="soft-tag">Web Application Development</span><h3 class="course-title mt-3">Advanced Java & JDBC</h3>
                 <p class="course-meta"><i class="bi bi-database me-2"></i>JDBC • Servlet • JSP • CRUD • MySQL</p>
                 <p class="text-muted-custom small">Learn database connectivity and build dynamic Java web applications.</p>
-                <button class="btn btn-outline-brand syllabus-btn" data-course="Advanced Java & JDBC" data-syllabus="java-syllabus.html">
-                  Enquire & View Syllabus <i class="bi bi-lock ms-1"></i>
-                </button>
+                <button class="btn btn-outline-brand syllabus-btn" type="button" data-course="Advanced Java & JDBC" data-syllabus="java-syllabus.html">Enquire & View Syllabus <i class="bi bi-lock ms-1"></i></button>
               </div>
             </article>
           </div>
-
-          <!-- Web Development course -->
           <div class="col-md-6 col-lg-4 course-item reveal" data-category="development">
             <article class="surface-card course-card">
-              <img src="kriyash_assets/web-development.jpg" class="course-image" alt="Web Development course"
-                   onerror="this.style.display='none';">
-              <div class="course-card-body">
-                <span class="soft-tag">Frontend Development</span>
-                <h3 class="course-title mt-3">Web Development</h3>
+              <img src="kriyash_assets/web-development.jpg" class="course-image" alt="Web Development course" loading="lazy" onerror="this.hidden=true">
+              <div class="course-card-body"><span class="soft-tag">Frontend Development</span><h3 class="course-title mt-3">Web Development</h3>
                 <p class="course-meta"><i class="bi bi-window me-2"></i>HTML • CSS • Bootstrap • JavaScript</p>
                 <p class="text-muted-custom small">Create responsive websites and interactive web pages from scratch.</p>
-                <button class="btn btn-outline-brand syllabus-btn" data-course="Web Development" data-syllabus="web-development-syllabus.html">
-                  Enquire & View Syllabus <i class="bi bi-lock ms-1"></i>
-                </button>
+                <button class="btn btn-outline-brand syllabus-btn" type="button" data-course="Web Development" data-syllabus="web-development-syllabus.html">Enquire & View Syllabus <i class="bi bi-lock ms-1"></i></button>
               </div>
             </article>
           </div>
-
-          <!-- Python course -->
           <div class="col-md-6 col-lg-4 course-item reveal" data-category="programming">
             <article class="surface-card course-card">
-              <img src="kriyash_assets/python-programming.jpg" class="course-image" alt="Python Programming course"
-                   onerror="this.style.display='none';">
-              <div class="course-card-body">
-                <span class="soft-tag">Programming & Automation</span>
-                <h3 class="course-title mt-3">Python Programming</h3>
+              <img src="kriyash_assets/python-programming.jpg" class="course-image" alt="Python Programming course" loading="lazy" onerror="this.hidden=true">
+              <div class="course-card-body"><span class="soft-tag">Programming & Automation</span><h3 class="course-title mt-3">Python Programming</h3>
                 <p class="course-meta"><i class="bi bi-braces-asterisk me-2"></i>Basics • Data Structures • OOP • Projects</p>
                 <p class="text-muted-custom small">Learn Python step by step with practical programs and problem-solving.</p>
-                <button class="btn btn-outline-brand syllabus-btn" data-course="Python Programming" data-syllabus="python-syllabus.html">
-                  Enquire & View Syllabus <i class="bi bi-lock ms-1"></i>
-                </button>
+                <button class="btn btn-outline-brand syllabus-btn" type="button" data-course="Python Programming" data-syllabus="python-syllabus.html">Enquire & View Syllabus <i class="bi bi-lock ms-1"></i></button>
               </div>
             </article>
           </div>
-
-          <!-- Java Full Stack course -->
           <div class="col-md-6 col-lg-4 course-item reveal" data-category="development">
             <article class="surface-card course-card">
-              <div class="course-image d-grid place-items-center" style="display:grid;place-items:center;background:linear-gradient(135deg,#102b4c,#174b75);">
-                <i class="bi bi-layers-half" style="font-size:4rem;color:#f5c76a;"></i>
-              </div>
-              <div class="course-card-body">
-                <span class="soft-tag">End-to-End Development</span>
-                <h3 class="course-title mt-3">Java Full Stack Development</h3>
+              <div class="course-image d-grid place-items-center" style="display:grid;place-items:center;background:linear-gradient(135deg,#102b4c,#174b75)"><i class="bi bi-layers-half" style="font-size:4rem;color:#f5c76a"></i></div>
+              <div class="course-card-body"><span class="soft-tag">End-to-End Development</span><h3 class="course-title mt-3">Java Full Stack Development</h3>
                 <p class="course-meta"><i class="bi bi-stack me-2"></i>Java • Spring Boot • Frontend • MySQL</p>
                 <p class="text-muted-custom small">Learn the tools and workflow used to build full stack applications.</p>
-                <button class="btn btn-outline-brand syllabus-btn" data-course="Java Full Stack Development" data-syllabus="java-syllabus.html">
-                  Enquire & View Syllabus <i class="bi bi-lock ms-1"></i>
-                </button>
+                <button class="btn btn-outline-brand syllabus-btn" type="button" data-course="Java Full Stack Development" data-syllabus="java-full-stack-syllabus.html">Enquire & View Syllabus <i class="bi bi-lock ms-1"></i></button>
               </div>
             </article>
           </div>
@@ -878,237 +311,63 @@
       </div>
     </section>
 
-
-<!-- =========================================
-     SCHOOL STUDENTS CODING COURSES
-========================================= -->
-
-<section id="school-courses" class="school-courses-section py-5">
-
-    <div class="container">
-
-        <!-- Section Heading -->
-        <div class="text-center mb-5">
-
-            <span class="section-tag">CODING FOR YOUNG MINDS</span>
-
-            <h2 class="section-title mt-3">
-                School <span>Coding Courses</span>
-            </h2>
-
-            <p class="section-description">
-                Start your coding journey early!
-                Learn technology, develop logical thinking
-                and build your own creative projects.
-            </p>
-
-        </div>
-
-        <div class="row g-4">
-
-            <!-- 7th Standard -->
-            <div class="col-lg-3 col-md-6">
-                <div class="card grade-card">
-
-                    <div class="grade-image-wrapper">
-                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700"
-                             class="grade-image"
-                             alt="7th Standard Coding"
-                             loading="lazy">
-                        <span class="grade-badge">Beginner</span>
-                    </div>
-
-                    <div class="card-body">
-                        <span class="grade-label">CLASS 07</span>
-
-                        <h5 class="grade-title">7th Standard</h5>
-
-                        <p class="grade-description">
-                            Develop computer knowledge and logical
-                            thinking through fun coding activities.
-                        </p>
-
-                        <ul class="grade-features">
-                            <li>Computer Fundamentals</li>
-                            <li>Introduction to Coding</li>
-                            <li>Scratch Programming</li>
-                            <li>Logic Building</li>
-                        </ul>
-
-                        <a href="#enquiry" class="btn grade-btn">
-                            Enquire Now
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- 8th Standard -->
-            <div class="col-lg-3 col-md-6">
-                <div class="card grade-card">
-
-                    <div class="grade-image-wrapper">
-                        <img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?w=700"
-                             class="grade-image"
-                             alt="8th Standard Coding"
-                             loading="lazy">
-                        <span class="grade-badge">Creative</span>
-                    </div>
-
-                    <div class="card-body">
-                        <span class="grade-label">CLASS 08</span>
-
-                        <h5 class="grade-title">8th Standard</h5>
-
-                        <p class="grade-description">
-                            Explore creative coding and develop
-                            problem-solving skills through projects.
-                        </p>
-
-                        <ul class="grade-features">
-                            <li>Advanced Scratch Coding</li>
-                            <li>Animations & Games</li>
-                            <li>Programming Logic</li>
-                            <li>Mini Projects</li>
-                        </ul>
-
-                        <a href="#enquiry" class="btn grade-btn">
-                            Enquire Now
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- 9th Standard -->
-            <div class="col-lg-3 col-md-6">
-                <div class="card grade-card">
-
-                    <div class="grade-image-wrapper">
-                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
-                             class="grade-image"
-                             alt="9th Standard Python Programming"
-                             loading="lazy">
-                        <span class="grade-badge">Intermediate</span>
-                    </div>
-
-                    <div class="card-body">
-                        <span class="grade-label">CLASS 09</span>
-
-                        <h5 class="grade-title">9th Standard</h5>
-
-                        <p class="grade-description">
-                            Learn real programming using Python
-                            and develop strong coding fundamentals.
-                        </p>
-
-                        <ul class="grade-features">
-                            <li>Python Fundamentals</li>
-                            <li>Variables & Operators</li>
-                            <li>Loops & Conditions</li>
-                            <li>Practical Programs</li>
-                        </ul>
-
-                        <a href="#enquiry" class="btn grade-btn">
-                            Enquire Now
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- 10th Standard -->
-            <div class="col-lg-3 col-md-6">
-                <div class="card grade-card">
-
-                    <div class="grade-image-wrapper">
-                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
-                             class="grade-image"
-                             alt="10th Standard Web Development"
-                             loading="lazy">
-                        <span class="grade-badge">Advanced</span>
-                    </div>
-
-                    <div class="card-body">
-                        <span class="grade-label">CLASS 10</span>
-
-                        <h5 class="grade-title">10th Standard</h5>
-
-                        <p class="grade-description">
-                            Take your coding skills further by
-                            creating responsive websites and projects.
-                        </p>
-
-                        <ul class="grade-features">
-                            <li>HTML & CSS</li>
-                            <li>JavaScript Basics</li>
-                            <li>Web Development</li>
-                            <li>Website Projects</li>
-                        </ul>
-
-                        <a href="#enquiry" class="btn grade-btn">
-                            Enquire Now
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-
-    <!-- =======================================================
-         SERVICES
-         ======================================================= -->
-    <section class="about-section" id="services">
+    <!-- SCHOOL CODING -->
+    <section class="school-section" id="school-courses">
       <div class="container">
-        <div class="text-center mb-5 reveal">
-          <span class="section-kicker">What We Do</span>
-          <h2 class="section-title">Technology <span class="gradient-text">Services</span></h2>
-          <p class="section-description mx-auto">From learning technology to building digital solutions, turn your ideas into working products.</p>
+        <div class="text-center mb-5 reveal"><span class="section-kicker">Coding for Young Minds</span>
+          <h2 class="section-title mt-3">School <span class="gradient-text">Coding Courses</span></h2>
+          <p class="section-description mx-auto">Start your coding journey early! Learn technology, develop logical thinking and build your own creative projects.</p>
         </div>
         <div class="row g-4">
-          <div class="col-md-4 reveal">
-            <div class="surface-card service-card">
-              <div class="icon-box mb-4"><i class="bi bi-globe2"></i></div>
-              <h3 class="h4">Business Websites</h3>
-              <p>Professional, responsive websites to present your business, services and contact information online.</p>
-              <a href="#contact" class="text-info fw-bold">Discuss your website <i class="bi bi-arrow-up-right"></i></a>
+          <div class="col-lg-3 col-md-6 reveal"><article class="card grade-card">
+            <div class="grade-image-wrapper"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700" class="grade-image" alt="School students learning" loading="lazy"><span class="grade-badge">Beginner</span></div>
+            <div class="card-body p-4"><span class="grade-label">CLASS 07</span><h3 class="grade-title h5">7th Standard</h3><p class="grade-description">Develop computer knowledge and logical thinking through fun coding activities.</p>
+              <ul class="grade-features"><li>Computer Fundamentals</li><li>Introduction to Coding</li><li>Scratch Programming</li><li>Logic Building</li></ul>
+              <button class="btn grade-btn school-enquiry" type="button" data-course="7th Standard Coding">Enquire Now <i class="bi bi-arrow-right"></i></button>
             </div>
-          </div>
-          <div class="col-md-4 reveal">
-            <div class="surface-card service-card">
-              <div class="icon-box mb-4"><i class="bi bi-person-badge"></i></div>
-              <h3 class="h4">Portfolio Websites</h3>
-              <p>Personal portfolios to showcase your skills, projects, achievements and professional profile.</p>
-              <a href="#contact" class="text-info fw-bold">Build your portfolio <i class="bi bi-arrow-up-right"></i></a>
+          </article></div>
+          <div class="col-lg-3 col-md-6 reveal"><article class="card grade-card">
+            <div class="grade-image-wrapper"><img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?w=700" class="grade-image" alt="Student learning with books" loading="lazy"><span class="grade-badge">Creative</span></div>
+            <div class="card-body p-4"><span class="grade-label">CLASS 08</span><h3 class="grade-title h5">8th Standard</h3><p class="grade-description">Explore creative coding and develop problem-solving skills through projects.</p>
+              <ul class="grade-features"><li>Advanced Scratch Coding</li><li>Animations & Games</li><li>Programming Logic</li><li>Mini Projects</li></ul>
+              <button class="btn grade-btn school-enquiry" type="button" data-course="8th Standard Coding">Enquire Now <i class="bi bi-arrow-right"></i></button>
             </div>
-          </div>
-          <div class="col-md-4 reveal">
-            <div class="surface-card service-card">
-              <div class="icon-box mb-4"><i class="bi bi-window-stack"></i></div>
-              <h3 class="h4">Custom Web Applications</h3>
-              <p>Purpose-built web applications and database-driven solutions based on your requirements.</p>
-              <a href="#contact" class="text-info fw-bold">Plan an application <i class="bi bi-arrow-up-right"></i></a>
+          </article></div>
+          <div class="col-lg-3 col-md-6 reveal"><article class="card grade-card">
+            <div class="grade-image-wrapper"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700" class="grade-image" alt="Student using computer" loading="lazy"><span class="grade-badge">Intermediate</span></div>
+            <div class="card-body p-4"><span class="grade-label">CLASS 09</span><h3 class="grade-title h5">9th Standard</h3><p class="grade-description">Learn real programming using Python and develop strong coding fundamentals.</p>
+              <ul class="grade-features"><li>Python Fundamentals</li><li>Variables & Operators</li><li>Loops & Conditions</li><li>Practical Programs</li></ul>
+              <button class="btn grade-btn school-enquiry" type="button" data-course="9th Standard Python Coding">Enquire Now <i class="bi bi-arrow-right"></i></button>
             </div>
-          </div>
+          </article></div>
+          <div class="col-lg-3 col-md-6 reveal"><article class="card grade-card">
+            <div class="grade-image-wrapper"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700" class="grade-image" alt="Web development on laptop" loading="lazy"><span class="grade-badge">Advanced</span></div>
+            <div class="card-body p-4"><span class="grade-label">CLASS 10</span><h3 class="grade-title h5">10th Standard</h3><p class="grade-description">Take your coding skills further by creating responsive websites and projects.</p>
+              <ul class="grade-features"><li>HTML & CSS</li><li>JavaScript Basics</li><li>Web Development</li><li>Website Projects</li></ul>
+              <button class="btn grade-btn school-enquiry" type="button" data-course="10th Standard Web Development">Enquire Now <i class="bi bi-arrow-right"></i></button>
+            </div>
+          </article></div>
         </div>
       </div>
     </section>
 
-    <!-- =======================================================
-         HOW IT WORKS
-         ======================================================= -->
+    <!-- SERVICES -->
+    <section class="about-section" id="services">
+      <div class="container">
+        <div class="text-center mb-5 reveal"><span class="section-kicker">What We Do</span><h2 class="section-title">Technology <span class="gradient-text">Services</span></h2>
+          <p class="section-description mx-auto">From learning technology to building digital solutions, turn your ideas into working products.</p></div>
+        <div class="row g-4">
+          <div class="col-md-4 reveal"><div class="surface-card service-card"><div class="icon-box mb-4"><i class="bi bi-globe2"></i></div><h3 class="h4">Business Websites</h3><p>Professional, responsive websites to present your business, services and contact information online.</p><a href="#contact" class="text-info fw-bold">Discuss your website <i class="bi bi-arrow-up-right"></i></a></div></div>
+          <div class="col-md-4 reveal"><div class="surface-card service-card"><div class="icon-box mb-4"><i class="bi bi-person-badge"></i></div><h3 class="h4">Portfolio Websites</h3><p>Personal portfolios to showcase your skills, projects, achievements and professional profile.</p><a href="#contact" class="text-info fw-bold">Build your portfolio <i class="bi bi-arrow-up-right"></i></a></div></div>
+          <div class="col-md-4 reveal"><div class="surface-card service-card"><div class="icon-box mb-4"><i class="bi bi-window-stack"></i></div><h3 class="h4">Custom Web Applications</h3><p>Purpose-built web applications and database-driven solutions based on your requirements.</p><a href="#contact" class="text-info fw-bold">Plan an application <i class="bi bi-arrow-up-right"></i></a></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
     <section id="process">
       <div class="container">
-        <div class="text-center mb-5 reveal">
-          <span class="section-kicker">Simple Learning Journey</span>
-          <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
-          <p class="section-description mx-auto">A clear process from your first enquiry to practical learning.</p>
-        </div>
+        <div class="text-center mb-5 reveal"><span class="section-kicker">Simple Learning Journey</span><h2 class="section-title">How It <span class="gradient-text">Works</span></h2><p class="section-description mx-auto">A clear process from your first enquiry to practical learning.</p></div>
         <div class="row g-4">
           <div class="col-md-3 reveal"><div class="surface-card p-4"><div class="step-number">01</div><h3 class="h5">Make an Enquiry</h3><p class="text-muted-custom small mb-0">Tell us which course or service interests you.</p></div></div>
           <div class="col-md-3 reveal"><div class="surface-card p-4"><div class="step-number">02</div><h3 class="h5">Discuss Your Goal</h3><p class="text-muted-custom small mb-0">Understand the course, learning plan and requirements.</p></div></div>
@@ -1118,299 +377,272 @@
       </div>
     </section>
 
-    <!-- =======================================================
-         FAQ
-         ======================================================= -->
+    <!-- FAQ -->
     <section class="about-section" id="faq">
       <div class="container">
-        <div class="text-center mb-5 reveal">
-          <span class="section-kicker">Need Help?</span>
-          <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-lg-9 reveal">
-            <div class="accordion" id="faqAccordion">
-              <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne">Are the courses practical?</button></h3>
-                <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">The training approach focuses on concepts, coding practice, assignments and practical project work.</div></div>
-              </div>
-              <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo">Are online classes available?</button></h3>
-                <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Online training can be discussed during your enquiry. Contact us to confirm the available batch and schedule.</div></div>
-              </div>
-              <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree">How can I view a course syllabus?</button></h3>
-                <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Choose a course and click “Enquire & View Syllabus”. Submit the enquiry form, send the WhatsApp message and then confirm on the website to open the syllabus.</div></div>
-              </div>
-              <div class="accordion-item">
-                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour">Can I enquire about website development?</button></h3>
-                <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes. Share your project idea, required features and contact details through the enquiry form.</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="text-center mb-5 reveal"><span class="section-kicker">Need Help?</span><h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2></div>
+        <div class="row justify-content-center"><div class="col-lg-9 reveal"><div class="accordion" id="faqAccordion">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true">Are the courses practical?</button></h3><div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">The training approach focuses on concepts, coding practice, assignments and practical project work.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false">Are online classes available?</button></h3><div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Online training can be discussed during your enquiry. Contact us to confirm the available batch and schedule.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false">How can I view a course syllabus?</button></h3><div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Choose a course, complete the enquiry form and continue to WhatsApp. The syllabus is made available after you confirm that you sent the enquiry. This confirmation is visitor-reported and is not automatically verified by WhatsApp.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false">Can I enquire about website development?</button></h3><div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes. Share your project idea, required features and contact details through the enquiry form.</div></div></div>
+        </div></div></div>
       </div>
     </section>
 
-    <!-- =======================================================
-         CONTACT
-         The form creates a WhatsApp message. It does not store data
-         in a database or send email unless a backend/service is added.
-         ======================================================= -->
+    <!-- CONTACT -->
     <section class="contact-section" id="contact">
-      <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-5 reveal">
-            <span class="section-kicker">Let's Connect</span>
-            <h2 class="section-title">Ready to start your <span class="gradient-text">journey?</span></h2>
-            <p class="section-description">Tell us about your learning goal or project. We will be happy to discuss the next steps.</p>
-            <a class="contact-link" href="tel:+917350059415"><i class="bi bi-telephone-fill"></i><span>7350059415</span></a>
-            <a class="contact-link" href="tel:+917208921898"><i class="bi bi-telephone-fill"></i><span>7208921898</span></a>
-            <a class="contact-link" href="mailto:kriyashtechnologies@gmail.com"><i class="bi bi-envelope-fill"></i><span>kriyashtechnologies@gmail.com</span></a>
-            <a class="contact-link" href="https://wa.me/917350059415" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i><span>Chat on WhatsApp</span></a>
-          </div>
-          <div class="col-lg-7 reveal">
-            <div class="contact-panel">
-              <h3 class="h4 mb-4">Send an Enquiry</h3>
-              <form id="contactForm">
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <label for="contactName" class="form-label">Your Name *</label>
-                    <input type="text" class="form-control" id="contactName" placeholder="Enter your name" required>
-                  </div>
-                  <div class="col-md-6">
-                    <label for="contactPhone" class="form-label">Mobile Number *</label>
-                    <input type="tel" class="form-control" id="contactPhone" placeholder="10-digit mobile number"
-                           pattern="[0-9+\-\s]{10,15}" required>
-                  </div>
-                  <div class="col-12">
-                    <label for="contactEmail" class="form-label">Email (Optional)</label>
-                    <input type="email" class="form-control" id="contactEmail" placeholder="name@example.com">
-                  </div>
-                  <div class="col-12">
-                    <label for="contactCourse" class="form-label">Interested In *</label>
-                    <select class="form-select" id="contactCourse" required>
-                      <option value="">Select course or service</option>
-                      <option>C Programming</option><option>Core Java</option>
-                      <option>Advanced Java & JDBC</option><option>Web Development</option>
-                      <option>Python Programming</option><option>Java Full Stack Development</option>
-                      <option>School Coding</option><option>Website Development</option>
-                      <option>Custom Web Application</option><option>Other</option>
-                    </select>
-                  </div>
-                  <div class="col-12">
-                    <label for="contactMessage" class="form-label">Your Message</label>
-                    <textarea class="form-control" id="contactMessage" rows="4" placeholder="Tell us what you want to learn or build..."></textarea>
-                  </div>
-                  <div class="col-12">
-                    <button class="btn btn-brand w-100" type="submit">Continue to WhatsApp <i class="bi bi-whatsapp ms-1"></i></button>
-                    <small class="text-muted-custom d-block mt-3">Your WhatsApp app will open with your enquiry message. Review and send it there.</small>
-                    <div class="small mt-2" id="contactFormStatus" role="status" aria-live="polite"></div>
-                  </div>
-                </div>
-              </form>
-            </div>
-          </div>
+      <div class="container"><div class="row g-5 align-items-center">
+        <div class="col-lg-5 reveal">
+          <span class="section-kicker">Let's Connect</span><h2 class="section-title">Ready to start your <span class="gradient-text">journey?</span></h2>
+          <p class="section-description">Tell us about your learning goal or project. We will be happy to discuss the next steps.</p>
+          <a class="contact-link" href="tel:+917350059415"><i class="bi bi-telephone-fill"></i><span>7350059415</span></a>
+          <a class="contact-link" href="tel:+917208921898"><i class="bi bi-telephone-fill"></i><span>7208921898</span></a>
+          <a class="contact-link" href="mailto:kriyashtechnologies@gmail.com"><i class="bi bi-envelope-fill"></i><span>kriyashtechnologies@gmail.com</span></a>
+          <a class="contact-link" href="https://wa.me/917350059415" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i><span>Chat on WhatsApp</span></a>
         </div>
-      </div>
+        <div class="col-lg-7 reveal"><div class="contact-panel">
+          <h3 class="h4 mb-4">Send an Enquiry</h3>
+          <form id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6"><label for="contactName" class="form-label">Your Name *</label><input type="text" class="form-control" id="contactName" name="name" placeholder="Enter your name" minlength="2" maxlength="60" autocomplete="name" required><div class="invalid-feedback">Please enter a name (at least 2 characters).</div></div>
+              <div class="col-md-6"><label for="contactPhone" class="form-label">Mobile Number *</label><input type="tel" class="form-control" id="contactPhone" name="phone" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel" maxlength="15" required><div class="invalid-feedback">Enter a valid 10-digit Indian mobile number.</div></div>
+              <div class="col-12"><label for="contactEmail" class="form-label">Email (Optional)</label><input type="email" class="form-control" id="contactEmail" name="email" placeholder="name@example.com" maxlength="100" autocomplete="email"><div class="invalid-feedback">Please enter a valid email address.</div></div>
+              <div class="col-12"><label for="contactCourse" class="form-label">Interested In *</label><select class="form-select" id="contactCourse" name="course" required><option value="">Select course or service</option><option>C Programming</option><option>Core Java</option><option>Advanced Java & JDBC</option><option>Web Development</option><option>Python Programming</option><option>Java Full Stack Development</option><option>School Coding - 7th Standard</option><option>School Coding - 8th Standard</option><option>School Coding - 9th Standard</option><option>School Coding - 10th Standard</option><option>Website Development</option><option>Custom Web Application</option><option>Other</option></select><div class="invalid-feedback">Please select a course or service.</div></div>
+              <div class="col-12"><label for="contactMessage" class="form-label">Your Message</label><textarea class="form-control" id="contactMessage" name="message" rows="4" maxlength="1000" placeholder="Tell us what you want to learn or build..."></textarea></div>
+              <div class="col-12">
+                <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="saveDraftConsent"><label class="form-check-label small text-muted-custom" for="saveDraftConsent">Save my unfinished enquiry draft on this device for convenience.</label></div>
+                <button class="btn btn-brand w-100" type="submit">Continue to WhatsApp <i class="bi bi-whatsapp ms-1"></i></button>
+                <small class="text-muted-custom d-block mt-3">WhatsApp will open with your enquiry message. Review and send it there. Your enquiry is not submitted until you press Send in WhatsApp.</small>
+                <div class="form-status mt-2" id="contactFormStatus" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </form>
+        </div></div>
+      </div></div>
     </section>
   </main>
 
-  <!-- =========================================================
-       FOOTER
-       ========================================================= -->
-  <footer>
-    <div class="container">
-      <div class="row align-items-center gy-3">
-        <div class="col-md-7">
-          <div class="fw-bold text-white">KRIYASH TECHNOLOGIES</div>
-          <small>Learn • Code • Build — Practical Knowledge. Real-World Skills.</small>
-          <div class="small mt-2">© <span id="currentYear"></span> KRIYASH Technologies. All rights reserved.</div>
-        </div>
-        <div class="col-md-5 text-md-end">
-          <a class="social-link" href="https://github.com/DeveloperYashwant/TechLearn" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
-          <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-          <a class="social-link" href="https://wa.me/917350059415" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-        </div>
-      </div>
+  <!-- FOOTER -->
+  <footer><div class="container"><div class="row align-items-center gy-3">
+    <div class="col-md-7"><div class="fw-bold text-white">KRIYASH TECHNOLOGIES</div><small>Learn • Code • Build — Practical Knowledge. Real-World Skills.</small><div class="small mt-2">© <span id="currentYear"></span> KRIYASH Technologies. All rights reserved.</div></div>
+    <div class="col-md-5 text-md-end">
+      <a class="social-link" href="https://github.com/DeveloperYashwant/TechLearn" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+      <a class="social-link" href="https://wa.me/917350059415" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
     </div>
-  </footer>
+  </div></div></footer>
 
-  <!-- Floating WhatsApp button -->
-  <a href="https://wa.me/917350059415?text=Hello%20KRIYASH%20Technologies%2C%20I%20want%20more%20information."
-     class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat with KRIYASH Technologies on WhatsApp">
-    <i class="bi bi-whatsapp"></i>
-  </a>
+  <!-- Floating actions -->
+  <a href="https://wa.me/917350059415?text=Hello%20KRIYASH%20Technologies%2C%20I%20want%20more%20information." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with KRIYASH Technologies on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
-  <!-- Back to top button; JavaScript shows it after scrolling -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
-
-  <!-- =========================================================
-       SYLLABUS ENQUIRY MODAL
-       Step 1: Visitor fills form.
-       Step 2: WhatsApp opens with pre-filled enquiry.
-       Step 3: Visitor returns and confirms message was sent.
-       Step 4: The selected syllabus URL is opened.
-       ========================================================= -->
+  <!-- SYLLABUS ENQUIRY MODAL -->
   <div class="modal fade" id="syllabusGateModal" tabindex="-1" aria-labelledby="gateModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <div>
-            <span class="section-kicker">Course Enquiry</span>
-            <h2 class="modal-title h4 mt-1" id="gateModalTitle">Unlock Course Syllabus</h2>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><div><span class="section-kicker">Course Enquiry</span><h2 class="modal-title h4 mt-1" id="gateModalTitle">Unlock Course Syllabus</h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body p-4">
+        <div id="gateFormPanel">
+          <p class="text-muted-custom">Complete the short enquiry form to continue to the syllabus for <strong id="gateCourseName" class="text-white"></strong>.</p>
+          <form id="gateEnquiryForm" novalidate>
+            <div class="mb-3"><label for="gateName" class="form-label">Your Name *</label><input type="text" class="form-control" id="gateName" minlength="2" maxlength="60" autocomplete="name" required><div class="invalid-feedback">Enter your name (at least 2 characters).</div></div>
+            <div class="mb-3"><label for="gatePhone" class="form-label">Mobile Number *</label><input type="tel" class="form-control" id="gatePhone" inputmode="numeric" maxlength="15" autocomplete="tel" required><div class="invalid-feedback">Enter a valid 10-digit Indian mobile number.</div></div>
+            <div class="mb-3"><label for="gateEmail" class="form-label">Email (Optional)</label><input type="email" class="form-control" id="gateEmail" maxlength="100"><div class="invalid-feedback">Enter a valid email address.</div></div>
+            <div class="gate-step"><i class="bi bi-1-circle-fill"></i><span>Submit your course enquiry details.</span></div>
+            <div class="gate-step"><i class="bi bi-2-circle-fill"></i><span>Send the prepared message in WhatsApp.</span></div>
+            <button class="btn btn-brand w-100 mt-3" type="submit">Continue to WhatsApp <i class="bi bi-whatsapp ms-1"></i></button>
+          </form>
         </div>
-        <div class="modal-body p-4">
-          <!-- Enquiry form is displayed first -->
-          <div id="gateFormPanel">
-            <p class="text-muted-custom">Complete the short enquiry form to continue to the syllabus for <strong id="gateCourseName" class="text-white"></strong>.</p>
-            <form id="gateEnquiryForm">
-              <div class="mb-3">
-                <label for="gateName" class="form-label">Your Name *</label>
-                <input type="text" class="form-control" id="gateName" required placeholder="Enter your name">
-              </div>
-              <div class="mb-3">
-                <label for="gatePhone" class="form-label">Mobile Number *</label>
-                <input type="tel" class="form-control" id="gatePhone" required pattern="[0-9+\-\s]{10,15}" placeholder="Enter mobile number">
-              </div>
-              <div class="mb-3">
-                <label for="gateEmail" class="form-label">Email (Optional)</label>
-                <input type="email" class="form-control" id="gateEmail" placeholder="Enter email address">
-              </div>
-              <div class="gate-step"><i class="bi bi-1-circle-fill"></i><span>Submit your course enquiry.</span></div>
-              <div class="gate-step"><i class="bi bi-2-circle-fill"></i><span>Send the prepared message in WhatsApp.</span></div>
-              <button class="btn btn-brand w-100 mt-3" type="submit">Continue to WhatsApp <i class="bi bi-whatsapp ms-1"></i></button>
-            </form>
-          </div>
-
-          <!-- Confirmation panel is hidden until WhatsApp is opened -->
-          <div id="gateConfirmPanel" class="d-none">
-            <div class="text-center py-2">
-              <div class="icon-box mx-auto mb-3"><i class="bi bi-whatsapp"></i></div>
-              <h3 class="h5">WhatsApp opened</h3>
-              <p class="text-muted-custom">Please send the prepared enquiry message in WhatsApp. Then return to this browser tab and confirm below.</p>
-            </div>
-            <div class="form-check mb-3">
-              <input class="form-check-input" type="checkbox" value="" id="sentConfirmation">
-              <label class="form-check-label text-muted-custom" for="sentConfirmation">I have sent my enquiry message on WhatsApp.</label>
-            </div>
-            <button type="button" class="btn btn-brand w-100" id="unlockSyllabusBtn" disabled>
-              I Have Sent My Enquiry — Open Syllabus <i class="bi bi-unlock ms-1"></i>
-            </button>
-            <button type="button" class="btn btn-outline-brand w-100 mt-2" id="resendWhatsAppBtn">Open WhatsApp Again</button>
-            <p class="small text-muted-custom mt-3 mb-0">Note: This is a visitor confirmation. The website cannot automatically verify WhatsApp message delivery without a server-side integration.</p>
-          </div>
+        <div id="gateConfirmPanel" class="d-none">
+          <div class="text-center py-2"><div class="icon-box mx-auto mb-3"><i class="bi bi-whatsapp"></i></div><h3 class="h5">WhatsApp opened</h3><p class="text-muted-custom">Send the prepared enquiry message in WhatsApp. Then return to this browser tab and confirm below.</p></div>
+          <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="sentConfirmation"><label class="form-check-label text-muted-custom" for="sentConfirmation">I have sent my enquiry message on WhatsApp.</label></div>
+          <button type="button" class="btn btn-brand w-100" id="unlockSyllabusBtn" disabled>I Have Sent My Enquiry — Open Syllabus <i class="bi bi-unlock ms-1"></i></button>
+          <button type="button" class="btn btn-outline-brand w-100 mt-2" id="resendWhatsAppBtn">Open WhatsApp Again</button>
+          <p class="small text-muted-custom mt-3 mb-0">This is visitor confirmation only. The website cannot automatically verify WhatsApp message delivery.</p>
         </div>
       </div>
-    </div>
+    </div></div>
   </div>
 
-  <!-- Bootstrap JavaScript bundle: enables navbar, modal and accordion -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
   <script>
-    /* =========================================================
-       12. WEBSITE CONFIGURATION
-       Update these constants when contact details or links change.
-       ========================================================= */
-    const WHATSAPP_NUMBER = "917350059415"; // Country code + mobile number, digits only
-    const WHATSAPP_DISPLAY = "7350059415";
+    "use strict";
 
-    /* =========================================================
-       13. SMALL HELPER: CREATE WHATSAPP URL
-       encodeURIComponent safely converts message text for a URL.
-       ========================================================= */
+    // WEBSITE CONFIGURATION
+    const WHATSAPP_NUMBER = "917350059415";
+    const DRAFT_STORAGE_KEY = "kriyash_enquiry_draft_v1";
+
+    // Build a valid WhatsApp click-to-chat URL.
     function createWhatsAppUrl(message) {
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     }
 
-    /* =========================================================
-       14. NAVBAR SCROLL EFFECT + BACK TO TOP
-       Adds a shadow to navbar and displays the back-to-top button.
-       ========================================================= */
+    // Basic validation helpers.
+    function isValidIndianMobile(value) {
+      const digits = value.replace(/\D/g, "");
+      return /^[6-9]\d{9}$/.test(digits);
+    }
+    function isValidName(value) {
+      return value.trim().length >= 2 && value.trim().length <= 60;
+    }
+    function isValidEmail(value) {
+      if (!value.trim()) return true;
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+    }
+
+    // Navbar shadow and back-to-top visibility.
     const navbar = document.getElementById("mainNavbar");
     const backToTop = document.getElementById("backToTop");
-
     window.addEventListener("scroll", () => {
-      const hasScrolled = window.scrollY > 40;
-      navbar.classList.toggle("scrolled", hasScrolled);
+      const scrolled = window.scrollY > 40;
+      navbar.classList.toggle("scrolled", scrolled);
       backToTop.style.display = window.scrollY > 450 ? "grid" : "none";
-    });
+    }, { passive: true });
+    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-    backToTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    /* =========================================================
-       15. ACTIVE NAV LINK
-       Uses IntersectionObserver to detect which section is visible.
-       ========================================================= */
-    const pageSections = document.querySelectorAll("main section[id]");
+    // Active navigation section observer.
     const navLinks = document.querySelectorAll(".navbar .nav-link");
+    const pageSections = document.querySelectorAll("main section[id]");
+    if ("IntersectionObserver" in window) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
+          }
+        });
+      }, { rootMargin: "-35% 0px -55% 0px" });
+      pageSections.forEach(section => sectionObserver.observe(section));
 
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(link => {
-            link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
-          });
-        }
-      });
-    }, { rootMargin: "-35% 0px -55% 0px" });
+      // Reveal animation.
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach(element => element.classList.add("visible"));
+    }
 
-    pageSections.forEach(section => sectionObserver.observe(section));
+    // Close mobile navigation after selecting a link.
+    navLinks.forEach(link => link.addEventListener("click", () => {
+      const menu = document.getElementById("mainMenu");
+      const collapse = bootstrap.Collapse.getInstance(menu);
+      if (collapse) collapse.hide();
+    }));
 
-    /* On mobile, close the collapsed navbar after a navigation link is selected */
-    navLinks.forEach(link => {
-      link.addEventListener("click", () => {
-        const menu = document.getElementById("mainMenu");
-        const collapse = bootstrap.Collapse.getInstance(menu);
-        if (collapse) collapse.hide();
-      });
-    });
-
-    /* =========================================================
-       16. SCROLL REVEAL ANIMATION
-       Add class "reveal" to elements that should animate into view.
-       ========================================================= */
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target); // Animate each element only once
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
-
-    /* =========================================================
-       17. COURSE FILTER
-       Buttons use data-filter; course cards use data-category.
-       ========================================================= */
+    // IT course filters.
     const filterButtons = document.querySelectorAll(".filter-btn");
     const courseItems = document.querySelectorAll(".course-item");
-
-    filterButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        filterButtons.forEach(item => item.classList.remove("active"));
-        button.classList.add("active");
-
-        const selectedFilter = button.dataset.filter;
-        courseItems.forEach(card => {
-          const categoryMatches = selectedFilter === "all" || card.dataset.category === selectedFilter;
-          card.classList.toggle("d-none", !categoryMatches);
-        });
+    filterButtons.forEach(button => button.addEventListener("click", () => {
+      filterButtons.forEach(item => {
+        item.classList.remove("active");
+        item.setAttribute("aria-pressed", "false");
       });
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+      const filter = button.dataset.filter;
+      courseItems.forEach(card => card.classList.toggle("d-none", !(filter === "all" || card.dataset.category === filter)));
+    }));
+
+    // LocalStorage: save and restore only a visitor's unfinished draft, with consent.
+    // This data remains in that visitor's browser and is NOT sent to the business.
+    const contactForm = document.getElementById("contactForm");
+    const draftConsent = document.getElementById("saveDraftConsent");
+    const contactFields = ["contactName", "contactPhone", "contactEmail", "contactCourse", "contactMessage"];
+    const contactStatus = document.getElementById("contactFormStatus");
+
+    function readContactDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+        contactFields.forEach(id => {
+          const field = document.getElementById(id);
+          if (field && typeof draft[id] === "string") field.value = draft[id];
+        });
+        if (draft.saveDraft === true) draftConsent.checked = true;
+        if (draftConsent.checked) contactStatus.textContent = "Your saved draft was restored on this device.";
+      } catch (error) {
+        console.warn("Could not restore enquiry draft:", error);
+      }
+    }
+
+    function saveContactDraft() {
+      if (!draftConsent.checked) {
+        try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (error) { console.warn(error); }
+        return;
+      }
+      const draft = { saveDraft: true, updatedAt: new Date().toISOString() };
+      contactFields.forEach(id => draft[id] = document.getElementById(id).value);
+      try {
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+        contactStatus.textContent = "Draft saved on this device.";
+      } catch (error) {
+        contactStatus.textContent = "Your browser could not save the draft. You can still continue to WhatsApp.";
+        console.warn("LocalStorage unavailable:", error);
+      }
+    }
+
+    readContactDraft();
+    contactFields.forEach(id => {
+      const field = document.getElementById(id);
+      field.addEventListener("input", saveContactDraft);
+      field.addEventListener("change", saveContactDraft);
+    });
+    draftConsent.addEventListener("change", () => {
+      if (draftConsent.checked) saveContactDraft();
+      else {
+        try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (error) { console.warn(error); }
+        contactStatus.textContent = "Saved draft removed from this device.";
+      }
     });
 
-    /* =========================================================
-       18. SYLLABUS ACCESS CONTROL
-       pendingSyllabus stores the URL only while the modal is open.
-       Clicking a syllabus button does NOT navigate to the syllabus.
-       ========================================================= */
+    // Main contact form validation and WhatsApp handoff.
+    contactForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      const phone = document.getElementById("contactPhone").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const course = document.getElementById("contactCourse").value;
+      const messageText = document.getElementById("contactMessage").value.trim();
+
+      const nameField = document.getElementById("contactName");
+      const phoneField = document.getElementById("contactPhone");
+      const emailField = document.getElementById("contactEmail");
+      const courseField = document.getElementById("contactCourse");
+
+      nameField.setCustomValidity(isValidName(name) ? "" : "Please enter at least 2 characters.");
+      phoneField.setCustomValidity(isValidIndianMobile(phone) ? "" : "Enter a valid 10-digit Indian mobile number.");
+      emailField.setCustomValidity(isValidEmail(email) ? "" : "Enter a valid email address.");
+      courseField.setCustomValidity(course ? "" : "Please select a course.");
+
+      if (!contactForm.checkValidity()) {
+        contactForm.classList.add("was-validated");
+        contactForm.reportValidity();
+        contactStatus.textContent = "Please correct the highlighted fields.";
+        return;
+      }
+
+      const whatsappMessage =
+        `Hello KRIYASH Technologies,\n\nNew Website Enquiry\n` +
+        `Name: ${name}\nMobile: ${phone}\nEmail: ${email || "Not provided"}\n` +
+        `Interested In: ${course}\nMessage: ${messageText || "No additional message"}\n\nThank you.`;
+
+      const url = createWhatsAppUrl(whatsappMessage);
+      // Open directly in the user's submit action to reduce popup-blocking.
+      const newWindow = window.open(url, "_blank", "noopener,noreferrer");
+      if (!newWindow) window.location.href = url;
+      contactStatus.textContent = "WhatsApp opened. Please review the message and press Send in WhatsApp.";
+      if (draftConsent.checked) {
+        try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (error) { console.warn(error); }
+      }
+    });
+
+    // SYLLABUS ENQUIRY GATE.
     const gateModalElement = document.getElementById("syllabusGateModal");
     const gateModal = new bootstrap.Modal(gateModalElement);
     const gateCourseName = document.getElementById("gateCourseName");
@@ -1420,138 +652,100 @@
     const sentConfirmation = document.getElementById("sentConfirmation");
     const unlockSyllabusBtn = document.getElementById("unlockSyllabusBtn");
     const resendWhatsAppBtn = document.getElementById("resendWhatsAppBtn");
-
-    // Holds the currently selected syllabus and enquiry details.
     let pendingSyllabus = "";
     let pendingCourse = "";
     let lastGateWhatsAppUrl = "";
 
-    // Open the enquiry gate when a syllabus button is clicked.
-    document.querySelectorAll(".syllabus-btn").forEach(button => {
-      button.addEventListener("click", () => {
-        pendingCourse = button.dataset.course;
-        pendingSyllabus = button.dataset.syllabus;
-        gateCourseName.textContent = pendingCourse;
+    // Only allow local relative syllabus files; reject external or script URLs.
+    function isSafeSyllabusPath(path) {
+      return typeof path === "string" &&
+        /^[a-zA-Z0-9_-]+\.html$/.test(path) &&
+        !path.toLowerCase().startsWith("http");
+    }
 
-        // Reset modal state for every new course selection.
-        gateEnquiryForm.reset();
-        sentConfirmation.checked = false;
-        unlockSyllabusBtn.disabled = true;
-        gateFormPanel.classList.remove("d-none");
-        gateConfirmPanel.classList.add("d-none");
+    document.querySelectorAll(".syllabus-btn").forEach(button => button.addEventListener("click", () => {
+      const course = button.dataset.course || "";
+      const syllabus = button.dataset.syllabus || "";
+      if (!course || !isSafeSyllabusPath(syllabus)) {
+        alert("Syllabus link is not configured correctly. Please contact the website administrator.");
+        return;
+      }
+      pendingCourse = course;
+      pendingSyllabus = syllabus;
+      gateCourseName.textContent = pendingCourse;
+      gateEnquiryForm.reset();
+      gateEnquiryForm.classList.remove("was-validated");
+      ["gateName", "gatePhone", "gateEmail"].forEach(id => document.getElementById(id).setCustomValidity(""));
+      sentConfirmation.checked = false;
+      unlockSyllabusBtn.disabled = true;
+      gateFormPanel.classList.remove("d-none");
+      gateConfirmPanel.classList.add("d-none");
+      lastGateWhatsAppUrl = "";
+      gateModal.show();
+    }));
 
-        gateModal.show();
-      });
-    });
-
-    // Prepare WhatsApp message and open WhatsApp after valid form submission.
-    gateEnquiryForm.addEventListener("submit", (event) => {
+    gateEnquiryForm.addEventListener("submit", event => {
       event.preventDefault();
+      const nameField = document.getElementById("gateName");
+      const phoneField = document.getElementById("gatePhone");
+      const emailField = document.getElementById("gateEmail");
+      const name = nameField.value.trim();
+      const phone = phoneField.value.trim();
+      const email = emailField.value.trim();
 
-      if (!gateEnquiryForm.reportValidity()) return;
+      nameField.setCustomValidity(isValidName(name) ? "" : "Please enter at least 2 characters.");
+      phoneField.setCustomValidity(isValidIndianMobile(phone) ? "" : "Enter a valid 10-digit Indian mobile number.");
+      emailField.setCustomValidity(isValidEmail(email) ? "" : "Enter a valid email address.");
 
-      const name = document.getElementById("gateName").value.trim();
-      const phone = document.getElementById("gatePhone").value.trim();
-      const email = document.getElementById("gateEmail").value.trim();
+      if (!gateEnquiryForm.checkValidity()) {
+        gateEnquiryForm.classList.add("was-validated");
+        gateEnquiryForm.reportValidity();
+        return;
+      }
 
-      const message =
-        `Hello KRIYASH Technologies,\n\n` +
-        `I am interested in the ${pendingCourse} course.\n` +
-        `Name: ${name}\nMobile: ${phone}\n` +
-        `Email: ${email || "Not provided"}\n` +
-        `Please share course details and guidance.\n\nThank you.`;
-
+      const message = `Hello KRIYASH Technologies,\n\nI am interested in the ${pendingCourse} course.\nName: ${name}\nMobile: ${phone}\nEmail: ${email || "Not provided"}\nPlease share course details and guidance.\n\nThank you.`;
       lastGateWhatsAppUrl = createWhatsAppUrl(message);
-
-      // Open synchronously in the submit interaction to reduce popup-blocking risk.
       const whatsappWindow = window.open(lastGateWhatsAppUrl, "_blank", "noopener,noreferrer");
-
-      // If the browser blocks a new tab, send the visitor to WhatsApp in the same tab.
       if (!whatsappWindow) {
         window.location.href = lastGateWhatsAppUrl;
         return;
       }
-
       gateFormPanel.classList.add("d-none");
       gateConfirmPanel.classList.remove("d-none");
     });
 
-    // Enable the confirmation button only after the visitor checks the confirmation box.
     sentConfirmation.addEventListener("change", () => {
       unlockSyllabusBtn.disabled = !sentConfirmation.checked;
     });
-
-    // Allow the visitor to open WhatsApp again if they closed it accidentally.
     resendWhatsAppBtn.addEventListener("click", () => {
-      if (lastGateWhatsAppUrl) window.open(lastGateWhatsAppUrl, "_blank", "noopener,noreferrer");
+      if (lastGateWhatsAppUrl) {
+        const opened = window.open(lastGateWhatsAppUrl, "_blank", "noopener,noreferrer");
+        if (!opened) window.location.href = lastGateWhatsAppUrl;
+      }
     });
-
-    // Final step: open the selected syllabus only after visitor confirmation.
     unlockSyllabusBtn.addEventListener("click", () => {
-      if (!sentConfirmation.checked || !pendingSyllabus) return;
-
-      // Open the configured syllabus page in a new tab.
+      if (!sentConfirmation.checked || !isSafeSyllabusPath(pendingSyllabus)) return;
       window.open(pendingSyllabus, "_blank", "noopener,noreferrer");
       gateModal.hide();
-
-      // Clear pending details after successful user-triggered navigation.
       pendingSyllabus = "";
       pendingCourse = "";
       lastGateWhatsAppUrl = "";
     });
-
-    // Clear pending values when the modal closes, so an old URL is not reused.
     gateModalElement.addEventListener("hidden.bs.modal", () => {
       pendingSyllabus = "";
       pendingCourse = "";
       lastGateWhatsAppUrl = "";
     });
 
-    /* =========================================================
-       19. SCHOOL COURSE ENQUIRY BUTTONS
-       These buttons open WhatsApp with the selected grade.
-       ========================================================= */
-    document.querySelectorAll(".school-enquiry").forEach(button => {
-      button.addEventListener("click", () => {
-        const course = button.dataset.course;
-        const message = `Hello KRIYASH Technologies, I want details about ${course}. Please share the syllabus, fee and batch details.`;
-        window.open(createWhatsAppUrl(message), "_blank", "noopener,noreferrer");
-      });
-    });
+    // SCHOOL ENQUIRY BUTTONS.
+    document.querySelectorAll(".school-enquiry").forEach(button => button.addEventListener("click", () => {
+      const course = button.dataset.course || "School Coding";
+      const message = `Hello KRIYASH Technologies,\nI want details about ${course}.\nPlease share the syllabus, fees and batch details.\nThank you.`;
+      const opened = window.open(createWhatsAppUrl(message), "_blank", "noopener,noreferrer");
+      if (!opened) window.location.href = createWhatsAppUrl(message);
+    }));
 
-    /* =========================================================
-       20. CONTACT FORM -> WHATSAPP
-       This is a front-end WhatsApp handoff, not database storage.
-       ========================================================= */
-    const contactForm = document.getElementById("contactForm");
-    const contactFormStatus = document.getElementById("contactFormStatus");
-
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      if (!contactForm.reportValidity()) return;
-
-      const name = document.getElementById("contactName").value.trim();
-      const phone = document.getElementById("contactPhone").value.trim();
-      const email = document.getElementById("contactEmail").value.trim();
-      const course = document.getElementById("contactCourse").value;
-      const messageText = document.getElementById("contactMessage").value.trim();
-
-      const message =
-        `Hello KRIYASH Technologies,\n\n` +
-        `New Website Enquiry\n` +
-        `Name: ${name}\nMobile: ${phone}\n` +
-        `Email: ${email || "Not provided"}\nInterested In: ${course}\n` +
-        `Message: ${messageText || "No additional message"}\n\nThank you.`;
-
-      contactFormStatus.textContent = "Opening WhatsApp. Please review and send your message.";
-      window.open(createWhatsAppUrl(message), "_blank", "noopener,noreferrer");
-    });
-
-    /* =========================================================
-       21. DYNAMIC FOOTER YEAR
-       Automatically updates the copyright year.
-       ========================================================= */
+    // Footer year.
     document.getElementById("currentYear").textContent = new Date().getFullYear();
   </script>
 </body>
