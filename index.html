@@ -549,6 +549,9 @@
       </div>
     </section>
 
+
+    
+
     <!-- SCHOOL CODING -->
     <section class="school-section" id="school-courses">
       <div class="container">
@@ -702,289 +705,989 @@
     </div></div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    "use strict";
+  
+<!-- =========================================================
+     KRIYASH TECHNOLOGIES
+     COMPLETE JAVASCRIPT
+     Bootstrap 5.3.3
+========================================================= -->
 
-    // WEBSITE CONFIGURATION
-    const WHATSAPP_NUMBER = "917350059415";
-    const DRAFT_STORAGE_KEY = "kriyash_enquiry_draft_v1";
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    // Build a valid WhatsApp click-to-chat URL.
-    function createWhatsAppUrl(message) {
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+<script>
+"use strict";
+
+/* =========================================================
+   1. WEBSITE CONFIGURATION
+========================================================= */
+
+const WHATSAPP_NUMBER = "917350059415";
+const DRAFT_STORAGE_KEY = "kriyash_enquiry_draft_v1";
+
+
+/* =========================================================
+   2. COMMON HELPER FUNCTIONS
+========================================================= */
+
+// Generate WhatsApp URL
+function createWhatsAppUrl(message) {
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+// Validate Indian mobile number
+function isValidIndianMobile(value) {
+    const digits = value.replace(/\D/g, "");
+    return /^[6-9]\d{9}$/.test(digits);
+}
+
+// Validate name
+function isValidName(value) {
+    return value.trim().length >= 2 &&
+           value.trim().length <= 60;
+}
+
+// Validate email (optional)
+function isValidEmail(value) {
+    if (!value.trim()) return true;
+
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+}
+
+// Open WhatsApp
+function openWhatsApp(message) {
+    const url = createWhatsAppUrl(message);
+    const opened = window.open(url, "_blank", "noopener,noreferrer");
+
+    if (!opened) {
+        window.location.href = url;
     }
 
-    // Basic validation helpers.
-    function isValidIndianMobile(value) {
-      const digits = value.replace(/\D/g, "");
-      return /^[6-9]\d{9}$/.test(digits);
-    }
-    function isValidName(value) {
-      return value.trim().length >= 2 && value.trim().length <= 60;
-    }
-    function isValidEmail(value) {
-      if (!value.trim()) return true;
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+    return url;
+}
+
+
+/* =========================================================
+   3. NAVBAR SCROLL EFFECT
+========================================================= */
+
+const navbar = document.getElementById("mainNavbar");
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+
+    const scrolled = window.scrollY > 40;
+
+    if (navbar) {
+        navbar.classList.toggle("scrolled", scrolled);
     }
 
-    // Navbar shadow and back-to-top visibility.
-    const navbar = document.getElementById("mainNavbar");
-    const backToTop = document.getElementById("backToTop");
-    window.addEventListener("scroll", () => {
-      const scrolled = window.scrollY > 40;
-      navbar.classList.toggle("scrolled", scrolled);
-      backToTop.style.display = window.scrollY > 450 ? "grid" : "none";
-    }, { passive: true });
-    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    if (backToTop) {
+        backToTop.style.display =
+            window.scrollY > 450 ? "grid" : "none";
+    }
 
-    // Active navigation section observer.
-    const navLinks = document.querySelectorAll(".navbar .nav-link");
-    const pageSections = document.querySelectorAll("main section[id]");
-    if ("IntersectionObserver" in window) {
-      const sectionObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
-          }
+}, { passive: true });
+
+
+/* =========================================================
+   4. BACK TO TOP BUTTON
+========================================================= */
+
+if (backToTop) {
+
+    backToTop.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
         });
-      }, { rootMargin: "-35% 0px -55% 0px" });
-      pageSections.forEach(section => sectionObserver.observe(section));
 
-      // Reveal animation.
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
+    });
+
+}
+
+
+/* =========================================================
+   5. ACTIVE NAVIGATION SECTION
+========================================================= */
+
+const navLinks = document.querySelectorAll(
+    ".navbar .nav-link"
+);
+
+const pageSections = document.querySelectorAll(
+    "main section[id]"
+);
+
+if ("IntersectionObserver" in window) {
+
+    const sectionObserver = new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    navLinks.forEach(link => {
+
+                        link.classList.toggle(
+                            "active",
+                            link.getAttribute("href") ===
+                            `#${entry.target.id}`
+                        );
+
+                    });
+
+                }
+
+            });
+
+        },
+        {
+            rootMargin: "-35% 0px -55% 0px"
+        }
+    );
+
+    pageSections.forEach(section => {
+        sectionObserver.observe(section);
+    });
+
+}
+
+
+/* =========================================================
+   6. SCROLL REVEAL ANIMATION
+========================================================= */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12
+        }
+    );
+
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+
+}
+
+
+/* =========================================================
+   7. MOBILE NAVBAR AUTO CLOSE
+========================================================= */
+
+navLinks.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        const menu = document.getElementById("mainMenu");
+
+        if (!menu) return;
+
+        const collapse =
+            bootstrap.Collapse.getInstance(menu);
+
+        if (collapse) {
+            collapse.hide();
+        }
+
+    });
+
+});
+
+
+/* =========================================================
+   8. IT COURSE FILTER SYSTEM
+========================================================= */
+
+const filterButtons =
+    document.querySelectorAll(".filter-btn");
+
+const courseItems =
+    document.querySelectorAll(".course-item");
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        // Remove active class
+        filterButtons.forEach(item => {
+
+            item.classList.remove("active");
+
+            item.setAttribute("aria-pressed", "false");
+
         });
-      }, { threshold: 0.12 });
-      document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
-    } else {
-      document.querySelectorAll(".reveal").forEach(element => element.classList.add("visible"));
-    }
 
-    // Close mobile navigation after selecting a link.
-    navLinks.forEach(link => link.addEventListener("click", () => {
-      const menu = document.getElementById("mainMenu");
-      const collapse = bootstrap.Collapse.getInstance(menu);
-      if (collapse) collapse.hide();
-    }));
+        // Activate selected filter
+        button.classList.add("active");
 
-    // IT course filters.
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const courseItems = document.querySelectorAll(".course-item");
-    filterButtons.forEach(button => button.addEventListener("click", () => {
-      filterButtons.forEach(item => {
-        item.classList.remove("active");
-        item.setAttribute("aria-pressed", "false");
-      });
-      button.classList.add("active");
-      button.setAttribute("aria-pressed", "true");
-      const filter = button.dataset.filter;
-      courseItems.forEach(card => card.classList.toggle("d-none", !(filter === "all" || card.dataset.category === filter)));
-    }));
+        button.setAttribute("aria-pressed", "true");
 
-    // LocalStorage: save and restore only a visitor's unfinished draft, with consent.
-    // This data remains in that visitor's browser and is NOT sent to the business.
-    const contactForm = document.getElementById("contactForm");
-    const draftConsent = document.getElementById("saveDraftConsent");
-    const contactFields = ["contactName", "contactPhone", "contactEmail", "contactCourse", "contactMessage"];
-    const contactStatus = document.getElementById("contactFormStatus");
+        const filter = button.dataset.filter;
 
-    function readContactDraft() {
-      try {
-        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        // Filter course cards
+        courseItems.forEach(card => {
+
+            const category = card.dataset.category;
+
+            const show =
+                filter === "all" || category === filter;
+
+            card.classList.toggle("d-none", !show);
+
+        });
+
+    });
+
+});
+
+
+/* =========================================================
+   9. CONTACT FORM ELEMENTS
+========================================================= */
+
+const contactForm =
+    document.getElementById("contactForm");
+
+const draftConsent =
+    document.getElementById("saveDraftConsent");
+
+const contactStatus =
+    document.getElementById("contactFormStatus");
+
+const contactFields = [
+    "contactName",
+    "contactPhone",
+    "contactEmail",
+    "contactCourse",
+    "contactMessage"
+];
+
+
+/* =========================================================
+   10. RESTORE SAVED ENQUIRY DRAFT
+========================================================= */
+
+function readContactDraft() {
+
+    if (!contactForm || !draftConsent) return;
+
+    try {
+
+        const raw =
+            localStorage.getItem(DRAFT_STORAGE_KEY);
+
         if (!raw) return;
+
         const draft = JSON.parse(raw);
+
         contactFields.forEach(id => {
-          const field = document.getElementById(id);
-          if (field && typeof draft[id] === "string") field.value = draft[id];
+
+            const field = document.getElementById(id);
+
+            if (field && typeof draft[id] === "string") {
+                field.value = draft[id];
+            }
+
         });
-        if (draft.saveDraft === true) draftConsent.checked = true;
-        if (draftConsent.checked) contactStatus.textContent = "Your saved draft was restored on this device.";
-      } catch (error) {
-        console.warn("Could not restore enquiry draft:", error);
-      }
+
+        if (draft.saveDraft === true) {
+
+            draftConsent.checked = true;
+
+            if (contactStatus) {
+                contactStatus.textContent =
+                    "Your saved enquiry draft was restored.";
+            }
+
+        }
+
+    } catch (error) {
+
+        console.warn("Draft restoration error:", error);
+
     }
 
-    function saveContactDraft() {
-      if (!draftConsent.checked) {
-        try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (error) { console.warn(error); }
+}
+
+
+/* =========================================================
+   11. SAVE ENQUIRY DRAFT
+========================================================= */
+
+function saveContactDraft() {
+
+    if (!contactForm || !draftConsent) return;
+
+    // Remove saved draft if consent is disabled
+    if (!draftConsent.checked) {
+
+        try {
+            localStorage.removeItem(DRAFT_STORAGE_KEY);
+        } catch (error) {
+            console.warn(error);
+        }
+
         return;
-      }
-      const draft = { saveDraft: true, updatedAt: new Date().toISOString() };
-      contactFields.forEach(id => draft[id] = document.getElementById(id).value);
-      try {
-        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
-        contactStatus.textContent = "Draft saved on this device.";
-      } catch (error) {
-        contactStatus.textContent = "Your browser could not save the draft. You can still continue to WhatsApp.";
-        console.warn("LocalStorage unavailable:", error);
-      }
     }
+
+    const draft = {
+        saveDraft: true,
+        updatedAt: new Date().toISOString()
+    };
+
+    contactFields.forEach(id => {
+
+        const field = document.getElementById(id);
+
+        if (field) {
+            draft[id] = field.value;
+        }
+
+    });
+
+    try {
+
+        localStorage.setItem(
+            DRAFT_STORAGE_KEY,
+            JSON.stringify(draft)
+        );
+
+        if (contactStatus) {
+            contactStatus.textContent =
+                "Enquiry draft saved on this device.";
+        }
+
+    } catch (error) {
+
+        if (contactStatus) {
+            contactStatus.textContent =
+                "Unable to save draft. You can still continue to WhatsApp.";
+        }
+
+        console.warn("LocalStorage error:", error);
+
+    }
+
+}
+
+
+/* =========================================================
+   12. INITIALIZE DRAFT SYSTEM
+========================================================= */
+
+if (contactForm && draftConsent) {
 
     readContactDraft();
+
     contactFields.forEach(id => {
-      const field = document.getElementById(id);
-      field.addEventListener("input", saveContactDraft);
-      field.addEventListener("change", saveContactDraft);
+
+        const field = document.getElementById(id);
+
+        if (!field) return;
+
+        field.addEventListener("input", saveContactDraft);
+
+        field.addEventListener("change", saveContactDraft);
+
     });
+
     draftConsent.addEventListener("change", () => {
-      if (draftConsent.checked) saveContactDraft();
-      else {
-        try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (error) { console.warn(error); }
-        contactStatus.textContent = "Saved draft removed from this device.";
-      }
+
+        if (draftConsent.checked) {
+
+            saveContactDraft();
+
+        } else {
+
+            try {
+                localStorage.removeItem(DRAFT_STORAGE_KEY);
+            } catch (error) {
+                console.warn(error);
+            }
+
+            if (contactStatus) {
+                contactStatus.textContent =
+                    "Saved enquiry draft removed from this device.";
+            }
+
+        }
+
     });
 
-    // Main contact form validation and WhatsApp handoff.
+}
+
+
+/* =========================================================
+   13. MAIN CONTACT FORM VALIDATION
+========================================================= */
+
+if (contactForm) {
+
     contactForm.addEventListener("submit", event => {
-      event.preventDefault();
-      const name = document.getElementById("contactName").value.trim();
-      const phone = document.getElementById("contactPhone").value.trim();
-      const email = document.getElementById("contactEmail").value.trim();
-      const course = document.getElementById("contactCourse").value;
-      const messageText = document.getElementById("contactMessage").value.trim();
 
-      const nameField = document.getElementById("contactName");
-      const phoneField = document.getElementById("contactPhone");
-      const emailField = document.getElementById("contactEmail");
-      const courseField = document.getElementById("contactCourse");
+        event.preventDefault();
 
-      nameField.setCustomValidity(isValidName(name) ? "" : "Please enter at least 2 characters.");
-      phoneField.setCustomValidity(isValidIndianMobile(phone) ? "" : "Enter a valid 10-digit Indian mobile number.");
-      emailField.setCustomValidity(isValidEmail(email) ? "" : "Enter a valid email address.");
-      courseField.setCustomValidity(course ? "" : "Please select a course.");
+        const nameField =
+            document.getElementById("contactName");
 
-      if (!contactForm.checkValidity()) {
-        contactForm.classList.add("was-validated");
-        contactForm.reportValidity();
-        contactStatus.textContent = "Please correct the highlighted fields.";
-        return;
-      }
+        const phoneField =
+            document.getElementById("contactPhone");
 
-      const whatsappMessage =
-        `Hello KRIYASH Technologies,\n\nNew Website Enquiry\n` +
-        `Name: ${name}\nMobile: ${phone}\nEmail: ${email || "Not provided"}\n` +
-        `Interested In: ${course}\nMessage: ${messageText || "No additional message"}\n\nThank you.`;
+        const emailField =
+            document.getElementById("contactEmail");
 
-      const url = createWhatsAppUrl(whatsappMessage);
-      // Open directly in the user's submit action to reduce popup-blocking.
-      const newWindow = window.open(url, "_blank", "noopener,noreferrer");
-      if (!newWindow) window.location.href = url;
-      contactStatus.textContent = "WhatsApp opened. Please review the message and press Send in WhatsApp.";
-      if (draftConsent.checked) {
-        try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (error) { console.warn(error); }
-      }
+        const courseField =
+            document.getElementById("contactCourse");
+
+        const name = nameField.value.trim();
+
+        const phone = phoneField.value.trim();
+
+        const email = emailField.value.trim();
+
+        const course = courseField.value;
+
+        const messageText =
+            document.getElementById("contactMessage").value.trim();
+
+
+        // Validation
+        nameField.setCustomValidity(
+            isValidName(name)
+                ? ""
+                : "Please enter a valid name."
+        );
+
+        phoneField.setCustomValidity(
+            isValidIndianMobile(phone)
+                ? ""
+                : "Enter a valid 10-digit Indian mobile number."
+        );
+
+        emailField.setCustomValidity(
+            isValidEmail(email)
+                ? ""
+                : "Enter a valid email address."
+        );
+
+        courseField.setCustomValidity(
+            course
+                ? ""
+                : "Please select a course."
+        );
+
+
+        // Check form validity
+        if (!contactForm.checkValidity()) {
+
+            contactForm.classList.add("was-validated");
+
+            contactForm.reportValidity();
+
+            if (contactStatus) {
+                contactStatus.textContent =
+                    "Please correct the highlighted fields.";
+            }
+
+            return;
+
+        }
+
+
+        // Create WhatsApp enquiry
+        const whatsappMessage =
+
+            `Hello KRIYASH Technologies,
+
+New Website Enquiry
+
+Name: ${name}
+Mobile: ${phone}
+Email: ${email || "Not provided"}
+Interested In: ${course}
+Message: ${messageText || "No additional message"}
+
+Thank you.`;
+
+
+        openWhatsApp(whatsappMessage);
+
+
+        if (contactStatus) {
+
+            contactStatus.textContent =
+                "WhatsApp opened. Review your enquiry and press Send.";
+
+        }
+
+
+        // Clear saved draft after successful handoff
+        if (draftConsent && draftConsent.checked) {
+
+            try {
+                localStorage.removeItem(DRAFT_STORAGE_KEY);
+            } catch (error) {
+                console.warn(error);
+            }
+
+        }
+
     });
 
-    // SYLLABUS ENQUIRY GATE.
-    const gateModalElement = document.getElementById("syllabusGateModal");
-    const gateModal = new bootstrap.Modal(gateModalElement);
-    const gateCourseName = document.getElementById("gateCourseName");
-    const gateFormPanel = document.getElementById("gateFormPanel");
-    const gateConfirmPanel = document.getElementById("gateConfirmPanel");
-    const gateEnquiryForm = document.getElementById("gateEnquiryForm");
-    const sentConfirmation = document.getElementById("sentConfirmation");
-    const unlockSyllabusBtn = document.getElementById("unlockSyllabusBtn");
-    const resendWhatsAppBtn = document.getElementById("resendWhatsAppBtn");
-    let pendingSyllabus = "";
-    let pendingCourse = "";
-    let lastGateWhatsAppUrl = "";
+}
 
-    // Only allow local relative syllabus files; reject external or script URLs.
-    function isSafeSyllabusPath(path) {
-      return typeof path === "string" &&
-        /^[a-zA-Z0-9_-]+\.html$/.test(path) &&
-        !path.toLowerCase().startsWith("http");
-    }
 
-    document.querySelectorAll(".syllabus-btn").forEach(button => button.addEventListener("click", () => {
-      const course = button.dataset.course || "";
-      const syllabus = button.dataset.syllabus || "";
-      if (!course || !isSafeSyllabusPath(syllabus)) {
-        alert("Syllabus link is not configured correctly. Please contact the website administrator.");
-        return;
-      }
-      pendingCourse = course;
-      pendingSyllabus = syllabus;
-      gateCourseName.textContent = pendingCourse;
-      gateEnquiryForm.reset();
-      gateEnquiryForm.classList.remove("was-validated");
-      ["gateName", "gatePhone", "gateEmail"].forEach(id => document.getElementById(id).setCustomValidity(""));
-      sentConfirmation.checked = false;
-      unlockSyllabusBtn.disabled = true;
-      gateFormPanel.classList.remove("d-none");
-      gateConfirmPanel.classList.add("d-none");
-      lastGateWhatsAppUrl = "";
-      gateModal.show();
-    }));
+/* =========================================================
+   14. SYLLABUS ENQUIRY GATE SYSTEM
+========================================================= */
+
+const gateModalElement =
+    document.getElementById("syllabusGateModal");
+
+let gateModal = null;
+
+if (gateModalElement) {
+
+    gateModal = new bootstrap.Modal(gateModalElement);
+
+}
+
+const gateCourseName =
+    document.getElementById("gateCourseName");
+
+const gateFormPanel =
+    document.getElementById("gateFormPanel");
+
+const gateConfirmPanel =
+    document.getElementById("gateConfirmPanel");
+
+const gateEnquiryForm =
+    document.getElementById("gateEnquiryForm");
+
+const sentConfirmation =
+    document.getElementById("sentConfirmation");
+
+const unlockSyllabusBtn =
+    document.getElementById("unlockSyllabusBtn");
+
+const resendWhatsAppBtn =
+    document.getElementById("resendWhatsAppBtn");
+
+
+let pendingSyllabus = "";
+
+let pendingCourse = "";
+
+let lastGateWhatsAppUrl = "";
+
+
+/* =========================================================
+   15. SYLLABUS FILE SECURITY VALIDATION
+========================================================= */
+
+function isSafeSyllabusPath(path) {
+
+    return typeof path === "string" &&
+        /^[a-zA-Z0-9_-]+\.html$/.test(path);
+
+}
+
+
+/* =========================================================
+   16. OPEN SYLLABUS ENQUIRY MODAL
+========================================================= */
+
+document.querySelectorAll(".syllabus-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const course =
+            button.dataset.course || "";
+
+        const syllabus =
+            button.dataset.syllabus || "";
+
+
+        // Validate syllabus file
+        if (!course || !isSafeSyllabusPath(syllabus)) {
+
+            alert(
+                "Syllabus link is not configured correctly. Please contact the administrator."
+            );
+
+            return;
+
+        }
+
+
+        pendingCourse = course;
+
+        pendingSyllabus = syllabus;
+
+
+        if (gateCourseName) {
+            gateCourseName.textContent = pendingCourse;
+        }
+
+        if (gateEnquiryForm) {
+
+            gateEnquiryForm.reset();
+
+            gateEnquiryForm.classList.remove(
+                "was-validated"
+            );
+
+        }
+
+
+        ["gateName", "gatePhone", "gateEmail"].forEach(id => {
+
+            const field = document.getElementById(id);
+
+            if (field) {
+                field.setCustomValidity("");
+            }
+
+        });
+
+
+        if (sentConfirmation) {
+            sentConfirmation.checked = false;
+        }
+
+        if (unlockSyllabusBtn) {
+            unlockSyllabusBtn.disabled = true;
+        }
+
+        if (gateFormPanel) {
+            gateFormPanel.classList.remove("d-none");
+        }
+
+        if (gateConfirmPanel) {
+            gateConfirmPanel.classList.add("d-none");
+        }
+
+        lastGateWhatsAppUrl = "";
+
+
+        if (gateModal) {
+            gateModal.show();
+        }
+
+    });
+
+});
+
+
+/* =========================================================
+   17. SYLLABUS ENQUIRY FORM SUBMISSION
+========================================================= */
+
+if (gateEnquiryForm) {
 
     gateEnquiryForm.addEventListener("submit", event => {
-      event.preventDefault();
-      const nameField = document.getElementById("gateName");
-      const phoneField = document.getElementById("gatePhone");
-      const emailField = document.getElementById("gateEmail");
-      const name = nameField.value.trim();
-      const phone = phoneField.value.trim();
-      const email = emailField.value.trim();
 
-      nameField.setCustomValidity(isValidName(name) ? "" : "Please enter at least 2 characters.");
-      phoneField.setCustomValidity(isValidIndianMobile(phone) ? "" : "Enter a valid 10-digit Indian mobile number.");
-      emailField.setCustomValidity(isValidEmail(email) ? "" : "Enter a valid email address.");
+        event.preventDefault();
 
-      if (!gateEnquiryForm.checkValidity()) {
-        gateEnquiryForm.classList.add("was-validated");
-        gateEnquiryForm.reportValidity();
-        return;
-      }
 
-      const message = `Hello KRIYASH Technologies,\n\nI am interested in the ${pendingCourse} course.\nName: ${name}\nMobile: ${phone}\nEmail: ${email || "Not provided"}\nPlease share course details and guidance.\n\nThank you.`;
-      lastGateWhatsAppUrl = createWhatsAppUrl(message);
-      const whatsappWindow = window.open(lastGateWhatsAppUrl, "_blank", "noopener,noreferrer");
-      if (!whatsappWindow) {
-        window.location.href = lastGateWhatsAppUrl;
-        return;
-      }
-      gateFormPanel.classList.add("d-none");
-      gateConfirmPanel.classList.remove("d-none");
+        const nameField =
+            document.getElementById("gateName");
+
+        const phoneField =
+            document.getElementById("gatePhone");
+
+        const emailField =
+            document.getElementById("gateEmail");
+
+
+        const name = nameField.value.trim();
+
+        const phone = phoneField.value.trim();
+
+        const email = emailField.value.trim();
+
+
+        // Validate details
+        nameField.setCustomValidity(
+            isValidName(name)
+                ? ""
+                : "Please enter a valid name."
+        );
+
+        phoneField.setCustomValidity(
+            isValidIndianMobile(phone)
+                ? ""
+                : "Enter a valid 10-digit Indian mobile number."
+        );
+
+        emailField.setCustomValidity(
+            isValidEmail(email)
+                ? ""
+                : "Enter a valid email address."
+        );
+
+
+        if (!gateEnquiryForm.checkValidity()) {
+
+            gateEnquiryForm.classList.add("was-validated");
+
+            gateEnquiryForm.reportValidity();
+
+            return;
+
+        }
+
+
+        // Create syllabus enquiry message
+        const message =
+
+            `Hello KRIYASH Technologies,
+
+I am interested in the ${pendingCourse} course.
+
+Name: ${name}
+Mobile: ${phone}
+Email: ${email || "Not provided"}
+
+Please share course details and guidance.
+
+Thank you.`;
+
+
+        lastGateWhatsAppUrl =
+            createWhatsAppUrl(message);
+
+
+        const whatsappWindow = window.open(
+            lastGateWhatsAppUrl,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+
+        if (!whatsappWindow) {
+
+            window.location.href =
+                lastGateWhatsAppUrl;
+
+            return;
+
+        }
+
+
+        // Show confirmation panel
+        gateFormPanel.classList.add("d-none");
+
+        gateConfirmPanel.classList.remove("d-none");
+
     });
+
+}
+
+
+/* =========================================================
+   18. SYLLABUS WHATSAPP CONFIRMATION
+========================================================= */
+
+if (sentConfirmation && unlockSyllabusBtn) {
 
     sentConfirmation.addEventListener("change", () => {
-      unlockSyllabusBtn.disabled = !sentConfirmation.checked;
+
+        unlockSyllabusBtn.disabled =
+            !sentConfirmation.checked;
+
     });
+
+}
+
+
+/* =========================================================
+   19. RESEND WHATSAPP ENQUIRY
+========================================================= */
+
+if (resendWhatsAppBtn) {
+
     resendWhatsAppBtn.addEventListener("click", () => {
-      if (lastGateWhatsAppUrl) {
-        const opened = window.open(lastGateWhatsAppUrl, "_blank", "noopener,noreferrer");
-        if (!opened) window.location.href = lastGateWhatsAppUrl;
-      }
+
+        if (lastGateWhatsAppUrl) {
+
+            const opened = window.open(
+                lastGateWhatsAppUrl,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+            if (!opened) {
+                window.location.href = lastGateWhatsAppUrl;
+            }
+
+        }
+
     });
+
+}
+
+
+/* =========================================================
+   20. UNLOCK SYLLABUS
+========================================================= */
+
+if (unlockSyllabusBtn) {
+
     unlockSyllabusBtn.addEventListener("click", () => {
-      if (!sentConfirmation.checked || !isSafeSyllabusPath(pendingSyllabus)) return;
-      window.open(pendingSyllabus, "_blank", "noopener,noreferrer");
-      gateModal.hide();
-      pendingSyllabus = "";
-      pendingCourse = "";
-      lastGateWhatsAppUrl = "";
-    });
-    gateModalElement.addEventListener("hidden.bs.modal", () => {
-      pendingSyllabus = "";
-      pendingCourse = "";
-      lastGateWhatsAppUrl = "";
+
+        if (
+            !sentConfirmation ||
+            !sentConfirmation.checked ||
+            !isSafeSyllabusPath(pendingSyllabus)
+        ) {
+            return;
+        }
+
+
+        // Open syllabus after visitor confirmation
+        window.open(
+            pendingSyllabus,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+
+        if (gateModal) {
+            gateModal.hide();
+        }
+
+
+        pendingSyllabus = "";
+
+        pendingCourse = "";
+
+        lastGateWhatsAppUrl = "";
+
     });
 
-    // SCHOOL ENQUIRY BUTTONS.
-    document.querySelectorAll(".school-enquiry").forEach(button => button.addEventListener("click", () => {
-      const course = button.dataset.course || "School Coding";
-      const message = `Hello KRIYASH Technologies,\nI want details about ${course}.\nPlease share the syllabus, fees and batch details.\nThank you.`;
-      const opened = window.open(createWhatsAppUrl(message), "_blank", "noopener,noreferrer");
-      if (!opened) window.location.href = createWhatsAppUrl(message);
-    }));
+}
 
-    // Footer year.
-    document.getElementById("currentYear").textContent = new Date().getFullYear();
-  </script>
+
+/* =========================================================
+   21. RESET SYLLABUS MODAL WHEN CLOSED
+========================================================= */
+
+if (gateModalElement) {
+
+    gateModalElement.addEventListener(
+        "hidden.bs.modal",
+        () => {
+
+            pendingSyllabus = "";
+
+            pendingCourse = "";
+
+            lastGateWhatsAppUrl = "";
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   22. SCHOOL COURSE ENQUIRY BUTTONS
+========================================================= */
+
+document.querySelectorAll(".school-enquiry").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const course =
+            button.dataset.course || "School Coding";
+
+
+        const message =
+
+            `Hello KRIYASH Technologies,
+
+I want details about ${course}.
+
+Please share:
+1. Course syllabus
+2. Course fees
+3. Batch details
+4. Admission process
+
+Thank you.`;
+
+
+        openWhatsApp(message);
+
+    });
+
+});
+
+
+/* =========================================================
+   23. FOOTER DYNAMIC COPYRIGHT YEAR
+========================================================= */
+
+const currentYear =
+    document.getElementById("currentYear");
+
+if (currentYear) {
+
+    currentYear.textContent =
+        new Date().getFullYear();
+
+}
+
+
+/* =========================================================
+   24. WEBSITE INITIALIZATION
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    console.log(
+        "%cKRIYASH TECHNOLOGIES",
+        "color:#d4af37;font-size:22px;font-weight:bold;"
+    );
+
+    console.log(
+        "Learn • Code • Build"
+    );
+
+    console.log(
+        "Website JavaScript initialized successfully."
+    );
+
+});
+
+</script>
 </body>
 </html>
