@@ -115,6 +115,178 @@
     @media(max-width:991px){section{padding:72px 0}.navbar-collapse{background:#0b1c32;border:1px solid var(--border);border-radius:15px;padding:14px;margin-top:12px}.hero{min-height:auto;padding-top:125px}.hero-visual{min-height:340px;margin-top:15px}.chip-two{right:0}}
     @media(max-width:575px){.hero h1{font-size:2.65rem}.hero-stats{gap:18px}.hero-visual{min-height:295px}.floating-chip{font-size:.76rem;padding:8px 10px}.hero-core i{font-size:3.2rem}.trainer-photo{height:330px}.grade-features{min-height:0}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* ABOUT SECTION BACKGROUND */
+.about-section {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0;
+    background:
+        radial-gradient(circle at 15% 50%, rgba(0,150,255,.15), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(255,193,7,.10), transparent 30%),
+        linear-gradient(135deg, #071426, #0b1e38, #071426);
+}
+
+/* LOGO WRAPPER */
+.about-logo-wrapper {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+/* GLOW EFFECT */
+.logo-glow {
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #007bff, #00d4ff, #ffc107);
+    filter: blur(65px);
+    opacity: .4;
+    animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* ROTATING CIRCLES */
+.logo-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0,190,255,.4);
+}
+
+.circle-one {
+    width: 350px;
+    height: 350px;
+    animation: rotateCircle 18s linear infinite;
+}
+
+.circle-two {
+    width: 390px;
+    height: 390px;
+    border-color: rgba(255,193,7,.3);
+    animation: rotateCircle 25s linear infinite reverse;
+}
+
+/* LOGO CARD */
+.about-logo-card {
+    position: relative;
+    z-index: 2;
+    width: 290px;
+    height: 290px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 35px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.25);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 25px 60px rgba(0,0,0,.4);
+    animation: floatingLogo 4s ease-in-out infinite;
+    transition: .5s ease;
+}
+
+.about-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 20px rgba(0,174,255,.3));
+    transition: .5s ease;
+}
+
+/* 3D HOVER */
+.about-logo-card:hover {
+    animation-play-state: paused;
+    transform: translateY(-12px) rotateY(12deg) rotateX(8deg) scale(1.06);
+    border-color: #ffc107;
+    box-shadow: 0 35px 80px rgba(0,153,255,.3);
+}
+
+.about-logo-card:hover .about-logo-img {
+    transform: translateZ(30px) scale(1.05);
+}
+
+/* FLOATING BADGE */
+.logo-badge {
+    position: absolute;
+    z-index: 3;
+    bottom: 35px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 20px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #087cf0, #064b9e);
+    border: 1px solid rgba(255,255,255,.25);
+    box-shadow: 0 10px 30px rgba(0,123,255,.35);
+    animation: badgeFloat 3s ease-in-out infinite;
+}
+
+.logo-badge i {
+    color: #ffc107;
+    font-size: 18px;
+}
+
+/* ANIMATIONS */
+@keyframes floatingLogo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes badgeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: .25; transform: scale(.9); }
+    50% { opacity: .5; transform: scale(1.1); }
+}
+
+@keyframes rotateCircle {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 991px) {
+    .about-logo-wrapper { min-height: 370px; }
+    .about-logo-card { width: 260px; height: 260px; }
+    .circle-one { width: 310px; height: 310px; }
+    .circle-two { width: 340px; height: 340px; }
+}
+
+@media(max-width: 576px) {
+    .about-logo-wrapper { min-height: 320px; }
+    .about-logo-card { width: 220px; height: 220px; }
+    .circle-one { width: 260px; height: 260px; }
+    .circle-two { width: 290px; height: 290px; }
+    .logo-glow { width: 220px; height: 220px; }
+    .logo-badge {
+        bottom: 0;
+        right: 0;
+        font-size: 11px;
+        padding: 10px 15px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+@media(prefers-reduced-motion: reduce) {
+    .about-logo-card,
+    .logo-glow,
+    .logo-circle,
+    .logo-badge {
+        animation: none !important;
+    }
+}
+
+    
   </style>
 </head>
 
@@ -181,28 +353,94 @@
     </section>
 
     <!-- ABOUT -->
-    <section class="about-section" id="about">
-      <div class="container"><div class="row align-items-center g-5">
-        <div class="col-lg-5 reveal"><div class="about-visual"><i class="bi bi-lightbulb"></i></div></div>
-        <div class="col-lg-7 reveal">
-          <span class="section-kicker">About KRIYASH</span>
-          <h2 class="section-title">Knowledge becomes powerful when you <span class="gradient-text">apply it.</span></h2>
-          <p class="section-description">KRIYASH Technologies is focused on practical IT education and software development. Our goal is to make technology easier to understand through clear concepts, coding practice, assignments and real-world projects.</p>
-          <div class="row mt-4">
-            <div class="col-sm-6">
-              <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Concept-based teaching</span></div>
-              <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Hands-on coding practice</span></div>
+   <!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <!-- LEFT: KRIYASH 3D LOGO -->
+      <div class="col-lg-5 reveal">
+        <div class="about-logo-wrapper">
+
+          <div class="logo-glow"></div>
+          <div class="logo-circle circle-one"></div>
+          <div class="logo-circle circle-two"></div>
+
+          <div class="about-logo-card">
+            <img
+              src="kriyash-assets/kriyash-logo.webp"
+              alt="KRIYASH Technologies Logo"
+              class="about-logo-img"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="logo-badge">
+            <i class="bi bi-code-slash"></i>
+            <span>Learn • Code • Build</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT: ABOUT CONTENT -->
+      <div class="col-lg-7 reveal">
+
+        <span class="section-kicker">About KRIYASH</span>
+
+        <h2 class="section-title">
+          Knowledge becomes powerful when you
+          <span class="gradient-text">apply it.</span>
+        </h2>
+
+        <p class="section-description">
+          KRIYASH Technologies is focused on practical IT education
+          and software development. Our goal is to make technology
+          easier to understand through clear concepts, coding practice,
+          assignments and real-world projects.
+        </p>
+
+        <!-- FEATURES -->
+        <div class="row mt-4">
+
+          <div class="col-sm-6">
+            <div class="check-line">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Concept-based teaching</span>
             </div>
-            <div class="col-sm-6">
-              <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Practical assignments</span></div>
-              <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Project guidance</span></div>
+
+            <div class="check-line">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Hands-on coding practice</span>
             </div>
           </div>
-          <a href="#contact" class="btn btn-outline-brand mt-3">Start Learning <i class="bi bi-arrow-up-right ms-1"></i></a>
-        </div>
-      </div></div>
-    </section>
 
+          <div class="col-sm-6">
+            <div class="check-line">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Practical assignments</span>
+            </div>
+
+            <div class="check-line">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Project guidance</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CTA BUTTON -->
+        <a href="#contact" class="btn btn-outline-brand mt-3">
+          Start Learning
+          <i class="bi bi-arrow-up-right ms-1"></i>
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+    
     <!-- TRAINER -->
     <section id="trainer">
       <div class="container">
