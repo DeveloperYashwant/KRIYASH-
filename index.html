@@ -83,23 +83,137 @@
   </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-  <div class="container">
-    <a class="navbar-brand" href="#home" aria-label="KRIYASH Technologies home">
-      <img src="/kriyash_assets/kriyash-logo.webp" class="navbar-logo" alt="KRIYASH Technologies logo" onerror="this.style.display='none';this.nextElementSibling.querySelector('strong').textContent='KRIYASH'">
-      <span class="navbar-brand-text"><strong>KRIYASH<span class="brand-dot">.</span></strong><small>TECHNOLOGIES</small></span>
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-    <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-        <li class="nav-item"><a class="nav-link" href="#courses"><i class="bi bi-code-slash"></i>IT Courses</a></li><li class="nav-item"><a class="nav-link" href="#school-courses"><i class="bi bi-mortarboard"></i>School Coding</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-info-circle"></i>About</a></li><li class="nav-item"><a class="nav-link" href="#trainer"><i class="bi bi-person-workspace"></i>Trainer</a></li>
-        <li class="nav-item"><a class="nav-link" href="#services"><i class="bi bi-laptop"></i>Services</a></li><li class="nav-item"><a class="nav-link" href="#faq"><i class="bi bi-question-circle"></i>FAQ</a></li>
-        <li class="nav-item"><a class="btn btn-gold ms-lg-2" href="#contact"><i class="bi bi-chat-dots me-1"></i> Enquire Now <i class="bi bi-arrow-up-right"></i></a></li>
-      </ul>
+
+
+<!-- ==========================================
+     KRIYASH TECHNOLOGIES - RESPONSIVE NAVBAR
+=========================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+
+    <div class="container">
+
+        <!-- BRAND LOGO AND NAME -->
+        <a class="navbar-brand" href="#home"
+           aria-label="KRIYASH Technologies Home">
+
+            <img src="/kriyash_assets/kriyash-logo.webp"
+                 class="navbar-logo"
+                 alt="KRIYASH Technologies Logo"
+                 onerror="this.style.display='none'">
+
+            <span class="navbar-brand-text">
+                <strong>
+                    KRIYASH<span class="brand-dot">.</span>
+                </strong>
+                <small>TECHNOLOGIES</small>
+            </span>
+
+        </a>
+
+
+        <!-- MOBILE MENU BUTTON -->
+        <button class="navbar-toggler custom-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNav"
+                aria-controls="mainNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <!-- NAVIGATION MENU -->
+        <div class="collapse navbar-collapse" id="mainNav">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+                <!-- HOME -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">
+                        <i class="bi bi-house-door-fill"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+
+                <!-- IT COURSES -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#courses">
+                        <i class="bi bi-code-slash"></i>
+                        <span>IT Courses</span>
+                    </a>
+                </li>
+
+                <!-- SCHOOL CODING -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#school-courses">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        <span>School Coding</span>
+                    </a>
+                </li>
+
+                <!-- ABOUT -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">
+                        <i class="bi bi-info-circle-fill"></i>
+                        <span>About</span>
+                    </a>
+                </li>
+
+                <!-- TRAINER -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#trainer">
+                        <i class="bi bi-person-workspace"></i>
+                        <span>Trainer</span>
+                    </a>
+                </li>
+
+                <!-- SERVICES -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#services">
+                        <i class="bi bi-laptop-fill"></i>
+                        <span>Services</span>
+                    </a>
+                </li>
+
+                <!-- FAQ -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#faq">
+                        <i class="bi bi-patch-question-fill"></i>
+                        <span>FAQ</span>
+                    </a>
+                </li>
+
+                <!-- ENQUIRY BUTTON -->
+                <li class="nav-item nav-enquiry-item">
+
+                    <a class="btn btn-gold nav-enquiry-btn"
+                       href="#contact">
+
+                        <i class="bi bi-chat-dots-fill"></i>
+
+                        <span>Enquire Now</span>
+
+                        <i class="bi bi-arrow-up-right enquiry-arrow"></i>
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
     </div>
-  </div>
+
 </nav>
+
+<!-- END RESPONSIVE NAVBAR -->
+
+  
 
 <header class="hero" id="home">
   <div class="container hero-content"><div class="row align-items-center g-5">
