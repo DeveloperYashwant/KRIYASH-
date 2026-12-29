@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Web Development Syllabus | KRIYASH Technologies</title>
+  <meta name="description" content="Complete Java Web Development syllabus covering Servlets, JSP, JDBC, MySQL, CRUD operations, authentication and practical projects at KRIYASH Technologies.">
+  <meta name="theme-color" content="#07101f">
+  <link rel="canonical" href="https://kriyashtechnologies.netlify.app/java-syllabus.html">
+  <link rel="icon" type="image/webp" href="/kriyash_assets/kriyash-logo.webp">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root{--bg:#050b18;--panel:#0b1730;--panel2:#10213d;--blue:#27b7ff;--gold:#f5bd4f;--muted:#aab8d0;--white:#f6f8ff}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{text-decoration:none}
+    .navbar{background:rgba(5,11,24,.95);backdrop-filter:blur(16px);border-bottom:1px solid #ffffff15}
+    .navbar-brand{display:inline-flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1.2px;color:#fff!important}
+    .navbar-logo{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff;padding:3px}
+    .brand-dot,.gold{color:var(--gold)}
+    .navbar-brand-text{display:flex;flex-direction:column;line-height:1.05}
+    .navbar-brand-text small{font-size:.58rem;letter-spacing:2px;color:var(--gold);font-weight:800;margin-top:4px}
+    .btn-gold{background:linear-gradient(120deg,#f7d17b,#e8a92e);color:#111827;border:0;font-weight:800;border-radius:999px;padding:12px 22px}
+    .btn-gold:hover{background:linear-gradient(120deg,#ffe09a,#f0b83f);color:#111827}
+    .hero{padding:145px 0 75px;background:radial-gradient(ellipse at 78% 35%,#0b3c6b77,transparent 45%),linear-gradient(135deg,#050b18,#07142a 65%,#06101f)}
+    .eyebrow,.section-kicker{color:var(--blue);text-transform:uppercase;letter-spacing:2.5px;font-size:.78rem;font-weight:800}
+    .hero h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.08;font-weight:900}
+    .gradient-text{background:linear-gradient(90deg,#fff,#f5c35c 55%,#54c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .muted{color:var(--muted)}
+    .info-card,.module-card{background:linear-gradient(145deg,#10203bdb,#091326ee);border:1px solid #ffffff20;border-radius:18px}
+    .info-stat{padding:18px 8px}
+    .info-stat strong{display:block;color:var(--gold);font-size:1.55rem}
+    .module-card{margin-bottom:16px;overflow:hidden}
+    .module-card summary{cursor:pointer;list-style:none;padding:21px 24px;font-weight:800;color:#fff;display:flex;align-items:center;gap:14px}
+    .module-card summary::-webkit-details-marker{display:none}
+    .module-card summary:after{content:"+";margin-left:auto;color:var(--gold);font-size:1.5rem}
+    .module-card[open] summary:after{content:"−"}
+    .module-card summary:hover,.module-card[open] summary{background:#102342;color:#8bdcff}
+    .module-number{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#27b7ff18;color:var(--gold)}
+    .module-content{padding:5px 28px 25px 80px}
+    .module-content li{color:#c4d1e5;padding:6px 0;line-height:1.55}
+    .module-content h3{font-size:1rem;color:var(--gold);font-weight:800;margin:15px 0 8px}
+    .project-note{border-left:3px solid var(--blue);background:#27b7ff12;padding:13px 16px;border-radius:8px;color:#d8eaff;margin-top:15px}
+    .cta{background:radial-gradient(ellipse at 20% 0%,#124e7b88,transparent 55%),linear-gradient(120deg,#0c1b35,#101c33);border:1px solid #2aaeff55;border-radius:24px;padding:38px}
+    .site-footer{background:#030b18;padding:35px 0 20px;border-top:1px solid #00aeff4d;color:#aabbd0}
+    @media(max-width:767px){.hero{padding:120px 0 55px}.module-card summary{padding:17px 15px;font-size:.95rem}.module-content{padding:5px 18px 22px 24px}.cta{padding:25px}}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html" aria-label="KRIYASH Technologies home">
+      <img src="/kriyash_assets/kriyash-logo.webp" class="navbar-logo" alt="KRIYASH Technologies logo" onerror="this.style.display='none'">
+      <span class="navbar-brand-text"><strong>KRIYASH<span class="brand-dot">.</span></strong><small>TECHNOLOGIES</small></span>
+    </a>
+    <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="bi bi-arrow-left"></i> Back to Home</a>
+  </div>
+</nav>
+
+<header class="hero text-center">
+  <div class="container">
+    <div class="eyebrow mb-3"><i class="bi bi-stars"></i> Advanced Java Practical Training</div>
+    <h1>Java Web <span class="gradient-text">Development</span></h1>
+    <h4 class="gold mt-3">Servlet • JSP • JDBC • MySQL • Apache Tomcat</h4>
+    <p class="muted mx-auto mt-3" style="max-width:760px">Learn Java web development step by step, understand how web applications work, connect applications with databases and build practical projects.</p>
+    <a href="#syllabus" class="btn btn-gold mt-3">Explore Complete Syllabus <i class="bi bi-arrow-down"></i></a>
+  </div>
+</header>
+
+<main>
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4"><div class="section-kicker">Course Overview</div><h2 class="fw-bold mt-2">What You Will <span class="gold">Learn</span></h2></div>
+    <div class="info-card p-4 p-lg-5">
+      <p class="muted mb-4">This practical course covers Servlet fundamentals, servlet collaboration, RequestDispatcher, JDBC database connectivity, JSP, authentication, session tracking and database-driven web applications. Students learn through explanations, coding examples and guided project work.</p>
+      <div class="row text-center g-2">
+        <div class="col-6 col-md-3 info-stat"><strong>5</strong><span class="muted small">Learning Modules</span></div>
+        <div class="col-6 col-md-3 info-stat"><strong>11</strong><span class="muted small">Topics Combined</span></div>
+        <div class="col-6 col-md-3 info-stat"><strong>CRUD</strong><span class="muted small">Database Practice</span></div>
+        <div class="col-6 col-md-3 info-stat"><strong>MVC</strong><span class="muted small">Web App Structure</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="syllabus" class="pt-3 pb-5">
+  <div class="container">
+    <div class="text-center mb-5"><div class="section-kicker">Step-by-Step Learning</div><h2 class="fw-bold mt-2">Complete Course <span class="gold">Syllabus</span></h2><p class="muted">Select a module to view its detailed topics.</p></div>
+
+    <details class="module-card">
+      <summary><span class="module-number">01</span><span>Servlet Basics &amp; Servlet Collaboration</span></summary>
+      <div class="module-content">
+        <h3>What You Will Learn</h3>
+        <ul>
+          <li>What is a Servlet?</li><li>Servlet Architecture</li><li>Servlet Lifecycle: init(), service() and destroy()</li>
+          <li>Types of Servlets: GenericServlet and HttpServlet</li><li>Why Servlets are used in Java Web Applications</li>
+          <li>What is Servlet Collaboration?</li><li>Different ways Servlets communicate</li>
+          <li>RequestDispatcher: forward() and include()</li><li>Redirect using sendRedirect()</li>
+          <li>Servlet Chaining</li><li>Shared Objects: ServletContext and ServletConfig</li>
+          <li>Cookies and Session Tracking: Basic Introduction</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">02</span><span>RequestDispatcher: Forward vs Include</span></summary>
+      <div class="module-content">
+        <h3>What You Will Learn</h3>
+        <ul>
+          <li>What is RequestDispatcher?</li><li>request.getRequestDispatcher()</li>
+          <li>servletContext.getRequestDispatcher()</li><li>Working of forward() method</li>
+          <li>Working of include() method</li><li>Difference between forward() and include()</li>
+          <li>Sending a request from one Servlet to another</li><li>Forwarding JSP and HTML from Servlet</li>
+          <li>Including header and footer using JSP</li><li>Real project request flow</li>
+          <li>Internal architecture and flowchart</li><li>Best practices and interview questions</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">03</span><span>Servlet + JDBC: Complete CRUD Operations</span></summary>
+      <div class="module-content">
+        <h3>What You Will Learn</h3>
+        <ul>
+          <li>How Servlet works internally</li><li>JDBC connectivity step by step</li>
+          <li>Creating MySQL database and tables</li><li>JDBC driver configuration</li>
+          <li>PreparedStatement for database queries</li><li>Insert operation</li><li>View / Display operation</li>
+          <li>Update operation</li><li>Delete operation</li><li>web.xml configuration</li>
+          <li>Login and Registration using Servlet + JDBC</li><li>Project folder and package structure</li>
+          <li>Deploying a Servlet application on Apache Tomcat</li>
+        </ul>
+        <div class="project-note"><strong>Practical Project:</strong> Employee Management System using Servlet, JDBC and MySQL with complete CRUD operations.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">04</span><span>JSP Basics, Architecture &amp; Lifecycle</span></summary>
+      <div class="module-content">
+        <h3>What You Will Learn</h3>
+        <ul>
+          <li>What is JSP?</li><li>JSP Architecture and Request Flow</li><li>JSP Lifecycle</li>
+          <li>JSP Directives: page, include and taglib</li><li>Scriptlets</li><li>Expressions</li>
+          <li>Declarations</li><li>JSP Implicit Objects</li><li>JSP with Servlets</li>
+          <li>Creating a simple dynamic web page</li><li>MVC pattern using JSP</li>
+          <li>Best practices and clean coding rules</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">05</span><span>JSP + JDBC: Login, Registration &amp; User Management Projects</span></summary>
+      <div class="module-content">
+        <h3>What You Will Learn</h3>
+        <ul>
+          <li>Setting up Eclipse, Apache Tomcat and MySQL</li><li>Creating MySQL database and tables</li>
+          <li>JDBC connection setup</li><li>Building JSP Login, Registration and Home pages</li>
+          <li>Connecting JSP with JDBC</li><li>Insert, Update, Delete and Read operations</li>
+          <li>MVC structure using JSP and Servlets</li><li>JSP Login Form with MySQL</li>
+          <li>Authentication using Servlet</li><li>Validating username and password</li>
+          <li>Handling invalid login errors</li><li>Creating a user session using HttpSession</li>
+          <li>Storing and accessing session attributes</li><li>Protecting the dashboard from direct access</li>
+          <li>Logout functionality</li><li>Fetching user details from MySQL</li>
+          <li>Updating and safely deleting user information</li><li>Blocking and unblocking users using status updates</li>
+          <li>PreparedStatement and best practices for Java Web Applications</li>
+        </ul>
+        <div class="project-note"><strong>Practical Projects:</strong> JSP + JDBC Login and Registration System, Session-Based Dashboard and User Management System.</div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="pb-5">
+  <div class="container">
+    <div class="cta text-center">
+      <div class="section-kicker">Admissions &amp; Enquiries</div>
+      <h2 class="fw-bold mt-2">Ready to Start Learning <span class="gold">Java Web Development?</span></h2>
+      <p class="muted mt-3">Contact KRIYASH Technologies for course details, batch information and admission enquiries.</p>
+      <a class="btn btn-success btn-lg rounded-pill px-4 mt-2" href="https://wa.me/917350059415?text=Hello%20KRIYASH%20Technologies%2C%20I%20am%20interested%20in%20the%20Java%20Web%20Development%20course.%20Please%20share%20the%20course%20details." target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp me-2"></i>Enquire on WhatsApp</a>
+      <div class="mt-3"><a href="tel:+917350059415" class="text-white">7350059415</a><span class="muted mx-2">|</span><a href="tel:+917208921898" class="text-white">7208921898</a></div>
+      <div class="mt-4"><a href="index.html" class="muted"><i class="bi bi-arrow-left"></i> Back to KRIYASH Homepage</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer text-center">
+  <div class="container">
+    <div class="fw-bold text-white fs-5">KRIYASH <span class="gold">TECHNOLOGIES</span></div>
+    <div class="small mt-1">Learn • Code • Build</div>
+    <div class="small mt-2">Inspired By Guru • Driven By Knowledge</div>
+    <hr class="border-secondary my-3">
+    <small>© <span id="year"></span> KRIYASH Technologies. All rights reserved.</small>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
