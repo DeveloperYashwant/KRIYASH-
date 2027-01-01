@@ -1817,6 +1817,248 @@ footer {
 
 
   
+/* =========================================
+   KRIYASH TECHNOLOGIES - IT COURSES DESIGN
+========================================= */
+
+.it-courses-section {
+    overflow: hidden;
+}
+
+/* Card Design */
+.course-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid rgba(245,199,106,.2);
+    transition: all .35s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-7px);
+    border-color: #f5c76a;
+    box-shadow: 0 15px 35px rgba(0,0,0,.13);
+}
+
+/* Image */
+.course-image-wrap {
+    height: 175px;
+    margin: 10px 10px 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #071426;
+}
+
+.course-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.course-card:hover .course-image {
+    transform: scale(1.07);
+}
+
+/* Image Number */
+.course-number {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #071426;
+    color: #f5c76a;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Card Body */
+.course-card-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.soft-tag {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 25px;
+    background: #fff5df;
+    border: 1px solid #f5e3bb;
+    color: #93620d;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.course-title {
+    margin: 13px 0 9px;
+    color: #071426;
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.course-meta {
+    color: #586579;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.course-meta i {
+    color: #bd861e;
+}
+
+.course-description {
+    color: #697386;
+    font-size: 13px;
+    line-height: 1.65;
+    margin-bottom: 18px;
+}
+
+/* Enquiry Button */
+.syllabus-btn {
+    width: 100%;
+    margin-top: auto;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all .3s ease;
+}
+
+.syllabus-btn:hover {
+    background: #071426;
+    color: #f5c76a;
+    border-color: #071426;
+    transform: translateY(-2px);
+}
+
+/* Filter Buttons */
+.course-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 9px 19px;
+    border-radius: 30px;
+    border: 1px solid #d8dee8;
+    background: #fff;
+    color: #071426;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all .3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #071426;
+    color: #f5c76a;
+    border-color: #071426;
+}
+
+/* Selected Card */
+.course-card.course-selected {
+    border: 2px solid #e2ad45;
+    box-shadow: 0 0 0 4px rgba(245,199,106,.18);
+    transform: translateY(-5px);
+}
+
+/* Filter */
+.course-item {
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+.course-item.filter-hidden {
+    display: none !important;
+}
+
+/* Happy Message */
+.course-toast {
+    position: fixed;
+    z-index: 99999;
+    bottom: 25px;
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 30px);
+    padding: 14px 20px;
+    border-radius: 14px;
+    border: 1px solid #f5c76a;
+    background: #071426;
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 20px);
+    transition: all .3s ease;
+}
+
+.course-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+    .course-image-wrap {
+        height: 165px;
+    }
+
+    .course-card-body {
+        padding: 15px;
+    }
+
+    .course-title {
+        font-size: 17px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 575px) {
+    .course-image-wrap {
+        height: 190px;
+    }
+
+    .course-card-body {
+        padding: 16px;
+    }
+
+    .course-title {
+        font-size: 18px;
+    }
+
+    .filter-btn {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .course-card,
+    .course-image,
+    .course-toast,
+    .course-item {
+        transition: none !important;
+    }
+}
+
+
+  
   </style>
    <!-- NAVIGATION -->
   <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
@@ -2172,89 +2414,294 @@ footer {
   </div>
 </section>
 
-    <!-- IT COURSES -->
-    <section class="about-section" id="courses">
-      <div class="container">
-        <div class="text-center mb-4 reveal"><span class="section-kicker">Career-Oriented Learning</span>
-          <h2 class="section-title">Explore Our <span class="gradient-text">IT Courses</span></h2>
-          <p class="section-description mx-auto">Build strong fundamentals, improve coding skills and learn by creating practical programs and projects.</p>
-        </div>
-        <div class="text-center mb-4 reveal">
-          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All Courses</button>
-          <button class="filter-btn" type="button" data-filter="programming" aria-pressed="false">Programming</button>
-          <button class="filter-btn" type="button" data-filter="development" aria-pressed="false">Development</button>
-        </div>
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4 course-item reveal" data-category="programming">
-            <article class="surface-card course-card">
-              <img src="kriyash_assets/c-programming.jpg" class="course-image" alt="C Programming course" loading="lazy" onerror="this.hidden=true">
-              <div class="course-card-body"><span class="soft-tag">Programming Fundamentals</span><h3 class="course-title mt-3">C Programming</h3>
-                <p class="course-meta"><i class="bi bi-code-square me-2"></i>Logic • Conditions • Loops • Arrays • Functions</p>
-                <p class="text-muted-custom small">Build a strong foundation in programming logic and problem-solving.</p>
-                <button class="btn btn-outline-brand syllabus-btn" type="button" data-course="C Programming" data-syllabus="c-syllabus.html">Enquire & View Syllabus <i class="bi bi-lock ms-1"></i></button>
-              </div>
-            </article>
+    
+<!-- ================= IT COURSES SECTION ================= -->
+<section class="about-section it-courses-section" id="courses">
+  <div class="container">
+
+    <!-- Section Heading -->
+    <div class="text-center mb-4 reveal">
+      <span class="section-kicker">Career-Oriented Learning</span>
+      <h2 class="section-title">
+        Explore Our <span class="gradient-text">IT Courses</span>
+      </h2>
+      <p class="section-description mx-auto">
+        Build strong fundamentals, improve coding skills and learn
+        by creating practical programs and real-world projects.
+      </p>
+    </div>
+
+    <!-- Course Filters -->
+    <div class="course-filters text-center mb-4 reveal">
+      <button class="filter-btn active" type="button"
+        data-filter="all" aria-pressed="true">
+        All Courses
+      </button>
+
+      <button class="filter-btn" type="button"
+        data-filter="programming" aria-pressed="false">
+        Programming
+      </button>
+
+      <button class="filter-btn" type="button"
+        data-filter="development" aria-pressed="false">
+        Development
+      </button>
+    </div>
+
+    <!-- Course Cards -->
+    <div class="row g-4 justify-content-center">
+
+      <!-- 01 C Programming -->
+      <div class="col-12 col-sm-6 col-lg-4 course-item reveal"
+        data-category="programming">
+
+        <article class="surface-card course-card">
+          <div class="course-image-wrap">
+            <img src="./kriyash_assets/c-programming.jpg"
+              class="course-image"
+              alt="C Programming Course"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x350/071426/F5C76A?text=C+Programming'">
+            <span class="course-number">01</span>
           </div>
-          <div class="col-md-6 col-lg-4 course-item reveal" data-category="programming">
-            <article class="surface-card course-card">
-              <img src="kriyash_assets/core-java.jpg" class="course-image" alt="Core Java course" loading="lazy" onerror="this.hidden=true">
-              <div class="course-card-body"><span class="soft-tag">Object-Oriented Programming</span><h3 class="course-title mt-3">Core Java</h3>
-                <p class="course-meta"><i class="bi bi-cup-hot me-2"></i>OOP • Classes • Inheritance • Collections</p>
-                <p class="text-muted-custom small">Understand Java programming with examples, exercises and mini projects.</p>
-                <button class="btn btn-outline-brand syllabus-btn" type="button" data-course="Core Java" data-syllabus="core-java-syllabus.html">Enquire & View Syllabus <i class="bi bi-lock ms-1"></i></button>
-              </div>
-            </article>
+
+          <div class="course-card-body">
+            <span class="soft-tag">Programming Fundamentals</span>
+
+            <h3 class="course-title">C Programming</h3>
+
+            <p class="course-meta">
+              <i class="bi bi-code-square me-2"></i>
+              Logic • Conditions • Loops • Arrays • Functions
+            </p>
+
+            <p class="course-description">
+              Build a strong foundation in programming logic
+              and problem-solving.
+            </p>
+
+            <button class="btn btn-outline-brand syllabus-btn"
+              type="button"
+              data-course="C Programming"
+              data-syllabus="c-syllabus.html">
+              <i class="bi bi-book-half me-1"></i>
+              Enquire & View Syllabus
+              <i class="bi bi-lock ms-1"></i>
+            </button>
           </div>
-          <div class="col-md-6 col-lg-4 course-item reveal" data-category="development">
-            <article class="surface-card course-card">
-              <img src="kriyash_assets/advanced-java-jdbc.jpg" class="course-image" alt="Advanced Java and JDBC course" loading="lazy" onerror="this.hidden=true">
-              <div class="course-card-body"><span class="soft-tag">Web Application Development</span><h3 class="course-title mt-3">Advanced Java & JDBC</h3>
-                <p class="course-meta"><i class="bi bi-database me-2"></i>JDBC • Servlet • JSP • CRUD • MySQL</p>
-                <p class="text-muted-custom small">Learn database connectivity and build dynamic Java web applications.</p>
-                <button class="btn btn-outline-brand syllabus-btn"
-                  type="button"
-                  data-course="Advanced Java & JDBC"
-                  data-syllabus="java-syllabus.html">
-          
-                  Enquire & View Syllabus
-                  <i class="bi bi-lock ms-1"></i>
-                </button>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-lg-4 course-item reveal" data-category="development">
-            <article class="surface-card course-card">
-              <img src="kriyash_assets/web-development.jpg" class="course-image" alt="Web Development course" loading="lazy" onerror="this.hidden=true">
-              <div class="course-card-body"><span class="soft-tag">Frontend Development</span><h3 class="course-title mt-3">Web Development</h3>
-                <p class="course-meta"><i class="bi bi-window me-2"></i>HTML • CSS • Bootstrap • JavaScript</p>
-                <p class="text-muted-custom small">Create responsive websites and interactive web pages from scratch.</p>
-                <button class="btn btn-outline-brand syllabus-btn" type="button" data-course="Web Development" data-syllabus="web-development-syllabus.html">Enquire & View Syllabus <i class="bi bi-lock ms-1"></i></button>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-lg-4 course-item reveal" data-category="programming">
-            <article class="surface-card course-card">
-              <img src="kriyash_assets/python.png" class="course-image" alt="Python Programming course" loading="lazy" onerror="this.hidden=true">
-              <div class="course-card-body"><span class="soft-tag">Programming Flask,Django</span><h3 class="course-title mt-3">Python Programming</h3>
-                <p class="course-meta"><i class="bi bi-braces-asterisk me-2"></i>Basics • Data Structures • OOP • Projects</p>
-                <p class="text-muted-custom small">Learn Python step by step with practical programs and problem-solving.</p>
-                <button class="btn btn-outline-brand syllabus-btn" type="button" data-course="Python Programming" data-syllabus="python-syllabus.html">Enquire & View Syllabus <i class="bi bi-lock ms-1"></i></button>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-6 col-lg-4 course-item reveal" data-category="development">
-            <article class="surface-card course-card">
-             <img src="kriyash_assets/FullStackCJ.avif" class="course-image" alt="Python Programming course" loading="lazy" onerror="this.hidden=true">
-              <div class="course-card-body"><span class="soft-tag">End-to-End Development</span><h3 class="course-title mt-3">Java Full Stack Development</h3>
-                <p class="course-meta"><i class="bi bi-stack me-2"></i>Java • Spring Boot • Frontend • MySQL</p>
-                <p class="text-muted-custom small">Learn the tools and workflow used to build full stack applications.</p>
-                <button class="btn btn-outline-brand syllabus-btn" type="button" data-course="Java Full Stack Development" data-syllabus="java-full-stack-syllabus.html">Enquire & View Syllabus <i class="bi bi-lock ms-1"></i></button>
-              </div>
-            </article>
-          </div>
-        </div>
+        </article>
       </div>
-    </section>
+
+      <!-- 02 Core Java -->
+      <div class="col-12 col-sm-6 col-lg-4 course-item reveal"
+        data-category="programming">
+
+        <article class="surface-card course-card">
+          <div class="course-image-wrap">
+            <img src="./kriyash_assets/core-java.jpg"
+              class="course-image"
+              alt="Core Java Course"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x350/071426/F5C76A?text=Core+Java'">
+            <span class="course-number">02</span>
+          </div>
+
+          <div class="course-card-body">
+            <span class="soft-tag">Object-Oriented Programming</span>
+
+            <h3 class="course-title">Core Java</h3>
+
+            <p class="course-meta">
+              <i class="bi bi-cup-hot me-2"></i>
+              OOP • Classes • Inheritance • Collections
+            </p>
+
+            <p class="course-description">
+              Understand Java programming with examples,
+              exercises and mini projects.
+            </p>
+
+            <button class="btn btn-outline-brand syllabus-btn"
+              type="button"
+              data-course="Core Java"
+              data-syllabus="core-java-syllabus.html">
+              <i class="bi bi-book-half me-1"></i>
+              Enquire & View Syllabus
+              <i class="bi bi-lock ms-1"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 03 Advanced Java & JDBC -->
+      <div class="col-12 col-sm-6 col-lg-4 course-item reveal"
+        data-category="development">
+
+        <article class="surface-card course-card">
+          <div class="course-image-wrap">
+            <img src="./kriyash_assets/advanced-java-jdbc.jpg"
+              class="course-image"
+              alt="Advanced Java and JDBC Course"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x350/071426/F5C76A?text=Advanced+Java+JDBC'">
+            <span class="course-number">03</span>
+          </div>
+
+          <div class="course-card-body">
+            <span class="soft-tag">Web Application Development</span>
+
+            <h3 class="course-title">Advanced Java & JDBC</h3>
+
+            <p class="course-meta">
+              <i class="bi bi-database me-2"></i>
+              JDBC • Servlet • JSP • CRUD • MySQL
+            </p>
+
+            <p class="course-description">
+              Learn database connectivity and build dynamic
+              Java web applications.
+            </p>
+
+            <button class="btn btn-outline-brand syllabus-btn"
+              type="button"
+              data-course="Advanced Java & JDBC"
+              data-syllabus="java-syllabus.html">
+              <i class="bi bi-book-half me-1"></i>
+              Enquire & View Syllabus
+              <i class="bi bi-lock ms-1"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 04 Web Development -->
+      <div class="col-12 col-sm-6 col-lg-4 course-item reveal"
+        data-category="development">
+
+        <article class="surface-card course-card">
+          <div class="course-image-wrap">
+            <img src="./kriyash_assets/web-development.jpg"
+              class="course-image"
+              alt="Web Development Course"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x350/071426/F5C76A?text=Web+Development'">
+            <span class="course-number">04</span>
+          </div>
+
+          <div class="course-card-body">
+            <span class="soft-tag">Frontend Development</span>
+
+            <h3 class="course-title">Web Development</h3>
+
+            <p class="course-meta">
+              <i class="bi bi-window me-2"></i>
+              HTML • CSS • Bootstrap • JavaScript
+            </p>
+
+            <p class="course-description">
+              Create responsive websites and interactive
+              web pages from scratch.
+            </p>
+
+            <button class="btn btn-outline-brand syllabus-btn"
+              type="button"
+              data-course="Web Development"
+              data-syllabus="web-development-syllabus.html">
+              <i class="bi bi-book-half me-1"></i>
+              Enquire & View Syllabus
+              <i class="bi bi-lock ms-1"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 05 Python Programming -->
+      <div class="col-12 col-sm-6 col-lg-4 course-item reveal"
+        data-category="programming">
+
+        <article class="surface-card course-card">
+          <div class="course-image-wrap">
+            <img src="./kriyash_assets/python.png"
+              class="course-image"
+              alt="Python Programming Course"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x350/071426/F5C76A?text=Python+Programming'">
+            <span class="course-number">05</span>
+          </div>
+
+          <div class="course-card-body">
+            <span class="soft-tag">Python Programming</span>
+
+            <h3 class="course-title">Python Programming</h3>
+
+            <p class="course-meta">
+              <i class="bi bi-braces-asterisk me-2"></i>
+              Basics • Data Structures • OOP • Projects
+            </p>
+
+            <p class="course-description">
+              Learn Python step by step with practical
+              programs and problem-solving.
+            </p>
+
+            <button class="btn btn-outline-brand syllabus-btn"
+              type="button"
+              data-course="Python Programming"
+              data-syllabus="python-syllabus.html">
+              <i class="bi bi-book-half me-1"></i>
+              Enquire & View Syllabus
+              <i class="bi bi-lock ms-1"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 06 Java Full Stack -->
+      <div class="col-12 col-sm-6 col-lg-4 course-item reveal"
+        data-category="development">
+
+        <article class="surface-card course-card">
+          <div class="course-image-wrap">
+            <img src="./kriyash_assets/FullStackCJ.avif"
+              class="course-image"
+              alt="Java Full Stack Development Course"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x350/071426/F5C76A?text=Java+Full+Stack'">
+            <span class="course-number">06</span>
+          </div>
+
+          <div class="course-card-body">
+            <span class="soft-tag">End-to-End Development</span>
+
+            <h3 class="course-title">Java Full Stack Development</h3>
+
+            <p class="course-meta">
+              <i class="bi bi-stack me-2"></i>
+              Java • Spring Boot • Frontend • MySQL
+            </p>
+
+            <p class="course-description">
+              Learn the tools and workflow used to build
+              full stack applications.
+            </p>
+
+            <button class="btn btn-outline-brand syllabus-btn"
+              type="button"
+              data-course="Java Full Stack Development"
+              data-syllabus="java-full-stack-syllabus.html">
+              <i class="bi bi-book-half me-1"></i>
+              Enquire & View Syllabus
+              <i class="bi bi-lock ms-1"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ================= END IT COURSES ================= -->
 
 
     
@@ -4030,6 +4477,114 @@ document.querySelectorAll(".school-card").forEach(card => {
   });
 
 });
+
+
+  
+/* =========================================
+   KRIYASH TECHNOLOGIES - COURSE SCRIPT
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const courseItems = document.querySelectorAll(".course-item");
+    const enquiryButtons = document.querySelectorAll(".syllabus-btn");
+
+    // Create Toast Message
+    const toast = document.createElement("div");
+    toast.className = "course-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+
+    let toastTimer;
+
+    function showMessage(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(function () {
+            toast.classList.remove("show");
+        }, 3000);
+    }
+
+    // Course Filter
+    filterButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const selectedFilter = button.dataset.filter;
+
+            filterButtons.forEach(function (btn) {
+                btn.classList.remove("active");
+                btn.setAttribute("aria-pressed", "false");
+            });
+
+            button.classList.add("active");
+            button.setAttribute("aria-pressed", "true");
+
+            courseItems.forEach(function (item) {
+
+                const category = item.dataset.category;
+
+                const show =
+                    selectedFilter === "all" ||
+                    category === selectedFilter;
+
+                item.classList.toggle("filter-hidden", !show);
+
+            });
+
+        });
+
+    });
+
+    // Enquiry Button Click
+    enquiryButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const courseName = button.dataset.course;
+
+            // Highlight selected card
+            const selectedCard = button.closest(".course-card");
+
+            document.querySelectorAll(".course-card").forEach(function (card) {
+                card.classList.remove("course-selected");
+            });
+
+            selectedCard.classList.add("course-selected");
+
+            // Display happy message
+            showMessage(
+                "😊🎉 Great Choice! " + courseName +
+                " | Let's Learn, Code & Build!"
+            );
+
+            // WhatsApp Details
+            const phoneNumber = "917350059415";
+
+            const message =
+                "Hello KRIYASH TECHNOLOGIES! 😊\n\n" +
+                "I am interested in the " + courseName + " course.\n\n" +
+                "Please share the course details, fees and syllabus.\n\n" +
+                "Thank you!";
+
+            const whatsappURL =
+                "https://wa.me/" + phoneNumber +
+                "?text=" + encodeURIComponent(message);
+
+            // Open WhatsApp
+            window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+        });
+
+    });
+
+});
+
 
 
 </script>
