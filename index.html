@@ -2216,6 +2216,28 @@ footer {
 
 
   
+.course-image-wrapper {
+    height: 220px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    border-radius: 16px 16px 0 0;
+}
+
+.course-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.course-card:hover .course-image-wrapper img {
+    transform: scale(1.08);
+}
+    
+
+  
   </style>
    <!-- NAVIGATION -->
   <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
@@ -2571,9 +2593,6 @@ footer {
   </div>
 </section>
 
-
-
-    
 <!-- ========================= IT COURSES ========================= -->
 
 <section class="section-space" id="courses">
@@ -2636,12 +2655,10 @@ footer {
                 <div class="course-card">
 
                     <div class="course-image-wrapper">
-
-                        <img src="kriyash_assets/c-programming.jpg"
-                             alt="C Programming Course"
-                             loading="lazy"
-                             onerror="this.style.display='none'">
-
+<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=85"
+     alt="C Programming and Coding"
+     loading="lazy">
+                      
                         <span class="course-category">
                             PROGRAMMING
                         </span>
@@ -2689,11 +2706,10 @@ footer {
 
                     <div class="course-image-wrapper">
 
-                        <img src="kriyash_assets/core-java.jpg"
-                             alt="Core Java Course"
-                             loading="lazy"
-                             onerror="this.style.display='none'">
-
+                       <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=85"
+     alt="Core Java Programming"
+     loading="lazy">
+                      
                         <span class="course-category">
                             JAVA
                         </span>
@@ -2741,11 +2757,10 @@ footer {
 
                     <div class="course-image-wrapper">
 
-                        <img src="kriyash_assets/advanced-java-jdbc.jpg"
-                             alt="Advanced Java JDBC Course"
-                             loading="lazy"
-                             onerror="this.style.display='none'">
-
+                     <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85"
+     alt="Advanced Java Backend and Database"
+     loading="lazy">
+                      
                         <span class="course-category">
                             ADVANCED JAVA
                         </span>
@@ -2793,11 +2808,10 @@ footer {
 
                     <div class="course-image-wrapper">
 
-                        <img src="kriyash_assets/web-development.jpg"
-                             alt="Web Development Course"
-                             loading="lazy"
-                             onerror="this.style.display='none'">
-
+                       <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=85"
+     alt="HTML CSS JavaScript Web Development"
+     loading="lazy">
+                      
                         <span class="course-category">
                             DEVELOPMENT
                         </span>
@@ -2845,11 +2859,10 @@ footer {
 
                     <div class="course-image-wrapper">
 
-                        <img src="kriyash_assets/python-programming.jpg"
-                             alt="Python Programming Course"
-                             loading="lazy"
-                             onerror="this.style.display='none'">
-
+                       <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=900&q=85"
+     alt="Python Programming Course"
+     loading="lazy">
+                      
                         <span class="course-category">
                             PROGRAMMING
                         </span>
@@ -2897,11 +2910,9 @@ footer {
 
                     <div class="course-image-wrapper">
 
-                        <img src="kriyash_assets/java-full-stack.jpg"
-                             alt="Java Full Stack Development Course"
-                             loading="lazy"
-                             onerror="this.style.display='none'">
-
+                       <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85"
+     alt="Java Full Stack Development"
+     loading="lazy">
                         <span class="course-category">
                             FULL STACK
                         </span>
@@ -2942,22 +2953,6 @@ footer {
 
         </div>
 
-
-        <!-- BOTTOM INFORMATION -->
-
-        <div class="text-center mt-5">
-
-            <p class="small text-white-50">
-                <i class="bi bi-info-circle text-warning"></i>
-                Course fees, batches, and schedules are shared during enquiry.
-            </p>
-
-            <p class="small text-white-50">
-                <i class="bi bi-mortarboard text-warning"></i>
-                KRIYASH TECHNOLOGIES | Learn • Code • Build
-            </p>
-
-        </div>
 
     </div>
 
