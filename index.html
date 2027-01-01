@@ -1817,156 +1817,313 @@ footer {
 
 
   
-/* =========================================
-   KRIYASH TECHNOLOGIES - IT COURSES DESIGN
-========================================= */
 
-.it-courses-section {
+/* =====================================================
+   KRIYASH TECHNOLOGIES - PREMIUM IT COURSE SECTION
+===================================================== */
+
+#courses {
+    position: relative;
     overflow: hidden;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(245,199,106,.07), transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(35,100,180,.10), transparent 30%);
 }
 
-/* Card Design */
+#courses .section-kicker {
+    color: var(--gold, #f5c76a);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+#courses .section-title {
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 800;
+    color: #fff;
+}
+
+#courses .section-subtitle {
+    color: #aebbd0;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* COURSE FILTERS */
+
+.course-filter-wrapper {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 35px 0;
+}
+
+.course-filter-btn {
+    border: 1px solid rgba(245,199,106,.3);
+    background: rgba(255,255,255,.04);
+    color: #dce5f2;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+.course-filter-btn:hover,
+.course-filter-btn.active {
+    background: var(--gold, #f5c76a);
+    color: #071426;
+    border-color: var(--gold, #f5c76a);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(245,199,106,.2);
+}
+
+/* COURSE CARD */
+
+.course-item {
+    transition: opacity .35s ease, transform .35s ease;
+}
+
+.course-item.filter-hidden {
+    display: none !important;
+}
+
 .course-card {
     height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #10233d, #09172a);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 20px;
+    transition: transform .4s ease, box-shadow .4s ease,
+                border-color .4s ease;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-    border-radius: 18px;
-    background: #fff;
-    border: 1px solid rgba(245,199,106,.2);
-    transition: all .35s ease;
 }
 
 .course-card:hover {
-    transform: translateY(-7px);
-    border-color: #f5c76a;
-    box-shadow: 0 15px 35px rgba(0,0,0,.13);
+    transform: translateY(-10px);
+    border-color: rgba(245,199,106,.65);
+    box-shadow: 0 20px 45px rgba(0,0,0,.35);
 }
 
-/* Image */
-.course-image-wrap {
-    height: 175px;
-    margin: 10px 10px 0;
+.course-image-wrapper {
     position: relative;
+    height: 210px;
     overflow: hidden;
-    border-radius: 13px;
-    background: #071426;
+    background: #142a45;
 }
 
-.course-image {
+.course-image-wrapper img {
     width: 100%;
     height: 100%;
-    display: block;
     object-fit: cover;
-    transition: transform .6s ease;
+    transition: transform .7s ease;
 }
 
-.course-card:hover .course-image {
-    transform: scale(1.07);
+.course-card:hover .course-image-wrapper img {
+    transform: scale(1.09);
 }
 
-/* Image Number */
-.course-number {
+.course-image-wrapper::after {
+    content: "";
     position: absolute;
-    top: 10px;
-    right: 10px;
-    padding: 6px 12px;
-    border-radius: 20px;
-    background: #071426;
-    color: #f5c76a;
-    font-size: 12px;
-    font-weight: 800;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(7,20,38,.9));
+    pointer-events: none;
 }
 
-/* Card Body */
-.course-card-body {
-    padding: 18px;
+.course-category {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+    padding: 7px 13px;
+    background: rgba(7,20,38,.88);
+    border: 1px solid rgba(245,199,106,.45);
+    color: var(--gold, #f5c76a);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border-radius: 30px;
+}
+
+.course-card .card-body {
+    padding: 23px;
     display: flex;
     flex-direction: column;
     flex: 1;
 }
 
-.soft-tag {
-    align-self: flex-start;
-    display: inline-block;
-    padding: 5px 11px;
-    border-radius: 25px;
-    background: #fff5df;
-    border: 1px solid #f5e3bb;
-    color: #93620d;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.course-title {
-    margin: 13px 0 9px;
-    color: #071426;
-    font-size: 19px;
+.course-card h5 {
+    font-size: 21px;
+    color: #fff;
     font-weight: 750;
-    line-height: 1.4;
+    margin-bottom: 12px;
 }
 
-.course-meta {
-    color: #586579;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.course-meta i {
-    color: #bd861e;
-}
-
-.course-description {
-    color: #697386;
+.course-card p {
+    color: #aebbd0;
     font-size: 13px;
-    line-height: 1.65;
-    margin-bottom: 18px;
+    line-height: 1.8;
+    min-height: 72px;
 }
 
-/* Enquiry Button */
-.syllabus-btn {
-    width: 100%;
-    margin-top: auto;
-    padding: 10px 12px;
-    border-radius: 9px;
-    font-size: 12px;
-    font-weight: 700;
-    transition: all .3s ease;
-}
-
-.syllabus-btn:hover {
-    background: #071426;
-    color: #f5c76a;
-    border-color: #071426;
-    transform: translateY(-2px);
-}
-
-/* Filter Buttons */
-.course-filters {
+.course-highlights {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
+    gap: 8px;
+    margin: 12px 0 20px;
 }
 
-.filter-btn {
-    padding: 9px 19px;
-    border-radius: 30px;
-    border: 1px solid #d8dee8;
+.course-highlights span {
+    font-size: 11px;
+    color: #dce5f2;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.08);
+    padding: 6px 9px;
+    border-radius: 6px;
+}
+
+.course-highlights i {
+    color: var(--gold, #f5c76a);
+    margin-right: 4px;
+}
+
+.course-enquire-btn {
+    margin-top: auto;
+    width: 100%;
+    padding: 12px 15px;
+    background: linear-gradient(110deg, #f5c76a, #e9ad42);
+    color: #071426;
+    border: none;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 13px;
+    transition: .3s ease;
+}
+
+.course-enquire-btn:hover {
     background: #fff;
     color: #071426;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(245,199,106,.2);
+}
+
+.course-enquire-btn i {
+    margin-left: 5px;
+    transition: transform .3s ease;
+}
+
+.course-enquire-btn:hover i {
+    transform: translateX(5px);
+}
+
+/* COURSE MODAL */
+
+#syllabusGateModal .modal-content {
+    background: #0d2038;
+    border: 1px solid rgba(245,199,106,.3);
+    border-radius: 20px;
+    color: #fff;
+    overflow: hidden;
+}
+
+#syllabusGateModal .modal-header {
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    padding: 20px 24px;
+}
+
+#syllabusGateModal .modal-title {
+    font-weight: 800;
+    color: var(--gold, #f5c76a);
+}
+
+#syllabusGateModal .modal-body {
+    padding: 25px;
+}
+
+#syllabusGateModal .form-control {
+    background: #152c48;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+#syllabusGateModal .form-control::placeholder {
+    color: #9cacc0;
+}
+
+#syllabusGateModal .form-control:focus {
+    border-color: #f5c76a;
+    box-shadow: 0 0 0 3px rgba(245,199,106,.12);
+}
+
+#syllabusGateModal .btn-close {
+    filter: invert(1);
+}
+
+#syllabusGateModal .form-check-label {
+    color: #dce5f2;
     font-size: 13px;
-    font-weight: 700;
-    transition: all .3s ease;
 }
 
-.filter-btn:hover,
-.filter-btn.active {
-    background: #071426;
-    color: #f5c76a;
-    border-color: #071426;
+#syllabusGateModal .modal-footer {
+    border-top: 1px solid rgba(255,255,255,.1);
 }
 
+/* ANIMATION */
+
+@keyframes courseFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.course-item.course-animate {
+    animation: courseFadeUp .5s ease both;
+}
+
+@media(max-width:576px) {
+    .course-filter-wrapper {
+        gap: 7px;
+    }
+
+    .course-filter-btn {
+        padding: 9px 15px;
+        font-size: 11px;
+    }
+
+    .course-image-wrapper {
+        height: 190px;
+    }
+
+    .course-card .card-body {
+        padding: 19px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .course-card,
+    .course-item,
+    .course-image-wrapper img,
+    .course-filter-btn {
+        transition: none !important;
+    }
+
+    .course-item.course-animate {
+        animation: none !important;
+    }
+}
 /* Selected Card */
 .course-card.course-selected {
     border: 2px solid #e2ad45;
@@ -2516,137 +2673,395 @@ footer {
 
 
     
-<!-- =====================================================
-     COURSE SYLLABUS ENQUIRY MODAL
-===================================================== -->
+<!-- ========================= IT COURSES ========================= -->
 
-<div class="modal fade" id="syllabusGateModal"
-     tabindex="-1" aria-hidden="true">
+<section class="section-space" id="courses">
 
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="container">
 
-        <div class="modal-content">
+        <!-- SECTION HEADING -->
+        <div class="text-center mb-4 reveal">
 
-            <div class="modal-header">
-
-                <h5 class="modal-title">
-                    <i class="bi bi-mortarboard-fill me-2"></i>
-                    Course Enquiry
-                </h5>
-
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal">
-                </button>
-
+            <div class="section-kicker">
+                <i class="bi bi-stars"></i>
+                Build Your Tech Skills
             </div>
 
-            <div class="modal-body">
+            <h2 class="section-title mt-2">
+                Explore <span class="text-gold">IT Courses</span>
+            </h2>
 
-                <div class="mb-3">
-                    <small class="text-muted">Selected Course</small>
-                    <h5 id="gateCourseName" class="text-primary"></h5>
-                </div>
+            <p class="section-subtitle">
+                Learn programming step by step with practical sessions,
+                coding exercises, real-world assignments and project-based learning.
+            </p>
 
-                <!-- ENQUIRY FORM -->
-                <div id="gateFormPanel">
+        </div>
 
-                    <form id="gateEnquiryForm">
 
-                        <input type="text"
-                               id="gateName"
-                               class="form-control mb-3"
-                               placeholder="Enter Your Name"
-                               minlength="2"
-                               maxlength="60"
-                               required>
+        <!-- COURSE FILTER BUTTONS -->
 
-                        <input type="tel"
-                               id="gatePhone"
-                               class="form-control mb-3"
-                               placeholder="10 Digit Mobile Number"
-                               maxlength="10"
-                               inputmode="numeric"
-                               required>
+        <div class="course-filter-wrapper">
 
-                        <input type="email"
-                               id="gateEmail"
-                               class="form-control mb-3"
-                               placeholder="Email Address (Optional)">
+            <button class="course-filter-btn active" data-filter="all">
+                All Courses
+            </button>
 
-                        <button type="submit"
-                                class="btn btn-success w-100">
+            <button class="course-filter-btn" data-filter="programming">
+                <i class="bi bi-code-slash"></i> Programming
+            </button>
 
-                            <i class="bi bi-whatsapp me-2"></i>
-                            Submit & Continue to WhatsApp
+            <button class="course-filter-btn" data-filter="java">
+                <i class="bi bi-cup-hot"></i> Java
+            </button>
+
+            <button class="course-filter-btn" data-filter="development">
+                <i class="bi bi-laptop"></i> Development
+            </button>
+
+        </div>
+
+
+        <!-- COURSE GRID -->
+
+        <div class="row g-4" id="courseGrid">
+
+
+            <!-- 1. C PROGRAMMING -->
+
+            <div class="col-md-6 col-lg-4 course-item"
+                 data-category="programming">
+
+                <div class="course-card">
+
+                    <div class="course-image-wrapper">
+
+                        <img src="kriyash_assets/c-programming.jpg"
+                             alt="C Programming Course"
+                             loading="lazy"
+                             onerror="this.style.display='none'">
+
+                        <span class="course-category">
+                            PROGRAMMING
+                        </span>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5>C Programming</h5>
+
+                        <p>
+                            Develop strong programming logic through
+                            variables, operators, conditions, loops,
+                            arrays, functions and practical programs.
+                        </p>
+
+                        <div class="course-highlights">
+                            <span><i class="bi bi-check-circle"></i> Basics</span>
+                            <span><i class="bi bi-check-circle"></i> Logic Building</span>
+                            <span><i class="bi bi-check-circle"></i> Practical</span>
+                        </div>
+
+                        <button class="course-enquire-btn syllabus-btn"
+                                data-course="C Programming"
+                                data-syllabus="c-syllabus.html">
+
+                            Enquire & View Syllabus
+                            <i class="bi bi-arrow-right"></i>
 
                         </button>
 
-                    </form>
-
-                </div>
-
-                <!-- WHATSAPP CONFIRMATION -->
-                <div id="gateConfirmPanel" class="d-none">
-
-                    <div class="text-center mb-3">
-
-                        <i class="bi bi-check-circle-fill text-success fs-1"></i>
-
-                        <h5 class="mt-2">
-                            Enquiry Submitted!
-                        </h5>
-
-                        <p class="text-muted">
-                            Send your enquiry message on WhatsApp.
-                            Return here after sending.
-                        </p>
-
                     </div>
-
-                    <button type="button"
-                            id="resendWhatsAppBtn"
-                            class="btn btn-outline-success w-100 mb-3">
-
-                        <i class="bi bi-whatsapp me-2"></i>
-                        Open WhatsApp Again
-
-                    </button>
-
-                    <div class="form-check mb-3">
-
-                        <input type="checkbox"
-                               class="form-check-input"
-                               id="sentConfirmation">
-
-                        <label class="form-check-label"
-                               for="sentConfirmation">
-
-                            I have sent my enquiry on WhatsApp.
-
-                        </label>
-
-                    </div>
-
-                    <button type="button"
-                            id="unlockSyllabusBtn"
-                            class="btn btn-primary w-100"
-                            disabled>
-
-                        <i class="bi bi-book me-2"></i>
-                        View Course Syllabus
-
-                    </button>
 
                 </div>
 
             </div>
+
+
+            <!-- 2. CORE JAVA -->
+
+            <div class="col-md-6 col-lg-4 course-item"
+                 data-category="java">
+
+                <div class="course-card">
+
+                    <div class="course-image-wrapper">
+
+                        <img src="kriyash_assets/core-java.jpg"
+                             alt="Core Java Course"
+                             loading="lazy"
+                             onerror="this.style.display='none'">
+
+                        <span class="course-category">
+                            JAVA
+                        </span>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5>Core Java</h5>
+
+                        <p>
+                            Master Java programming, OOP concepts,
+                            classes, objects, inheritance, polymorphism,
+                            abstraction, exceptions and collections.
+                        </p>
+
+                        <div class="course-highlights">
+                            <span><i class="bi bi-check-circle"></i> OOP</span>
+                            <span><i class="bi bi-check-circle"></i> Collections</span>
+                            <span><i class="bi bi-check-circle"></i> Programs</span>
+                        </div>
+
+                        <button class="course-enquire-btn syllabus-btn"
+                                data-course="Core Java"
+                                data-syllabus="core-java-syllabus.html">
+
+                            Enquire & View Syllabus
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 3. ADVANCED JAVA -->
+
+            <div class="col-md-6 col-lg-4 course-item"
+                 data-category="java">
+
+                <div class="course-card">
+
+                    <div class="course-image-wrapper">
+
+                        <img src="kriyash_assets/advanced-java-jdbc.jpg"
+                             alt="Advanced Java JDBC Course"
+                             loading="lazy"
+                             onerror="this.style.display='none'">
+
+                        <span class="course-category">
+                            ADVANCED JAVA
+                        </span>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5>Advanced Java & JDBC</h5>
+
+                        <p>
+                            Learn JDBC connectivity, Servlets,
+                            RequestDispatcher, session management,
+                            MySQL integration and complete CRUD projects.
+                        </p>
+
+                        <div class="course-highlights">
+                            <span><i class="bi bi-check-circle"></i> JDBC</span>
+                            <span><i class="bi bi-check-circle"></i> Servlet</span>
+                            <span><i class="bi bi-check-circle"></i> CRUD</span>
+                        </div>
+
+                        <button class="course-enquire-btn syllabus-btn"
+                                data-course="Advanced Java & JDBC"
+                                data-syllabus="java-syllabus.html">
+
+                            Enquire & View Syllabus
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 4. WEB DEVELOPMENT -->
+
+            <div class="col-md-6 col-lg-4 course-item"
+                 data-category="development">
+
+                <div class="course-card">
+
+                    <div class="course-image-wrapper">
+
+                        <img src="kriyash_assets/web-development.jpg"
+                             alt="Web Development Course"
+                             loading="lazy"
+                             onerror="this.style.display='none'">
+
+                        <span class="course-category">
+                            DEVELOPMENT
+                        </span>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5>Web Development</h5>
+
+                        <p>
+                            Build responsive and modern websites
+                            using HTML, CSS, JavaScript, Bootstrap
+                            and practical website development projects.
+                        </p>
+
+                        <div class="course-highlights">
+                            <span><i class="bi bi-check-circle"></i> HTML & CSS</span>
+                            <span><i class="bi bi-check-circle"></i> JavaScript</span>
+                            <span><i class="bi bi-check-circle"></i> Bootstrap</span>
+                        </div>
+
+                        <button class="course-enquire-btn syllabus-btn"
+                                data-course="Web Development"
+                                data-syllabus="web-development-syllabus.html">
+
+                            Enquire & View Syllabus
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 5. PYTHON -->
+
+            <div class="col-md-6 col-lg-4 course-item"
+                 data-category="programming">
+
+                <div class="course-card">
+
+                    <div class="course-image-wrapper">
+
+                        <img src="kriyash_assets/python-programming.jpg"
+                             alt="Python Programming Course"
+                             loading="lazy"
+                             onerror="this.style.display='none'">
+
+                        <span class="course-category">
+                            PROGRAMMING
+                        </span>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5>Python Programming</h5>
+
+                        <p>
+                            Start learning Python from fundamentals
+                            to data structures, functions, OOP,
+                            problem-solving and real-world projects.
+                        </p>
+
+                        <div class="course-highlights">
+                            <span><i class="bi bi-check-circle"></i> Python Basics</span>
+                            <span><i class="bi bi-check-circle"></i> OOP</span>
+                            <span><i class="bi bi-check-circle"></i> Projects</span>
+                        </div>
+
+                        <button class="course-enquire-btn syllabus-btn"
+                                data-course="Python Programming"
+                                data-syllabus="python-syllabus.html">
+
+                            Enquire & View Syllabus
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 6. JAVA FULL STACK -->
+
+            <div class="col-md-6 col-lg-4 course-item"
+                 data-category="java development">
+
+                <div class="course-card">
+
+                    <div class="course-image-wrapper">
+
+                        <img src="kriyash_assets/java-full-stack.jpg"
+                             alt="Java Full Stack Development Course"
+                             loading="lazy"
+                             onerror="this.style.display='none'">
+
+                        <span class="course-category">
+                            FULL STACK
+                        </span>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5>Java Full Stack Development</h5>
+
+                        <p>
+                            Follow a practical development path covering
+                            frontend technologies, Java backend,
+                            database connectivity and project development.
+                        </p>
+
+                        <div class="course-highlights">
+                            <span><i class="bi bi-check-circle"></i> Frontend</span>
+                            <span><i class="bi bi-check-circle"></i> Backend</span>
+                            <span><i class="bi bi-check-circle"></i> Database</span>
+                        </div>
+
+                        <button class="course-enquire-btn syllabus-btn"
+                                data-course="Java Full Stack Development"
+                                data-syllabus="java-syllabus.html">
+
+                            Enquire & View Syllabus
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- BOTTOM INFORMATION -->
+
+        <div class="text-center mt-5">
+
+            <p class="small text-white-50">
+                <i class="bi bi-info-circle text-warning"></i>
+                Course fees, batches, and schedules are shared during enquiry.
+            </p>
+
+            <p class="small text-white-50">
+                <i class="bi bi-mortarboard text-warning"></i>
+                KRIYASH TECHNOLOGIES | Learn • Code • Build
+            </p>
 
         </div>
 
     </div>
 
-</div>
+</section>
+
 
 
    
@@ -3177,54 +3592,290 @@ navLinks.forEach(link => {
 });
 
 
-/* =========================================================
-   8. IT COURSE FILTER SYSTEM
-========================================================= */
 
-const filterButtons = document.querySelectorAll(".filter-btn");
+/* =====================================================
+   KRIYASH TECHNOLOGIES
+   IT COURSE FILTER + ENQUIRY + SYLLABUS GATE
+===================================================== */
 
-const courseItems = document.querySelectorAll(".course-item");
+document.addEventListener("DOMContentLoaded", function () {
 
+    // -----------------------------------------
+    // 1. COURSE FILTER FUNCTIONALITY
+    // -----------------------------------------
 
-filterButtons.forEach(button => {
+    const filterButtons = document.querySelectorAll(".course-filter-btn");
+    const courseItems = document.querySelectorAll(".course-item");
 
-    button.addEventListener("click", () => {
+    filterButtons.forEach(button => {
 
-        // Remove active class from all buttons
-        filterButtons.forEach(item => {
+        button.addEventListener("click", function () {
 
-            item.classList.remove("active");
+            const selectedFilter = this.dataset.filter;
 
-            item.setAttribute("aria-pressed", "false");
+            // Update active button
+            filterButtons.forEach(btn => btn.classList.remove("active"));
+            this.classList.add("active");
 
-        });
+            // Filter courses
+            courseItems.forEach((course, index) => {
 
+                const categories = course.dataset.category.split(" ");
 
-        // Activate selected filter
-        button.classList.add("active");
+                const shouldShow =
+                    selectedFilter === "all" ||
+                    categories.includes(selectedFilter);
 
-        button.setAttribute("aria-pressed", "true");
+                if (shouldShow) {
 
+                    course.classList.remove("filter-hidden");
 
-        const filter = button.dataset.filter;
+                    // Restart animation
+                    course.classList.remove("course-animate");
+                    void course.offsetWidth;
 
+                    course.classList.add("course-animate");
 
-        // Filter course cards
-        courseItems.forEach(card => {
+                } else {
 
-            const category = card.dataset.category;
+                    course.classList.add("filter-hidden");
+                    course.classList.remove("course-animate");
 
-            const show =
-                filter === "all" || category === filter;
+                }
 
-            card.classList.toggle("d-none", !show);
+            });
 
         });
 
     });
 
-});
 
+    // -----------------------------------------
+    // 2. MODAL ELEMENTS
+    // -----------------------------------------
+
+    const modalElement = document.getElementById("syllabusGateModal");
+
+    if (!modalElement) return;
+
+    const syllabusModal =
+        bootstrap.Modal.getOrCreateInstance(modalElement);
+
+    const courseName = document.getElementById("gateCourseName");
+
+    const enquiryForm = document.getElementById("gateEnquiryForm");
+
+    const formPanel = document.getElementById("gateFormPanel");
+
+    const confirmPanel = document.getElementById("gateConfirmPanel");
+
+    const nameInput = document.getElementById("gateName");
+
+    const phoneInput = document.getElementById("gatePhone");
+
+    const emailInput = document.getElementById("gateEmail");
+
+    const sentCheckbox = document.getElementById("sentConfirmation");
+
+    const unlockButton = document.getElementById("unlockSyllabusBtn");
+
+    const resendButton = document.getElementById("resendWhatsAppBtn");
+
+
+    // -----------------------------------------
+    // 3. SELECTED COURSE DETAILS
+    // -----------------------------------------
+
+    let selectedCourse = "";
+    let selectedSyllabus = "";
+    let whatsappMessage = "";
+
+    // Your official KRIYASH WhatsApp number
+    const WHATSAPP_NUMBER = "917350059415";
+
+
+    // -----------------------------------------
+    // 4. OPEN ENQUIRY MODAL
+    // -----------------------------------------
+
+    document.querySelectorAll(".syllabus-btn").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            selectedCourse = this.dataset.course;
+            selectedSyllabus = this.dataset.syllabus;
+
+            // Display selected course
+            courseName.textContent = selectedCourse;
+
+            // Reset form and confirmation
+            enquiryForm.reset();
+
+            formPanel.classList.remove("d-none");
+            confirmPanel.classList.add("d-none");
+
+            sentCheckbox.checked = false;
+            unlockButton.disabled = true;
+
+            syllabusModal.show();
+
+        });
+
+    });
+
+
+    // -----------------------------------------
+    // 5. CREATE WHATSAPP MESSAGE
+    // -----------------------------------------
+
+    function openWhatsApp() {
+
+        const whatsappURL =
+            "https://wa.me/" +
+            WHATSAPP_NUMBER +
+            "?text=" +
+            encodeURIComponent(whatsappMessage);
+
+        window.open(whatsappURL, "_blank");
+
+    }
+
+
+    // -----------------------------------------
+    // 6. ENQUIRY FORM SUBMISSION
+    // -----------------------------------------
+
+    enquiryForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        if (!enquiryForm.checkValidity()) {
+
+            enquiryForm.reportValidity();
+            return;
+
+        }
+
+        const studentName = nameInput.value.trim();
+        const studentPhone = phoneInput.value.trim();
+        const studentEmail = emailInput.value.trim();
+
+        // Additional phone validation
+        if (!/^[6-9][0-9]{9}$/.test(studentPhone)) {
+
+            alert("Please enter a valid 10 digit mobile number.");
+            phoneInput.focus();
+            return;
+
+        }
+
+        // Validate selected syllabus filename
+        if (!/^[a-zA-Z0-9_-]+\.html$/.test(selectedSyllabus)) {
+
+            alert("Invalid syllabus selection.");
+            return;
+
+        }
+
+        // Prepare enquiry message
+        whatsappMessage =
+`Hello KRIYASH TECHNOLOGIES,
+
+I am interested in joining your IT training course.
+
+Student Name: ${studentName}
+Mobile Number: ${studentPhone}
+Email: ${studentEmail || "Not Provided"}
+
+Selected Course: ${selectedCourse}
+
+Please share the course details, fees, batch timings and syllabus.
+
+Thank you.
+`;
+
+        // Open WhatsApp directly from the user interaction
+        openWhatsApp();
+
+        // Display confirmation panel
+        formPanel.classList.add("d-none");
+        confirmPanel.classList.remove("d-none");
+
+    });
+
+
+    // -----------------------------------------
+    // 7. REOPEN WHATSAPP
+    // -----------------------------------------
+
+    resendButton.addEventListener("click", function () {
+
+        if (whatsappMessage) {
+            openWhatsApp();
+        }
+
+    });
+
+
+    // -----------------------------------------
+    // 8. STUDENT CONFIRMATION
+    // -----------------------------------------
+
+    sentCheckbox.addEventListener("change", function () {
+
+        unlockButton.disabled = !this.checked;
+
+    });
+
+
+    // -----------------------------------------
+    // 9. UNLOCK COURSE SYLLABUS
+    // -----------------------------------------
+
+    unlockButton.addEventListener("click", function () {
+
+        if (!sentCheckbox.checked) {
+
+            alert("Please confirm that you have sent the enquiry.");
+            return;
+
+        }
+
+        if (!selectedSyllabus ||
+            !/^[a-zA-Z0-9_-]+\.html$/.test(selectedSyllabus)) {
+
+            alert("Syllabus page not found.");
+            return;
+
+        }
+
+        // Open selected syllabus page
+        window.location.href = selectedSyllabus;
+
+    });
+
+
+    // -----------------------------------------
+    // 10. RESET MODAL WHEN CLOSED
+    // -----------------------------------------
+
+    modalElement.addEventListener("hidden.bs.modal", function () {
+
+        enquiryForm.reset();
+
+        formPanel.classList.remove("d-none");
+        confirmPanel.classList.add("d-none");
+
+        sentCheckbox.checked = false;
+        unlockButton.disabled = true;
+
+        selectedCourse = "";
+        selectedSyllabus = "";
+        whatsappMessage = "";
+
+    });
+
+});
 
 /* =========================================================
    9. CONTACT FORM ELEMENTS
