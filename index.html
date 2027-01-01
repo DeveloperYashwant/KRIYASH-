@@ -10,2294 +10,1966 @@
   <meta name="theme-color" content="#071426">
   <title>KRIYASH TECHNOLOGIES | Learn • Code • Build</title>
 
- <!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<!-- Bootstrap 5.3.3 -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<!-- Bootstrap Icons: Include only once -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-<!-- Website Favicon -->
-<link rel="icon" type="image/webp" href="kriyash_assets/kriyash-logo.webp">
-  
-<style>
-/* =========================================================
-   KRIYASH TECHNOLOGIES
-   CLEAN & RESPONSIVE MASTER CSS
-   Bootstrap 5.3.3 | Navy Blue + Gold Theme
-   ========================================================= */
-
-/* -------------------------
-   1. ROOT VARIABLES
--------------------------- */
-
-:root {
-  --navy: #071426;
-  --navy2: #091a30;
-  --panel: #102541;
-  --panel2: #142e50;
-
-  --blue: #3b82f6;
-  --cyan: #38bdf8;
-  --gold: #f5c76a;
-
-  --white: #f8fafc;
-  --muted: #a9b8ca;
-  --border: rgba(255,255,255,.11);
-
-  --shadow: 0 18px 50px rgba(0,0,0,.25);
-  --radius: 18px;
-
-  --section-space: 72px;
-}
-
-/* -------------------------
-   2. GLOBAL
--------------------------- */
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 85px;
-}
-
-body {
-  margin: 0;
-  background: var(--navy);
-  color: var(--white);
-  font-family: "DM Sans", sans-serif;
-  overflow-x: hidden;
-}
-
-h1, h2, h3, h4, h5, h6,
-.navbar-brand {
-  font-family: "Outfit", sans-serif;
-}
-
-a {
-  text-decoration: none;
-}
-
-img {
-  max-width: 100%;
-}
-
-section {
-  position: relative;
-  padding: var(--section-space) 0;
-}
-
-.text-gold {
-  color: var(--gold) !important;
-}
-
-.text-muted-custom {
-  color: var(--muted) !important;
-}
-
-.section-kicker {
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: .76rem;
-  font-weight: 700;
-}
-
-.section-title {
-  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-  font-weight: 800;
-  line-height: 1.15;
-  margin: 10px 0 14px;
-}
-
-.section-description {
-  max-width: 680px;
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-.gradient-text {
-  background: linear-gradient(90deg, #fff, var(--cyan), var(--gold));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* -------------------------
-   3. BUTTONS
--------------------------- */
-
-.btn-brand {
-  background: linear-gradient(135deg, var(--blue), #2563eb);
-  color: #fff;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 999px;
-  padding: 11px 21px;
-  font-weight: 700;
-  box-shadow: 0 10px 28px rgba(37,99,235,.25);
-  transition: .3s ease;
-}
-
-.btn-brand:hover {
-  color: #fff;
-  transform: translateY(-3px);
-  box-shadow: 0 15px 34px rgba(37,99,235,.38);
-}
-
-.btn-outline-brand {
-  color: #fff;
-  border: 1px solid rgba(255,255,255,.28);
-  border-radius: 999px;
-  padding: 10px 20px;
-  font-weight: 700;
-  transition: .3s ease;
-}
-
-.btn-outline-brand:hover {
-  color: var(--gold);
-  border-color: var(--gold);
-  background: rgba(245,199,106,.08);
-  transform: translateY(-2px);
-}
-
-.btn-gold {
-  background: var(--gold);
-  color: var(--navy);
-  border: 1px solid var(--gold);
-  border-radius: 9px;
-  font-weight: 700;
-  transition: .3s ease;
-}
-
-.btn-gold:hover {
-  background: #fff;
-  color: var(--navy);
-  border-color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(245,199,106,.25);
-}
-
-/* -------------------------
-   4. NAVBAR
--------------------------- */
-
-.navbar {
-  background: rgba(7,20,38,.94);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-  transition: .3s ease;
-}
-
-.navbar.scrolled {
-  box-shadow: 0 10px 35px rgba(0,0,0,.25);
-}
-
-.navbar-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #fff !important;
-  font-weight: 800;
-}
-
-.brand-logo,
-.brand-fallback {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-}
-
-.brand-logo {
-  object-fit: contain;
-  background: rgba(255,255,255,.06);
-}
-
-.brand-fallback {
-  display: none;
-  place-items: center;
-  background: linear-gradient(135deg,var(--blue),var(--gold));
-  color: var(--navy);
-  font-weight: 900;
-}
-
-.navbar-nav .nav-link {
-  position: relative;
-  color: #c7d3e2;
-  font-size: .88rem;
-  font-weight: 600;
-  padding: 10px 12px;
-  border-radius: 8px;
-  transition: .3s ease;
-}
-
-.navbar-nav .nav-icon {
-  margin-right: 5px;
-  color: var(--gold);
-  transition: .3s ease;
-}
-
-.navbar-nav .nav-link:hover,
-.navbar-nav .nav-link.active {
-  color: var(--gold);
-  background: rgba(245,199,106,.08);
-}
-
-.navbar-nav .nav-link:after {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 3px;
-  height: 2px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transition: .3s;
-}
-
-.navbar-nav .nav-link:hover:after,
-.navbar-nav .nav-link.active:after {
-  transform: scaleX(1);
-}
-
-.navbar-toggler {
-  border-color: var(--border);
-}
-
-.navbar-toggler:focus {
-  box-shadow: 0 0 0 .2rem rgba(56,189,248,.2);
-}
-
-.navbar-toggler-icon {
-  filter: invert(1);
-}
-
-/* -------------------------
-   5. HERO SECTION
--------------------------- */
-
-.hero {
-  min-height: 92vh;
-  padding: 130px 0 65px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 80% 25%,rgba(59,130,246,.2),transparent 32%),
-    radial-gradient(circle at 12% 80%,rgba(56,189,248,.1),transparent 30%),
-    linear-gradient(135deg,#071426,#0a1c34 60%,#08172a);
-}
-
-.hero:before {
-  content: "";
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  right: -170px;
-  top: 100px;
-  border: 1px solid rgba(56,189,248,.13);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 45px rgba(56,189,248,.025),
-    0 0 0 90px rgba(56,189,248,.02);
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border: 1px solid rgba(245,199,106,.28);
-  border-radius: 999px;
-  color: var(--gold);
-  background: rgba(245,199,106,.07);
-  font-size: .82rem;
-  font-weight: 700;
-}
-
-.hero h1 {
-  font-size: clamp(2.5rem,5.5vw,4.8rem);
-  line-height: 1.04;
-  font-weight: 800;
-  margin: 20px 0;
-  letter-spacing: -1.3px;
-}
-
-.hero-copy {
-  max-width: 620px;
-  color: #b8c7d9;
-  font-size: 1rem;
-  line-height: 1.8;
-}
-
-.hero-visual {
-  min-height: 390px;
-  display: grid;
-  place-items: center;
-  position: relative;
-}
-
-.hero-orbit {
-  width: min(350px,80vw);
-  aspect-ratio: 1;
-  border: 1px solid rgba(56,189,248,.25);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 0 70px rgba(59,130,246,.12);
-  animation: float 6s ease-in-out infinite;
-}
-
-.hero-core {
-  width: 68%;
-  aspect-ratio: 1;
-  border-radius: 32%;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  background: linear-gradient(145deg,rgba(59,130,246,.28),rgba(20,46,80,.9));
-  border: 1px solid rgba(255,255,255,.18);
-  box-shadow: 18px 22px 50px rgba(0,0,0,.35);
-  transform: rotate(-7deg);
-}
-
-.hero-core-inner {
-  transform: rotate(7deg);
-}
-
-.hero-core i {
-  font-size: 4rem;
-  color: var(--gold);
-}
-
-.hero-core strong {
-  display: block;
-  font-size: 1.2rem;
-  margin-top: 10px;
-}
-
-.floating-chip {
-  position: absolute;
-  padding: 10px 14px;
-  border-radius: 13px;
-  background: rgba(16,37,65,.95);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  color: #e8f1fb;
-  font-weight: 700;
-  animation: float 5s ease-in-out infinite;
-}
-
-.chip-one { top: 12%; left: 0; }
-.chip-two { right: -2%; top: 34%; animation-delay: 1s; }
-.chip-three { left: 5%; bottom: 10%; animation-delay: 2s; }
-
-.hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 25px;
-  margin-top: 28px;
-}
-
-.hero-stat strong {
-  display: block;
-  color: #fff;
-  font: 800 1.4rem "Outfit";
-}
-
-.hero-stat span {
-  color: var(--muted);
-  font-size: .82rem;
-}
-
-/* -------------------------
-   6. ABOUT SECTION
--------------------------- */
-
-.about-section {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 10% 50%,rgba(30,100,220,.10),transparent 45%),
-    radial-gradient(ellipse at 90% 10%,rgba(245,185,65,.07),transparent 35%),
-    linear-gradient(135deg,#071426,#0b1e38,#071426);
-}
-
-.about-section:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .10;
-  background-image:
-    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
-  background-size: 55px 55px;
-}
-
-.about-visual {
-  position: relative;
-  width: 100%;
-  max-width: 450px;
-  min-height: 400px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 1000px;
-  isolation: isolate;
-}
-
-.about-glow {
-  position: absolute;
-  width: 270px;
-  height: 270px;
-  border-radius: 50%;
-  background: rgba(30,110,255,.22);
-  filter: blur(70px);
-  animation: aboutGlow 5s ease-in-out infinite alternate;
-  z-index: -2;
-}
-
-.about-orbit {
-  position: absolute;
-  border: 1px solid rgba(255,190,70,.23);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.orbit-one {
-  width: 350px;
-  height: 350px;
-  animation: orbitRotate 22s linear infinite;
-}
-
-.orbit-two {
-  width: 300px;
-  height: 300px;
-  border-color: rgba(65,140,255,.28);
-  animation: orbitRotate 17s linear infinite reverse;
-}
-
-.about-logo-card {
-  position: relative;
-  width: 270px;
-  height: 270px;
-  border-radius: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: linear-gradient(145deg,rgba(25,42,75,.96),rgba(9,17,34,.98));
-  border: 1px solid rgba(255,255,255,.13);
-  box-shadow: 0 30px 70px rgba(0,0,0,.4);
-  transform-style: preserve-3d;
-  animation: logoFloat 5s ease-in-out infinite;
-  transition: transform .5s ease,box-shadow .5s ease;
-  z-index: 2;
-}
-
-.about-logo-card:hover {
-  transform: translateY(-8px) rotateY(-7deg) rotateX(5deg);
-  box-shadow: 0 35px 75px rgba(40,110,255,.22);
-}
-
-.about-logo-img {
-  position: relative;
-  width: 78%;
-  height: 78%;
-  object-fit: contain;
-  z-index: 2;
-  filter: drop-shadow(0 12px 18px rgba(0,0,0,.35));
-  transition: .5s ease;
-}
-
-.about-logo-card:hover .about-logo-img {
-  transform: scale(1.06);
-}
-
-.logo-inner-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle,rgba(255,255,255,.09),transparent 65%);
-  pointer-events: none;
-}
-
-.logo-bottom-line {
-  position: absolute;
-  bottom: 0;
-  left: 15%;
-  width: 70%;
-  height: 3px;
-  background: linear-gradient(90deg,transparent,#e9b95a,#438bff,transparent);
-}
-
-.floating-icon {
-  position: absolute;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border-radius: 15px;
-  font-size: 21px;
-  color: #fff;
-  background: rgba(22,40,70,.9);
-  border: 1px solid rgba(255,255,255,.15);
-  box-shadow: 0 12px 30px rgba(0,0,0,.3);
-  z-index: 3;
-}
-
-.icon-code {
-  top: 50px;
-  left: 15px;
-  color: #62a5ff;
-  animation: floatingOne 4s ease-in-out infinite;
-}
-
-.icon-laptop {
-  top: 65px;
-  right: 15px;
-  color: var(--gold);
-  animation: floatingTwo 5s ease-in-out infinite;
-}
-
-.icon-light {
-  bottom: 65px;
-  right: 20px;
-  color: #ffc85b;
-  animation: floatingOne 4.5s ease-in-out infinite reverse;
-}
-
-.logo-badge {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  white-space: nowrap;
-  padding: 10px 18px;
-  border-radius: 50px;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  background: rgba(15,29,52,.95);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  z-index: 4;
-}
-
-.badge-icon,
-.badge-dot {
-  color: var(--gold);
-}
-
-.about-mini-card {
-  position: absolute;
-  bottom: 85px;
-  left: -5px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  background: rgba(17,32,57,.96);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  box-shadow: var(--shadow);
-  z-index: 4;
-  animation: floatingTwo 5s ease-in-out infinite;
-}
-
-.about-mini-card > i {
-  color: var(--gold);
-  font-size: 23px;
-}
-
-.about-mini-card strong,
-.about-mini-card small {
-  display: block;
-}
-
-.about-mini-card strong {
-  color: #fff;
-  font-size: 12px;
-}
-
-.about-mini-card small {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.about-content {
-  position: relative;
-  z-index: 1;
-}
-
-.about-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-.kicker-line {
-  width: 30px;
-  height: 2px;
-  background: var(--gold);
-}
-
-.about-title {
-  font-size: clamp(28px,3.5vw,43px);
-  line-height: 1.2;
-  font-weight: 800;
-  margin-bottom: 18px;
-}
-
-.about-description {
-  max-width: 650px;
-  color: #aebbd0;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.about-features {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.about-feature {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 78px;
-  padding: 13px;
-  border-radius: 14px;
-  background: rgba(255,255,255,.035);
-  border: 1px solid rgba(255,255,255,.09);
-  transition: .3s ease;
-}
-
-.about-feature:hover {
-  transform: translateY(-4px);
-  background: rgba(37,90,160,.13);
-  border-color: rgba(90,155,255,.4);
-}
-
-.feature-icon {
-  flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  color: var(--gold);
-  font-size: 19px;
-  background: rgba(60,120,220,.15);
-}
-
-.about-feature h6 {
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  margin: 0 0 4px;
-}
-
-.about-feature p {
-  color: var(--muted);
-  font-size: 10px;
-  margin: 0;
-  line-height: 1.5;
-}
-
-.about-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin-top: 25px;
-}
-
-.about-cta {
-  padding: 11px 23px;
-  font-weight: 700;
-  border-radius: 9px;
-  transition: .3s ease;
-}
-
-.about-cta:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(40,110,230,.3);
-}
-
-.about-tagline {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* -------------------------
-   7. ABOUT / COMMON CARDS
--------------------------- */
-
-.about-section,
-.contact-section {
-  background-color: var(--navy2);
-}
-
-.surface-card {
-  height: 100%;
-  background: linear-gradient(145deg,rgba(20,46,80,.94),rgba(12,29,53,.98));
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 10px 35px rgba(0,0,0,.12);
-  transition: .3s ease;
-  overflow: hidden;
-}
-
-.surface-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(56,189,248,.45);
-  box-shadow: 0 20px 45px rgba(0,0,0,.25);
-}
-
-.icon-box {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: 15px;
-  background: rgba(59,130,246,.15);
-  border: 1px solid rgba(56,189,248,.22);
-  color: var(--cyan);
-  font-size: 1.4rem;
-}
-
-.soft-tag {
-  display: inline-block;
-  color: var(--gold);
-  background: rgba(245,199,106,.08);
-  border: 1px solid rgba(245,199,106,.2);
-  border-radius: 999px;
-  padding: 5px 11px;
-  font-size: .75rem;
-  font-weight: 700;
-}
-
-.check-line {
-  display: flex;
-  gap: 11px;
-  margin: 12px 0;
-  color: #d9e5f2;
-}
-
-.check-line i {
-  color: var(--gold);
-  font-size: 1.1rem;
-}
-
-/* -------------------------
-   8. TRAINER SECTION
--------------------------- */
-
-.trainer-profile-card {
-  position: relative;
-  max-width: 320px;
-  margin: auto;
-  padding: 11px;
-  border-radius: 21px;
-  border: 1px solid rgba(245,199,106,.4);
-  background: linear-gradient(145deg,#10243d,#071426);
-  box-shadow: var(--shadow);
-  animation: profileFloat 5s ease-in-out infinite;
-  transition: .4s ease;
-}
-
-.trainer-profile-card:hover {
-  border-color: var(--gold);
-  box-shadow: 0 15px 40px rgba(245,199,106,.2);
-}
-
-.trainer-brand-logo {
-  width: 68px;
-  height: 68px;
-  object-fit: contain;
-  padding: 7px;
-  background: #fff;
-  border-radius: 50%;
-  position: absolute;
-  top: -19px;
-  right: -13px;
-  z-index: 3;
-  border: 3px solid var(--gold);
-  animation: logoPulse 2.5s infinite;
-}
-
-.trainer-profile-card .trainer-photo {
-  width: 100%;
-  height: 330px;
-  object-fit: cover;
-  object-position: center top;
-  border-radius: 14px;
-  display: block;
-  border: none;
-  box-shadow: none;
-  transition: .4s ease;
-}
-
-.trainer-profile-card:hover .trainer-photo {
-  transform: scale(.985);
-}
-
-.trainer-profile-card .trainer-placeholder {
-  width: 100%;
-  height: 330px;
-  display: grid;
-  place-items: center;
-  font-size: 75px;
-  color: var(--gold);
-  background: var(--panel);
-  border-radius: 14px;
-}
-
-.profile-status {
-  position: absolute;
-  bottom: 22px;
-  left: 23px;
-  right: 23px;
-  padding: 9px;
-  border-radius: 10px;
-  background: rgba(7,20,38,.92);
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 600;
-  text-align: center;
-}
-
-.trainer-stat-card {
-  height: 100%;
-  padding: 15px;
-  border: 1px solid rgba(245,199,106,.15);
-  border-radius: 13px;
-  background: rgba(255,255,255,.035);
-  transition: .3s ease;
-}
-
-.trainer-stat-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--gold);
-}
-
-.trainer-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.trainer-skills span {
-  padding: 6px 12px;
-  border: 1px solid rgba(245,199,106,.35);
-  background: rgba(245,199,106,.08);
-  color: var(--gold);
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-  transition: .3s ease;
-}
-
-.trainer-skills span:hover {
-  background: var(--gold);
-  color: var(--navy);
-}
-
-/* -------------------------
-   9. IT COURSE CARDS
--------------------------- */
-
-.course-image {
-  height: 160px;
-  width: 100%;
-  object-fit: cover;
-  background: var(--panel);
-}
-
-.course-card-body {
-  padding: 19px;
-}
-
-.course-title {
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-
-.course-meta {
-  color: var(--muted);
-  font-size: .85rem;
-}
-
-.course-card .btn {
-  width: 100%;
-}
-
-.filter-btn {
-  border: 1px solid var(--border);
-  color: #d6e2f0;
-  background: transparent;
-  border-radius: 999px;
-  padding: 8px 15px;
-  margin: 4px;
-  font-weight: 600;
-  transition: .2s ease;
-}
-
-.filter-btn.active,
-.filter-btn:hover {
-  color: var(--navy);
-  background: var(--gold);
-  border-color: var(--gold);
-}
-
-/* -------------------------
-   10. SCHOOL COURSES
--------------------------- */
-
-.school-section {
-  background: linear-gradient(180deg,#071426,#0a1b31);
-}
-
-.grade-card {
-  height: 100%;
-  background: linear-gradient(145deg,#142e50,#0c1d35);
-  color: #fff;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  overflow: hidden;
-  transition: .3s ease;
-}
-
-.grade-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(56,189,248,.45);
-  box-shadow: 0 20px 45px rgba(0,0,0,.25);
-}
-
-.grade-image-wrapper {
-  height: 155px;
-  position: relative;
-  overflow: hidden;
-  background: var(--panel);
-}
-
-.grade-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .5s ease;
-}
-
-.grade-card:hover .grade-image {
-  transform: scale(1.06);
-}
-
-.grade-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: var(--gold);
-  color: var(--navy);
-  border-radius: 30px;
-  padding: 5px 11px;
-  font-size: .72rem;
-  font-weight: 800;
-}
-
-.grade-label {
-  color: var(--cyan);
-  font-size: .72rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.grade-title {
-  font-weight: 800;
-  margin: 8px 0;
-}
-
-.grade-description {
-  color: var(--muted);
-  font-size: .86rem;
-  line-height: 1.6;
-}
-
-.grade-features {
-  padding-left: 18px;
-  color: #d7e2ef;
-  font-size: .85rem;
-  line-height: 1.8;
-  min-height: 110px;
-}
-
-.grade-btn {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  border: 1px solid rgba(56,189,248,.45);
-  border-radius: 11px;
-  color: #fff;
-  padding: 9px 12px;
-  font-weight: 700;
-  transition: .3s ease;
-}
-
-.grade-btn:hover {
-  background: var(--blue);
-  color: #fff;
-}
-
-/* -------------------------
-   11. SERVICES
--------------------------- */
-
-.service-card {
-  padding: 23px;
-}
-
-.service-card p {
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-/* -------------------------
-   12. PROCESS
--------------------------- */
-
-.step-number {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--gold);
-  color: var(--navy);
-  font-weight: 900;
-  margin-bottom: 15px;
-}
-
-/* -------------------------
-   13. FAQ ACCORDION
--------------------------- */
-
-.accordion-item {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  color: #fff;
-  border-radius: 13px !important;
-  overflow: hidden;
-  margin-bottom: 10px;
-}
-
-.accordion-button {
-  background: var(--panel);
-  color: #fff;
-  font-weight: 700;
-  box-shadow: none !important;
-}
-
-.accordion-button:not(.collapsed) {
-  background: var(--panel2);
-  color: var(--gold);
-}
-
-.accordion-button:after {
-  filter: invert(1);
-}
-
-.accordion-body {
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-/* -------------------------
-   14. CONTACT
--------------------------- */
-
-.contact-panel {
-  background: linear-gradient(145deg,#102b4c,#0c1d35);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: clamp(20px,4vw,38px);
-}
-
-.contact-link {
-  display: flex;
-  gap: 13px;
-  align-items: center;
-  color: #e6eef8;
-  margin: 16px 0;
-}
-
-.contact-link i {
-  color: var(--gold);
-  font-size: 1.2rem;
-}
-
-.form-control,
-.form-select {
-  background: rgba(3,13,27,.55);
-  border: 1px solid rgba(255,255,255,.16);
-  color: #fff;
-  border-radius: 11px;
-  padding: 11px 13px;
-}
-
-.form-control:focus,
-.form-select:focus {
-  background: rgba(3,13,27,.75);
-  color: #fff;
-  border-color: var(--cyan);
-  box-shadow: 0 0 0 .2rem rgba(56,189,248,.12);
-}
-
-.form-control::placeholder {
-  color: #8fa2b9;
-}
-
-.form-select option {
-  background: var(--panel);
-  color: #fff;
-}
-
-.form-check-input {
-  background-color: var(--panel);
-  border-color: #8293a8;
-}
-
-.form-check-input:checked {
-  background-color: var(--blue);
-  border-color: var(--blue);
-}
-
-.form-status {
-  font-size: .85rem;
-  min-height: 22px;
-}
-
-/* -------------------------
-   15. FOOTER
--------------------------- */
-
-footer {
-  padding: 28px 0;
-  background: #061120;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-}
-
-.social-link {
-  width: 38px;
-  height: 38px;
-  display: inline-grid;
-  place-items: center;
-  color: #fff;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  margin-left: 6px;
-  transition: .3s ease;
-}
-
-.social-link:hover {
-  color: var(--gold);
-  border-color: var(--gold);
-  transform: translateY(-3px);
-}
-
-/* -------------------------
-   16. FLOATING BUTTONS
--------------------------- */
-
-.whatsapp-float {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 1030;
-  width: 53px;
-  height: 53px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #25d366;
-  color: #fff;
-  font-size: 1.7rem;
-  box-shadow: 0 10px 25px rgba(0,0,0,.3);
-  transition: .3s ease;
-}
-
-.whatsapp-float:hover {
-  color: #fff;
-  transform: scale(1.08);
-}
-
-.back-to-top {
-  position: fixed;
-  right: 25px;
-  bottom: 84px;
-  z-index: 1029;
-  display: none;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 50%;
-  color: var(--navy);
-  background: var(--gold);
-  box-shadow: var(--shadow);
-}
-
-/* -------------------------
-   17. REVEAL ANIMATION
--------------------------- */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity .7s ease,transform .7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* -------------------------
-   18. MODAL
--------------------------- */
-
-.modal-content {
-  color: #fff;
-  background: #0c2039;
-  border: 1px solid rgba(255,255,255,.14);
-  border-radius: 20px;
-  box-shadow: var(--shadow);
-}
-
-.modal-header,
-.modal-footer {
-  border-color: var(--border);
-}
-
-.btn-close {
-  filter: invert(1);
-}
-
-.gate-step {
-  display: flex;
-  gap: 10px;
-  color: var(--muted);
-  font-size: .88rem;
-  margin: 9px 0;
-}
-
-.gate-step i {
-  color: var(--gold);
-}
-
-/* -------------------------
-   19. ANIMATION KEYFRAMES
--------------------------- */
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-11px); }
-}
-
-@keyframes aboutGlow {
-  from { transform: scale(.85); opacity: .5; }
-  to { transform: scale(1.15); opacity: 1; }
-}
-
-@keyframes orbitRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes logoFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes floatingOne {
-  0%,100% { transform: translateY(0) rotate(-5deg); }
-  50% { transform: translateY(-12px) rotate(5deg); }
-}
-
-@keyframes floatingTwo {
-  0%,100% { transform: translateY(0) rotate(5deg); }
-  50% { transform: translateY(11px) rotate(-5deg); }
-}
-
-@keyframes profileFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes logoPulse {
-  0%,100% { box-shadow: 0 0 0 0 rgba(245,199,106,.3); }
-  50% { box-shadow: 0 0 0 8px rgba(245,199,106,0); }
-}
-
-/* -------------------------
-   20. TABLET RESPONSIVE
--------------------------- */
-
-@media (max-width: 991px) {
-
-  :root {
-    --section-space: 58px;
-  }
-
-  .navbar-collapse {
-    background: #0b1c32;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
-    margin-top: 12px;
-  }
-
-  .navbar-nav {
-    padding-top: 8px;
-    align-items: stretch !important;
-  }
-
-  .navbar-nav .nav-link {
-    padding: 11px 13px;
-  }
-
-  .navbar-nav .nav-item {
-    margin-bottom: 4px;
-  }
-
-  .navbar-nav .btn-gold {
-    width: 100%;
-    padding: 10px;
-    margin-top: 8px;
-  }
-
-  .hero {
-    min-height: auto;
-    padding-top: 120px;
-  }
-
-  .hero-visual {
-    min-height: 330px;
-    margin-top: 10px;
-  }
-
-  .chip-two {
-    right: 0;
-  }
-
-  .about-visual {
-    min-height: 370px;
-  }
-
-  .about-content {
-    max-width: 720px;
-    margin: auto;
-  }
-
-  .trainer-profile-card {
-    max-width: 290px;
-  }
-}
-
-/* -------------------------
-   21. MOBILE RESPONSIVE
--------------------------- */
-
-@media (max-width: 767px) {
-
-  :root {
-    --section-space: 48px;
-  }
-
-  .section-title {
-    font-size: 1.8rem;
-  }
-
-  .hero {
-    padding: 110px 0 45px;
-  }
-
-  .hero h1 {
-    font-size: 2.5rem;
-  }
-
-  .hero-copy {
-    font-size: .93rem;
-  }
-
-  .hero-stats {
-    gap: 17px;
-  }
-
-  .hero-visual {
-    min-height: 290px;
-  }
-
-  .hero-core i {
-    font-size: 3rem;
-  }
-
-  .floating-chip {
-    font-size: .72rem;
-    padding: 8px 10px;
-  }
-
-  .about-visual {
-    min-height: 335px;
-  }
-
-  .about-logo-card {
-    width: 235px;
-    height: 235px;
-  }
-
-  .orbit-one {
-    width: 300px;
-    height: 300px;
-  }
-
-  .orbit-two {
-    width: 265px;
-    height: 265px;
-  }
-
-  .about-mini-card {
-    left: 0;
-    bottom: 70px;
-  }
-
-  .logo-badge {
-    bottom: 12px;
-    font-size: 10px;
-    padding: 9px 14px;
-  }
-
-  .about-features {
-    gap: 9px;
-  }
-
-  .about-feature {
-    min-height: 85px;
-    padding: 10px;
-    gap: 8px;
-  }
-
-  .about-feature h6 {
-    font-size: 11px;
-  }
-
-  .about-feature p {
-    font-size: 9px;
-  }
-
-  .feature-icon {
-    width: 35px;
-    height: 35px;
-    font-size: 16px;
-  }
-
-  .about-actions {
-    gap: 12px;
-  }
-
-  .trainer-profile-card {
-    max-width: 260px;
-  }
-
-  .trainer-profile-card .trainer-photo,
-  .trainer-profile-card .trainer-placeholder {
-    height: 285px;
-  }
-
-  .trainer-brand-logo {
-    width: 60px;
-    height: 60px;
-  }
-
-  .grade-image-wrapper {
-    height: 145px;
-  }
-
-  .grade-features {
-    min-height: 0;
-  }
-
-  .course-image {
-    height: 145px;
-  }
-
-  .contact-panel {
-    padding: 20px;
-  }
-}
-
-/* -------------------------
-   22. SMALL MOBILE
--------------------------- */
-
-@media (max-width: 400px) {
-
-  :root {
-    --section-space: 40px;
-  }
-
-  .hero h1 {
-    font-size: 2.15rem;
-  }
-
-  .section-title {
-    font-size: 1.6rem;
-  }
-
-  .hero-visual {
-    min-height: 255px;
-  }
-
-  .hero-orbit {
-    width: 245px;
-  }
-
-  .about-visual {
-    min-height: 290px;
-  }
-
-  .about-logo-card {
-    width: 205px;
-    height: 205px;
-  }
-
-  .orbit-one {
-    width: 260px;
-    height: 260px;
-  }
-
-  .orbit-two {
-    width: 230px;
-    height: 230px;
-  }
-
-  .about-mini-card {
-    display: none;
-  }
-
-  .about-features {
-    grid-template-columns: 1fr;
-  }
-
-  .trainer-profile-card {
-    max-width: 235px;
-  }
-
-  .trainer-profile-card .trainer-photo,
-  .trainer-profile-card .trainer-placeholder {
-    height: 260px;
-  }
-}
-
-/* -------------------------
-   23. REDUCED MOTION
--------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-
-  html {
-    scroll-behavior: auto !important;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-
-  
-/* SCHOOL CODING - MODERN CARDS */
-
-.school-section {
-  padding: 75px 0;
-}
-
-.school-card {
-  height: 100%;
-  background: #ffffff;
-  border: 1px solid rgba(245,199,106,0.20);
-  border-radius: 22px;
-  padding: 10px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform .35s ease,
-              box-shadow .35s ease,
-              border-color .35s ease;
-  animation: schoolFloat 4s ease-in-out infinite;
-}
-
-.school-card:nth-child(even) {
-  animation-delay: 1s;
-}
-
-.school-card:hover {
-  transform: translateY(-10px) scale(1.015);
-  box-shadow: 0 18px 40px rgba(0,0,0,0.15);
-  border-color: #f5c76a;
-}
-
-.school-card.active {
-  border: 2px solid #f5c76a;
-  box-shadow: 0 0 25px rgba(245,199,106,.30);
-}
-
-.school-img {
-  height: 155px;
-  position: relative;
-  overflow: hidden;
-  border-radius: 17px;
-}
-
-.school-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .6s ease;
-}
-
-.school-card:hover .school-img img {
-  transform: scale(1.10);
-}
-
-.grade-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: #f5c76a;
-  color: #071426;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 30px;
-}
-
-.school-content {
-  padding: 15px 10px 10px;
-}
-
-.grade-label {
-  color: #c08b32;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.school-content h3 {
-  color: #071426;
-  font-size: 19px;
-  font-weight: 800;
-  margin: 7px 0;
-}
-
-.school-content p {
-  color: #64748b;
-  font-size: 13px;
-  line-height: 1.6;
-  min-height: 42px;
-  margin-bottom: 12px;
-}
-
-.school-content ul {
-  padding-left: 18px;
-  margin-bottom: 16px;
-}
-
-.school-content li {
-  color: #334155;
-  font-size: 12px;
-  margin-bottom: 7px;
-}
-
-.school-btn {
-  width: 100%;
-  padding: 10px;
-  background: #071426;
-  color: #f5c76a;
-  border: none;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: all .3s ease;
-}
-
-.school-btn:hover {
-  background: #f5c76a;
-  color: #071426;
-  transform: translateY(-2px);
-}
-
-.school-btn i {
-  margin-left: 5px;
-  transition: transform .3s ease;
-}
-
-.school-btn:hover i {
-  transform: translateX(5px);
-}
-
-@keyframes schoolFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-
-@media(max-width:576px) {
-  .school-section {
-    padding: 45px 0;
-  }
-
-  .school-img {
-    height: 125px;
-  }
-
-  .school-content {
-    padding: 12px 7px 7px;
-  }
-
-  .school-content h3 {
-    font-size: 16px;
-  }
-
-  .school-content p {
-    font-size: 12px;
-    min-height: 55px;
-  }
-
-  .school-content li {
-    font-size: 11px;
-  }
-
-  .school-btn {
-    font-size: 12px;
-    padding: 9px 5px;
-  }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  .school-card {
-    animation: none;
-    transition: none;
-  }
-}
-
-
-  
-
-/* =====================================================
-   KRIYASH TECHNOLOGIES - PREMIUM IT COURSE SECTION
-===================================================== */
-
-#courses {
-    position: relative;
-    overflow: hidden;
-    background:
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Website Favicon -->
+  <link rel="icon" type="image/webp" href="kriyash_assets/kriyash-logo.webp">
+
+  <style>
+    /* =========================================================
+       KRIYASH TECHNOLOGIES
+       CLEAN & RESPONSIVE MASTER CSS
+       Bootstrap 5.3.3 | Navy Blue + Gold Theme
+       ========================================================= */
+
+    /* 1. ROOT VARIABLES */
+    :root {
+      --navy: #071426;
+      --navy2: #091a30;
+      --panel: #102541;
+      --panel2: #142e50;
+
+      --blue: #3b82f6;
+      --cyan: #38bdf8;
+      --gold: #f5c76a;
+
+      --white: #f8fafc;
+      --muted: #a9b8ca;
+      --border: rgba(255,255,255,.11);
+
+      --shadow: 0 18px 50px rgba(0,0,0,.25);
+      --radius: 18px;
+
+      --section-space: 72px;
+    }
+
+    /* 2. GLOBAL */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--navy);
+      color: var(--white);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .navbar-brand {
+      font-family: "Outfit", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    section {
+      position: relative;
+      padding: var(--section-space) 0;
+    }
+
+    .text-gold {
+      color: var(--gold) !important;
+    }
+
+    .text-muted-custom {
+      color: var(--muted) !important;
+    }
+
+    .section-kicker {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .76rem;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 10px 0 14px;
+    }
+
+    .section-description {
+      max-width: 680px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #fff, var(--cyan), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* 3. BUTTONS */
+    .btn-brand {
+      background: linear-gradient(135deg, var(--blue), #2563eb);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      padding: 11px 21px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(37,99,235,.25);
+      transition: .3s ease;
+    }
+
+    .btn-brand:hover {
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 34px rgba(37,99,235,.38);
+    }
+
+    .btn-outline-brand {
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 700;
+      transition: .3s ease;
+    }
+
+    .btn-outline-brand:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: rgba(245,199,106,.08);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      border: 1px solid var(--gold);
+      border-radius: 9px;
+      font-weight: 700;
+      transition: .3s ease;
+    }
+
+    .btn-gold:hover {
+      background: #fff;
+      color: var(--navy);
+      border-color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(245,199,106,.25);
+    }
+
+    /* 4. NAVBAR */
+    .navbar {
+      background: rgba(7,20,38,.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: .3s ease;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 10px 35px rgba(0,0,0,.25);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff !important;
+      font-weight: 800;
+    }
+
+    .brand-logo,
+    .brand-fallback {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+    }
+
+    .brand-logo {
+      object-fit: contain;
+      background: rgba(255,255,255,.06);
+    }
+
+    .brand-fallback {
+      display: none;
+      place-items: center;
+      background: linear-gradient(135deg,var(--blue),var(--gold));
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .navbar-nav .nav-link {
+      position: relative;
+      color: #c7d3e2;
+      font-size: .88rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 8px;
+      transition: .3s ease;
+    }
+
+    .navbar-nav .nav-icon {
+      margin-right: 5px;
+      color: var(--gold);
+      transition: .3s ease;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: var(--gold);
+      background: rgba(245,199,106,.08);
+    }
+
+    .navbar-nav .nav-link:after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 3px;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: .3s;
+    }
+
+    .navbar-nav .nav-link:hover:after,
+    .navbar-nav .nav-link.active:after {
+      transform: scaleX(1);
+    }
+
+    .navbar-toggler {
+      border-color: var(--border);
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: 0 0 0 .2rem rgba(56,189,248,.2);
+    }
+
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    /* 5. HERO SECTION */
+    .hero {
+      min-height: 92vh;
+      padding: 130px 0 65px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 25%,rgba(59,130,246,.2),transparent 32%),
+        radial-gradient(circle at 12% 80%,rgba(56,189,248,.1),transparent 30%),
+        linear-gradient(135deg,#071426,#0a1c34 60%,#08172a);
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      right: -170px;
+      top: 100px;
+      border: 1px solid rgba(56,189,248,.13);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 45px rgba(56,189,248,.025),
+        0 0 0 90px rgba(56,189,248,.02);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid rgba(245,199,106,.28);
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(245,199,106,.07);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem,5.5vw,4.8rem);
+      line-height: 1.04;
+      font-weight: 800;
+      margin: 20px 0;
+      letter-spacing: -1.3px;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      color: #b8c7d9;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .hero-visual {
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .hero-orbit {
+      width: min(350px,80vw);
+      aspect-ratio: 1;
+      border: 1px solid rgba(56,189,248,.25);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 70px rgba(59,130,246,.12);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero-core {
+      width: 68%;
+      aspect-ratio: 1;
+      border-radius: 32%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: linear-gradient(145deg,rgba(59,130,246,.28),rgba(20,46,80,.9));
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 18px 22px 50px rgba(0,0,0,.35);
+      transform: rotate(-7deg);
+    }
+
+    .hero-core-inner {
+      transform: rotate(7deg);
+    }
+
+    .hero-core i {
+      font-size: 4rem;
+      color: var(--gold);
+    }
+
+    .hero-core strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+
+    .floating-chip {
+      position: absolute;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: rgba(16,37,65,.95);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: #e8f1fb;
+      font-weight: 700;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .chip-one { top: 12%; left: 0; }
+    .chip-two { right: -2%; top: 34%; animation-delay: 1s; }
+    .chip-three { left: 5%; bottom: 10%; animation-delay: 2s; }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 28px;
+    }
+
+    .hero-stat strong {
+      display: block;
+      color: #fff;
+      font: 800 1.4rem "Outfit";
+    }
+
+    .hero-stat span {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    /* 6. ABOUT SECTION */
+    .about-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 10% 50%,rgba(30,100,220,.10),transparent 45%),
+        radial-gradient(ellipse at 90% 10%,rgba(245,185,65,.07),transparent 35%),
+        linear-gradient(135deg,#071426,#0b1e38,#071426);
+    }
+
+    .about-section:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .10;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+      background-size: 55px 55px;
+    }
+
+    .about-visual {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      min-height: 400px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1000px;
+      isolation: isolate;
+    }
+
+    .about-glow {
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      background: rgba(30,110,255,.22);
+      filter: blur(70px);
+      animation: aboutGlow 5s ease-in-out infinite alternate;
+      z-index: -2;
+    }
+
+    .about-orbit {
+      position: absolute;
+      border: 1px solid rgba(255,190,70,.23);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .orbit-one {
+      width: 350px;
+      height: 350px;
+      animation: orbitRotate 22s linear infinite;
+    }
+
+    .orbit-two {
+      width: 300px;
+      height: 300px;
+      border-color: rgba(65,140,255,.28);
+      animation: orbitRotate 17s linear infinite reverse;
+    }
+
+    .about-logo-card {
+      position: relative;
+      width: 270px;
+      height: 270px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(145deg,rgba(25,42,75,.96),rgba(9,17,34,.98));
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 30px 70px rgba(0,0,0,.4);
+      transform-style: preserve-3d;
+      animation: logoFloat 5s ease-in-out infinite;
+      transition: transform .5s ease,box-shadow .5s ease;
+      z-index: 2;
+    }
+
+    .about-logo-card:hover {
+      transform: translateY(-8px) rotateY(-7deg) rotateX(5deg);
+      box-shadow: 0 35px 75px rgba(40,110,255,.22);
+    }
+
+    .about-logo-img {
+      position: relative;
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+      z-index: 2;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,.35));
+      transition: .5s ease;
+    }
+
+    .about-logo-card:hover .about-logo-img {
+      transform: scale(1.06);
+    }
+
+    .logo-inner-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle,rgba(255,255,255,.09),transparent 65%);
+      pointer-events: none;
+    }
+
+    .logo-bottom-line {
+      position: absolute;
+      bottom: 0;
+      left: 15%;
+      width: 70%;
+      height: 3px;
+      background: linear-gradient(90deg,transparent,#e9b95a,#438bff,transparent);
+    }
+
+    .floating-icon {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      font-size: 21px;
+      color: #fff;
+      background: rgba(22,40,70,.9);
+      border: 1px solid rgba(255,255,255,.15);
+      box-shadow: 0 12px 30px rgba(0,0,0,.3);
+      z-index: 3;
+    }
+
+    .icon-code {
+      top: 50px;
+      left: 15px;
+      color: #62a5ff;
+      animation: floatingOne 4s ease-in-out infinite;
+    }
+
+    .icon-laptop {
+      top: 65px;
+      right: 15px;
+      color: var(--gold);
+      animation: floatingTwo 5s ease-in-out infinite;
+    }
+
+    .icon-light {
+      bottom: 65px;
+      right: 20px;
+      color: #ffc85b;
+      animation: floatingOne 4.5s ease-in-out infinite reverse;
+    }
+
+    .logo-badge {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      padding: 10px 18px;
+      border-radius: 50px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(15,29,52,.95);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      z-index: 4;
+    }
+
+    .badge-icon,
+    .badge-dot {
+      color: var(--gold);
+    }
+
+    .about-mini-card {
+      position: absolute;
+      bottom: 85px;
+      left: -5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: rgba(17,32,57,.96);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      z-index: 4;
+      animation: floatingTwo 5s ease-in-out infinite;
+    }
+
+    .about-mini-card > i {
+      color: var(--gold);
+      font-size: 23px;
+    }
+
+    .about-mini-card strong,
+    .about-mini-card small {
+      display: block;
+    }
+
+    .about-mini-card strong {
+      color: #fff;
+      font-size: 12px;
+    }
+
+    .about-mini-card small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .about-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .kicker-line {
+      width: 30px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .about-title {
+      font-size: clamp(28px,3.5vw,43px);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .about-description {
+      max-width: 650px;
+      color: #aebbd0;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 78px;
+      padding: 13px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.09);
+      transition: .3s ease;
+    }
+
+    .about-feature:hover {
+      transform: translateY(-4px);
+      background: rgba(37,90,160,.13);
+      border-color: rgba(90,155,255,.4);
+    }
+
+    .feature-icon {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--gold);
+      font-size: 19px;
+      background: rgba(60,120,220,.15);
+    }
+
+    .about-feature h6 {
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .about-feature p {
+      color: var(--muted);
+      font-size: 10px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .about-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .about-cta {
+      padding: 11px 23px;
+      font-weight: 700;
+      border-radius: 9px;
+      transition: .3s ease;
+    }
+
+    .about-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(40,110,230,.3);
+    }
+
+    .about-tagline {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* 7. COMMON CARDS */
+    .about-section,
+    .contact-section {
+      background-color: var(--navy2);
+    }
+
+    .surface-card {
+      height: 100%;
+      background: linear-gradient(145deg,rgba(20,46,80,.94),rgba(12,29,53,.98));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 35px rgba(0,0,0,.12);
+      transition: .3s ease;
+      overflow: hidden;
+    }
+
+    .surface-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56,189,248,.45);
+      box-shadow: 0 20px 45px rgba(0,0,0,.25);
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: rgba(59,130,246,.15);
+      border: 1px solid rgba(56,189,248,.22);
+      color: var(--cyan);
+      font-size: 1.4rem;
+    }
+
+    .soft-tag {
+      display: inline-block;
+      color: var(--gold);
+      background: rgba(245,199,106,.08);
+      border: 1px solid rgba(245,199,106,.2);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    .check-line {
+      display: flex;
+      gap: 11px;
+      margin: 12px 0;
+      color: #d9e5f2;
+    }
+
+    .check-line i {
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    /* 8. TRAINER SECTION */
+    .trainer-profile-card {
+      position: relative;
+      max-width: 320px;
+      margin: auto;
+      padding: 11px;
+      border-radius: 21px;
+      border: 1px solid rgba(245,199,106,.4);
+      background: linear-gradient(145deg,#10243d,#071426);
+      box-shadow: var(--shadow);
+      animation: profileFloat 5s ease-in-out infinite;
+      transition: .4s ease;
+    }
+
+    .trainer-profile-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 15px 40px rgba(245,199,106,.2);
+    }
+
+    .trainer-brand-logo {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      padding: 7px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: -19px;
+      right: -13px;
+      z-index: 3;
+      border: 3px solid var(--gold);
+      animation: logoPulse 2.5s infinite;
+    }
+
+    .trainer-profile-card .trainer-photo {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 14px;
+      display: block;
+      border: none;
+      box-shadow: none;
+      transition: .4s ease;
+    }
+
+    .trainer-profile-card:hover .trainer-photo {
+      transform: scale(.985);
+    }
+
+    .trainer-profile-card .trainer-placeholder {
+      width: 100%;
+      height: 330px;
+      display: grid;
+      place-items: center;
+      font-size: 75px;
+      color: var(--gold);
+      background: var(--panel);
+      border-radius: 14px;
+    }
+
+    .profile-status {
+      position: absolute;
+      bottom: 22px;
+      left: 23px;
+      right: 23px;
+      padding: 9px;
+      border-radius: 10px;
+      background: rgba(7,20,38,.92);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .trainer-stat-card {
+      height: 100%;
+      padding: 15px;
+      border: 1px solid rgba(245,199,106,.15);
+      border-radius: 13px;
+      background: rgba(255,255,255,.035);
+      transition: .3s ease;
+    }
+
+    .trainer-stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .trainer-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .trainer-skills span {
+      padding: 6px 12px;
+      border: 1px solid rgba(245,199,106,.35);
+      background: rgba(245,199,106,.08);
+      color: var(--gold);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: .3s ease;
+    }
+
+    .trainer-skills span:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* 9. SERVICES */
+    .service-card {
+      padding: 23px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* 10. PROCESS */
+    .step-number {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    /* 11. FAQ ACCORDION */
+    .accordion-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 13px !important;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .accordion-button {
+      background: var(--panel);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: none !important;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background: var(--panel2);
+      color: var(--gold);
+    }
+
+    .accordion-button:after {
+      filter: invert(1);
+    }
+
+    .accordion-body {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* 12. CONTACT */
+    .contact-panel {
+      background: linear-gradient(145deg,#102b4c,#0c1d35);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(20px,4vw,38px);
+    }
+
+    .contact-link {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      color: #e6eef8;
+      margin: 16px 0;
+    }
+
+    .contact-link i {
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .form-control,
+    .form-select {
+      background: rgba(3,13,27,.55);
+      border: 1px solid rgba(255,255,255,.16);
+      color: #fff;
+      border-radius: 11px;
+      padding: 11px 13px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      background: rgba(3,13,27,.75);
+      color: #fff;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 .2rem rgba(56,189,248,.12);
+    }
+
+    .form-control::placeholder {
+      color: #8fa2b9;
+    }
+
+    .form-select option {
+      background: var(--panel);
+      color: #fff;
+    }
+
+    .form-check-input {
+      background-color: var(--panel);
+      border-color: #8293a8;
+    }
+
+    .form-check-input:checked {
+      background-color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .form-status {
+      font-size: .85rem;
+      min-height: 22px;
+    }
+
+    /* 13. FOOTER */
+    footer {
+      padding: 28px 0;
+      background: #061120;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      display: inline-grid;
+      place-items: center;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      margin-left: 6px;
+      transition: .3s ease;
+    }
+
+    .social-link:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    /* 14. FLOATING BUTTONS */
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1030;
+      width: 53px;
+      height: 53px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #25d366;
+      color: #fff;
+      font-size: 1.7rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,.3);
+      transition: .3s ease;
+    }
+
+    .whatsapp-float:hover {
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 25px;
+      bottom: 84px;
+      z-index: 1029;
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--navy);
+      background: var(--gold);
+      box-shadow: var(--shadow);
+      place-items: center;
+    }
+
+    /* 15. REVEAL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease,transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 16. MODAL */
+    .modal-content {
+      color: #fff;
+      background: #0c2039;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header,
+    .modal-footer {
+      border-color: var(--border);
+    }
+
+    .btn-close {
+      filter: invert(1);
+    }
+
+    .gate-step {
+      display: flex;
+      gap: 10px;
+      color: var(--muted);
+      font-size: .88rem;
+      margin: 9px 0;
+    }
+
+    .gate-step i {
+      color: var(--gold);
+    }
+
+    /* 17. ANIMATION KEYFRAMES */
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-11px); }
+    }
+
+    @keyframes aboutGlow {
+      from { transform: scale(.85); opacity: .5; }
+      to { transform: scale(1.15); opacity: 1; }
+    }
+
+    @keyframes orbitRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes logoFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes floatingOne {
+      0%,100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-12px) rotate(5deg); }
+    }
+
+    @keyframes floatingTwo {
+      0%,100% { transform: translateY(0) rotate(5deg); }
+      50% { transform: translateY(11px) rotate(-5deg); }
+    }
+
+    @keyframes profileFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes logoPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(245,199,106,.3); }
+      50% { box-shadow: 0 0 0 8px rgba(245,199,106,0); }
+    }
+
+    /* SCHOOL CODING - MODERN CARDS */
+    .school-section {
+      padding: 75px 0;
+      background: linear-gradient(180deg,#071426,#0a1b31);
+    }
+
+    .school-card {
+      height: 100%;
+      background: #ffffff;
+      border: 1px solid rgba(245,199,106,0.20);
+      border-radius: 22px;
+      padding: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .35s ease,
+                  box-shadow .35s ease,
+                  border-color .35s ease;
+      animation: schoolFloat 4s ease-in-out infinite;
+    }
+
+    .school-card:nth-child(even) {
+      animation-delay: 1s;
+    }
+
+    .school-card:hover {
+      transform: translateY(-10px) scale(1.015);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+      border-color: #f5c76a;
+    }
+
+    .school-card.active {
+      border: 2px solid #f5c76a;
+      box-shadow: 0 0 25px rgba(245,199,106,.30);
+    }
+
+    .school-img {
+      height: 155px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 17px;
+    }
+
+    .school-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+
+    .school-card:hover .school-img img {
+      transform: scale(1.10);
+    }
+
+    .grade-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #f5c76a;
+      color: #071426;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 30px;
+    }
+
+    .school-content {
+      padding: 15px 10px 10px;
+    }
+
+    .grade-label {
+      color: #c08b32;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .school-content h3 {
+      color: #071426;
+      font-size: 19px;
+      font-weight: 800;
+      margin: 7px 0;
+    }
+
+    .school-content p {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+      min-height: 42px;
+      margin-bottom: 12px;
+    }
+
+    .school-content ul {
+      padding-left: 18px;
+      margin-bottom: 16px;
+    }
+
+    .school-content li {
+      color: #334155;
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .school-btn {
+      width: 100%;
+      padding: 10px;
+      background: #071426;
+      color: #f5c76a;
+      border: none;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all .3s ease;
+    }
+
+    .school-btn:hover {
+      background: #f5c76a;
+      color: #071426;
+      transform: translateY(-2px);
+    }
+
+    .school-btn i {
+      margin-left: 5px;
+      transition: transform .3s ease;
+    }
+
+    .school-btn:hover i {
+      transform: translateX(5px);
+    }
+
+    @keyframes schoolFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* PREMIUM IT COURSE SECTION */
+    #courses {
+      position: relative;
+      overflow: hidden;
+      background:
         radial-gradient(circle at 10% 10%, rgba(245,199,106,.07), transparent 30%),
         radial-gradient(circle at 90% 80%, rgba(35,100,180,.10), transparent 30%);
-}
-
-#courses .section-kicker {
-    color: var(--gold, #f5c76a);
-    font-weight: 700;
-    letter-spacing: 2px;
-    font-size: 12px;
-    text-transform: uppercase;
-}
-
-#courses .section-title {
-    font-size: clamp(30px, 4vw, 43px);
-    font-weight: 800;
-    color: #fff;
-}
-
-#courses .section-subtitle {
-    color: #aebbd0;
-    max-width: 650px;
-    margin: auto;
-    line-height: 1.8;
-}
-
-/* COURSE FILTERS */
-
-.course-filter-wrapper {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 35px 0;
-}
-
-.course-filter-btn {
-    border: 1px solid rgba(245,199,106,.3);
-    background: rgba(255,255,255,.04);
-    color: #dce5f2;
-    padding: 10px 22px;
-    border-radius: 50px;
-    font-size: 13px;
-    font-weight: 600;
-    transition: .3s ease;
-}
-
-.course-filter-btn:hover,
-.course-filter-btn.active {
-    background: var(--gold, #f5c76a);
-    color: #071426;
-    border-color: var(--gold, #f5c76a);
-    transform: translateY(-3px);
-    box-shadow: 0 7px 20px rgba(245,199,106,.2);
-}
-
-/* COURSE CARD */
-
-.course-item {
-    transition: opacity .35s ease, transform .35s ease;
-}
-
-.course-item.filter-hidden {
-    display: none !important;
-}
-
-.course-card {
-    height: 100%;
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(145deg, #10233d, #09172a);
-    border: 1px solid rgba(255,255,255,.09);
-    border-radius: 20px;
-    transition: transform .4s ease, box-shadow .4s ease,
-                border-color .4s ease;
-    display: flex;
-    flex-direction: column;
-}
-
-.course-card:hover {
-    transform: translateY(-10px);
-    border-color: rgba(245,199,106,.65);
-    box-shadow: 0 20px 45px rgba(0,0,0,.35);
-}
-
-.course-image-wrapper {
-    position: relative;
-    height: 210px;
-    overflow: hidden;
-    background: #142a45;
-}
-
-.course-image-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .7s ease;
-}
-
-.course-card:hover .course-image-wrapper img {
-    transform: scale(1.09);
-}
-
-.course-image-wrapper::after {
-    content: "";
-    position: absolute;
-    inset: 45% 0 0;
-    background: linear-gradient(transparent, rgba(7,20,38,.9));
-    pointer-events: none;
-}
-
-.course-category {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    z-index: 2;
-    padding: 7px 13px;
-    background: rgba(7,20,38,.88);
-    border: 1px solid rgba(245,199,106,.45);
-    color: var(--gold, #f5c76a);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    border-radius: 30px;
-}
-
-.course-card .card-body {
-    padding: 23px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.course-card h5 {
-    font-size: 21px;
-    color: #fff;
-    font-weight: 750;
-    margin-bottom: 12px;
-}
-
-.course-card p {
-    color: #aebbd0;
-    font-size: 13px;
-    line-height: 1.8;
-    min-height: 72px;
-}
-
-.course-highlights {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 12px 0 20px;
-}
-
-.course-highlights span {
-    font-size: 11px;
-    color: #dce5f2;
-    background: rgba(255,255,255,.06);
-    border: 1px solid rgba(255,255,255,.08);
-    padding: 6px 9px;
-    border-radius: 6px;
-}
-
-.course-highlights i {
-    color: var(--gold, #f5c76a);
-    margin-right: 4px;
-}
-
-.course-enquire-btn {
-    margin-top: auto;
-    width: 100%;
-    padding: 12px 15px;
-    background: linear-gradient(110deg, #f5c76a, #e9ad42);
-    color: #071426;
-    border: none;
-    border-radius: 10px;
-    font-weight: 800;
-    font-size: 13px;
-    transition: .3s ease;
-}
-
-.course-enquire-btn:hover {
-    background: #fff;
-    color: #071426;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(245,199,106,.2);
-}
-
-.course-enquire-btn i {
-    margin-left: 5px;
-    transition: transform .3s ease;
-}
-
-.course-enquire-btn:hover i {
-    transform: translateX(5px);
-}
-
-/* COURSE MODAL */
-
-#syllabusGateModal .modal-content {
-    background: #0d2038;
-    border: 1px solid rgba(245,199,106,.3);
-    border-radius: 20px;
-    color: #fff;
-    overflow: hidden;
-}
-
-#syllabusGateModal .modal-header {
-    border-bottom: 1px solid rgba(255,255,255,.1);
-    padding: 20px 24px;
-}
-
-#syllabusGateModal .modal-title {
-    font-weight: 800;
-    color: var(--gold, #f5c76a);
-}
-
-#syllabusGateModal .modal-body {
-    padding: 25px;
-}
-
-#syllabusGateModal .form-control {
-    background: #152c48;
-    color: #fff;
-    border: 1px solid rgba(255,255,255,.15);
-    border-radius: 10px;
-    padding: 12px 14px;
-}
-
-#syllabusGateModal .form-control::placeholder {
-    color: #9cacc0;
-}
-
-#syllabusGateModal .form-control:focus {
-    border-color: #f5c76a;
-    box-shadow: 0 0 0 3px rgba(245,199,106,.12);
-}
-
-#syllabusGateModal .btn-close {
-    filter: invert(1);
-}
-
-#syllabusGateModal .form-check-label {
-    color: #dce5f2;
-    font-size: 13px;
-}
-
-#syllabusGateModal .modal-footer {
-    border-top: 1px solid rgba(255,255,255,.1);
-}
-
-/* ANIMATION */
-
-@keyframes courseFadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+
+    #courses .section-kicker {
+      color: var(--gold, #f5c76a);
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 12px;
+      text-transform: uppercase;
     }
-}
 
-.course-item.course-animate {
-    animation: courseFadeUp .5s ease both;
-}
+    #courses .section-title {
+      font-size: clamp(30px, 4vw, 43px);
+      font-weight: 800;
+      color: #fff;
+    }
 
-@media(max-width:576px) {
+    #courses .section-subtitle {
+      color: #aebbd0;
+      max-width: 650px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
     .course-filter-wrapper {
-        gap: 7px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 35px 0;
     }
 
     .course-filter-btn {
-        padding: 9px 15px;
-        font-size: 11px;
+      border: 1px solid rgba(245,199,106,.3);
+      background: rgba(255,255,255,.04);
+      color: #dce5f2;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .3s ease;
+    }
+
+    .course-filter-btn:hover,
+    .course-filter-btn.active {
+      background: var(--gold, #f5c76a);
+      color: #071426;
+      border-color: var(--gold, #f5c76a);
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(245,199,106,.2);
+    }
+
+    .course-item {
+      transition: opacity .35s ease, transform .35s ease;
+    }
+
+    .course-item.filter-hidden {
+      display: none !important;
+    }
+
+    .course-card {
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #10233d, #09172a);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 20px;
+      transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(245,199,106,.65);
+      box-shadow: 0 20px 45px rgba(0,0,0,.35);
     }
 
     .course-image-wrapper {
-        height: 190px;
+      height: 220px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      border-radius: 16px 16px 0 0;
+      background: #142a45;
+    }
+
+    .course-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .course-card:hover .course-image-wrapper img {
+      transform: scale(1.08);
+    }
+
+    .course-image-wrapper::after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(7,20,38,.9));
+      pointer-events: none;
+    }
+
+    .course-category {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      z-index: 2;
+      padding: 7px 13px;
+      background: rgba(7,20,38,.88);
+      border: 1px solid rgba(245,199,106,.45);
+      color: var(--gold, #f5c76a);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      border-radius: 30px;
     }
 
     .course-card .card-body {
-        padding: 19px;
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
-}
 
-@media(prefers-reduced-motion: reduce) {
-    .course-card,
-    .course-item,
-    .course-image-wrapper img,
-    .course-filter-btn {
-        transition: none !important;
+    .course-card h5 {
+      font-size: 21px;
+      color: #fff;
+      font-weight: 750;
+      margin-bottom: 12px;
+    }
+
+    .course-card p {
+      color: #aebbd0;
+      font-size: 13px;
+      line-height: 1.8;
+      min-height: 72px;
+    }
+
+    .course-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 20px;
+    }
+
+    .course-highlights span {
+      font-size: 11px;
+      color: #dce5f2;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      padding: 6px 9px;
+      border-radius: 6px;
+    }
+
+    .course-highlights i {
+      color: var(--gold, #f5c76a);
+      margin-right: 4px;
+    }
+
+    .course-enquire-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 12px 15px;
+      background: linear-gradient(110deg, #f5c76a, #e9ad42);
+      color: #071426;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      transition: .3s ease;
+    }
+
+    .course-enquire-btn:hover {
+      background: #fff;
+      color: #071426;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(245,199,106,.2);
+    }
+
+    .course-enquire-btn i {
+      margin-left: 5px;
+      transition: transform .3s ease;
+    }
+
+    .course-enquire-btn:hover i {
+      transform: translateX(5px);
+    }
+
+    /* COURSE MODAL */
+    #syllabusGateModal .modal-content {
+      background: #0d2038;
+      border: 1px solid rgba(245,199,106,.3);
+      border-radius: 20px;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    #syllabusGateModal .modal-header {
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      padding: 20px 24px;
+    }
+
+    #syllabusGateModal .modal-title {
+      font-weight: 800;
+      color: var(--gold, #f5c76a);
+    }
+
+    #syllabusGateModal .modal-body {
+      padding: 25px;
+    }
+
+    #syllabusGateModal .form-control {
+      background: #152c48;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    #syllabusGateModal .form-control::placeholder {
+      color: #9cacc0;
+    }
+
+    #syllabusGateModal .form-control:focus {
+      border-color: #f5c76a;
+      box-shadow: 0 0 0 3px rgba(245,199,106,.12);
+    }
+
+    #syllabusGateModal .btn-close {
+      filter: invert(1);
+    }
+
+    #syllabusGateModal .form-check-label {
+      color: #dce5f2;
+      font-size: 13px;
+    }
+
+    #syllabusGateModal .modal-footer {
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    @keyframes courseFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .course-item.course-animate {
-        animation: none !important;
-    }
-}
-/* Selected Card */
-.course-card.course-selected {
-    border: 2px solid #e2ad45;
-    box-shadow: 0 0 0 4px rgba(245,199,106,.18);
-    transform: translateY(-5px);
-}
-
-/* Filter */
-.course-item {
-    transition: opacity .3s ease, transform .3s ease;
-}
-
-.course-item.filter-hidden {
-    display: none !important;
-}
-
-/* Happy Message */
-.course-toast {
-    position: fixed;
-    z-index: 99999;
-    bottom: 25px;
-    left: 50%;
-    width: max-content;
-    max-width: calc(100% - 30px);
-    padding: 14px 20px;
-    border-radius: 14px;
-    border: 1px solid #f5c76a;
-    background: #071426;
-    color: #fff;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 600;
-    box-shadow: 0 12px 35px rgba(0,0,0,.25);
-    opacity: 0;
-    visibility: hidden;
-    transform: translate(-50%, 20px);
-    transition: all .3s ease;
-}
-
-.course-toast.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0);
-}
-
-/* Tablet */
-@media (max-width: 991px) {
-    .course-image-wrap {
-        height: 165px;
+      animation: courseFadeUp .5s ease both;
     }
 
-    .course-card-body {
-        padding: 15px;
+    /* TOAST */
+    .course-toast {
+      position: fixed;
+      z-index: 99999;
+      bottom: 25px;
+      left: 50%;
+      width: max-content;
+      max-width: calc(100% - 30px);
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid #f5c76a;
+      background: #071426;
+      color: #fff;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 12px 35px rgba(0,0,0,.25);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 20px);
+      transition: all .3s ease;
     }
 
-    .course-title {
-        font-size: 17px;
-    }
-}
-
-/* Mobile */
-@media (max-width: 575px) {
-    .course-image-wrap {
-        height: 190px;
+    .course-toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
     }
 
-    .course-card-body {
-        padding: 16px;
+    /* RESPONSIVE */
+    @media (max-width: 991px) {
+      :root {
+        --section-space: 58px;
+      }
+
+      .navbar-collapse {
+        background: #0b1c32;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        margin-top: 12px;
+      }
+
+      .navbar-nav {
+        padding-top: 8px;
+        align-items: stretch !important;
+      }
+
+      .navbar-nav .nav-link {
+        padding: 11px 13px;
+      }
+
+      .navbar-nav .nav-item {
+        margin-bottom: 4px;
+      }
+
+      .navbar-nav .btn-gold {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 120px;
+      }
+
+      .hero-visual {
+        min-height: 330px;
+        margin-top: 10px;
+      }
+
+      .chip-two {
+        right: 0;
+      }
+
+      .about-visual {
+        min-height: 370px;
+      }
+
+      .about-content {
+        max-width: 720px;
+        margin: auto;
+      }
+
+      .trainer-profile-card {
+        max-width: 290px;
+      }
     }
 
-    .course-title {
-        font-size: 18px;
+    @media (max-width: 767px) {
+      :root {
+        --section-space: 48px;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .hero {
+        padding: 110px 0 45px;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-copy {
+        font-size: .93rem;
+      }
+
+      .hero-stats {
+        gap: 17px;
+      }
+
+      .hero-visual {
+        min-height: 290px;
+      }
+
+      .hero-core i {
+        font-size: 3rem;
+      }
+
+      .floating-chip {
+        font-size: .72rem;
+        padding: 8px 10px;
+      }
+
+      .about-visual {
+        min-height: 335px;
+      }
+
+      .about-logo-card {
+        width: 235px;
+        height: 235px;
+      }
+
+      .orbit-one {
+        width: 300px;
+        height: 300px;
+      }
+
+      .orbit-two {
+        width: 265px;
+        height: 265px;
+      }
+
+      .about-mini-card {
+        left: 0;
+        bottom: 70px;
+      }
+
+      .logo-badge {
+        bottom: 12px;
+        font-size: 10px;
+        padding: 9px 14px;
+      }
+
+      .about-features {
+        gap: 9px;
+      }
+
+      .about-feature {
+        min-height: 85px;
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .about-feature h6 {
+        font-size: 11px;
+      }
+
+      .about-feature p {
+        font-size: 9px;
+      }
+
+      .feature-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+      }
+
+      .about-actions {
+        gap: 12px;
+      }
+
+      .trainer-profile-card {
+        max-width: 260px;
+      }
+
+      .trainer-profile-card .trainer-photo,
+      .trainer-profile-card .trainer-placeholder {
+        height: 285px;
+      }
+
+      .trainer-brand-logo {
+        width: 60px;
+        height: 60px;
+      }
+
+      .contact-panel {
+        padding: 20px;
+      }
     }
 
-    .filter-btn {
-        padding: 8px 14px;
+    @media (max-width: 576px) {
+      .school-section {
+        padding: 45px 0;
+      }
+
+      .school-img {
+        height: 125px;
+      }
+
+      .school-content {
+        padding: 12px 7px 7px;
+      }
+
+      .school-content h3 {
+        font-size: 16px;
+      }
+
+      .school-content p {
         font-size: 12px;
-    }
-}
+        min-height: 55px;
+      }
 
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-    .course-card,
-    .course-image,
-    .course-toast,
-    .course-item {
+      .school-content li {
+        font-size: 11px;
+      }
+
+      .school-btn {
+        font-size: 12px;
+        padding: 9px 5px;
+      }
+
+      .course-filter-wrapper {
+        gap: 7px;
+      }
+
+      .course-filter-btn {
+        padding: 9px 15px;
+        font-size: 11px;
+      }
+
+      .course-image-wrapper {
+        height: 190px;
+      }
+
+      .course-card .card-body {
+        padding: 19px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      :root {
+        --section-space: 40px;
+      }
+
+      .hero h1 {
+        font-size: 2.15rem;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .hero-visual {
+        min-height: 255px;
+      }
+
+      .hero-orbit {
+        width: 245px;
+      }
+
+      .about-visual {
+        min-height: 290px;
+      }
+
+      .about-logo-card {
+        width: 205px;
+        height: 205px;
+      }
+
+      .orbit-one {
+        width: 260px;
+        height: 260px;
+      }
+
+      .orbit-two {
+        width: 230px;
+        height: 230px;
+      }
+
+      .about-mini-card {
+        display: none;
+      }
+
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+
+      .trainer-profile-card {
+        max-width: 235px;
+      }
+
+      .trainer-profile-card .trainer-photo,
+      .trainer-profile-card .trainer-placeholder {
+        height: 260px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .school-card {
+        animation: none;
+        transition: none;
+      }
+
+      .course-card,
+      .course-item,
+      .course-image-wrapper img,
+      .course-filter-btn,
+      .course-toast {
         transition: none !important;
+      }
+
+      .course-item.course-animate {
+        animation: none !important;
+      }
     }
-}
-
-
-  
-.course-image-wrapper {
-    height: 220px;
-    width: 100%;
-    overflow: hidden;
-    position: relative;
-    border-radius: 16px 16px 0 0;
-}
-
-.course-image-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.5s ease;
-}
-
-.course-card:hover .course-image-wrapper img {
-    transform: scale(1.08);
-}
-    
-
-  
   </style>
-   <!-- NAVIGATION -->
+</head>
+<body>
+
+  <!-- NAVIGATION -->
   <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
     <div class="container">
       <a class="navbar-brand" href="#home" aria-label="KRIYASH Technologies home">
-        <img class="brand-logo" src="kriyash-assets/kriyash-logo.webp" alt="KRIYASH logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <img class="brand-logo" src="kriyash_assets/kriyash-logo.webp" alt="KRIYASH logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
         <span class="brand-fallback" style="display:none">K</span>
         <span>KRIYASH <span class="text-gold">TECHNOLOGIES</span><small class="d-block text-muted-custom" style="font:500 .62rem 'DM Sans';letter-spacing:2px">LEARN • CODE • BUILD</small></span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
-      </button><div class="collapse navbar-collapse" id="mainNav">
-    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-
-        <li class="nav-item">
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
             <a class="nav-link" href="#about">
-                <i class="bi bi-info-circle-fill nav-icon"></i> About
+              <i class="bi bi-info-circle-fill nav-icon"></i> About
             </a>
-        </li>
-
-        <li class="nav-item">
+          </li>
+          <li class="nav-item">
             <a class="nav-link" href="#trainer">
-                <i class="bi bi-person-badge-fill nav-icon"></i> Trainer
+              <i class="bi bi-person-badge-fill nav-icon"></i> Trainer
             </a>
-        </li>
-
-        <li class="nav-item">
+          </li>
+          <li class="nav-item">
             <a class="nav-link" href="#courses">
-                <i class="bi bi-laptop-fill nav-icon"></i> IT Courses
+              <i class="bi bi-laptop-fill nav-icon"></i> IT Courses
             </a>
-        </li>
-
-        <li class="nav-item">
+          </li>
+          <li class="nav-item">
             <a class="nav-link" href="#school-courses">
-                <i class="bi bi-mortarboard-fill nav-icon"></i> School Courses
+              <i class="bi bi-mortarboard-fill nav-icon"></i> School Courses
             </a>
-        </li>
-
-        <li class="nav-item">
+          </li>
+          <li class="nav-item">
             <a class="nav-link" href="#services">
-                <i class="bi bi-code-slash nav-icon"></i> Services
+              <i class="bi bi-code-slash nav-icon"></i> Services
             </a>
-        </li>
-
-        <li class="nav-item">
+          </li>
+          <li class="nav-item">
             <a class="nav-link" href="#process">
-                <i class="bi bi-diagram-3-fill nav-icon"></i> Process
+              <i class="bi bi-diagram-3-fill nav-icon"></i> Process
             </a>
-        </li>
-
-        <li class="nav-item ms-lg-2">
+          </li>
+          <li class="nav-item ms-lg-2">
             <a class="btn btn-gold btn-sm px-3" href="#contact">
-                <i class="bi bi-chat-dots-fill me-1"></i>
-                Enquire Now
-                <i class="bi bi-arrow-right ms-1"></i>
+              <i class="bi bi-chat-dots-fill me-1"></i>
+              Enquire Now
+              <i class="bi bi-arrow-right ms-1"></i>
             </a>
-        </li>
-
-    </ul>
-</div>
+          </li>
         </ul>
       </div>
     </div>
@@ -2338,750 +2010,583 @@ footer {
     </section>
 
     <!-- ABOUT -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="row align-items-center g-5">
 
-<!-- =========================================================
-     KRIYASH TECHNOLOGIES - PREMIUM ABOUT SECTION
-     ========================================================= -->
+          <!-- LEFT: ANIMATED 3D LOGO -->
+          <div class="col-lg-5 reveal">
+            <div class="about-visual">
+              <div class="about-glow"></div>
+              <div class="about-orbit orbit-one"></div>
+              <div class="about-orbit orbit-two"></div>
 
-<section class="about-section" id="about">
-  <div class="container">
-    <div class="row align-items-center g-5">
+              <div class="floating-icon icon-code">
+                <i class="bi bi-code-slash"></i>
+              </div>
 
-      <!-- LEFT: ANIMATED 3D LOGO -->
-      <div class="col-lg-5 reveal">
-        <div class="about-visual">
+              <div class="floating-icon icon-laptop">
+                <i class="bi bi-laptop"></i>
+              </div>
 
-          <!-- Background decorative elements -->
-          <div class="about-glow"></div>
-          <div class="about-orbit orbit-one"></div>
-          <div class="about-orbit orbit-two"></div>
+              <div class="floating-icon icon-light">
+                <i class="bi bi-lightbulb"></i>
+              </div>
 
-          <!-- Floating tech icons -->
-          <div class="floating-icon icon-code">
-            <i class="bi bi-code-slash"></i>
+              <div class="about-logo-card">
+                <div class="logo-inner-glow"></div>
+                <img
+                  src="kriyash_assets/kriyash-logo.webp"
+                  alt="KRIYASH Technologies Logo"
+                  class="about-logo-img"
+                  loading="lazy"
+                >
+                <div class="logo-bottom-line"></div>
+              </div>
+
+              <div class="logo-badge">
+                <span class="badge-icon">
+                  <i class="bi bi-stars"></i>
+                </span>
+                <span>Learn <span class="badge-dot">•</span> Code <span class="badge-dot">•</span> Build</span>
+              </div>
+
+              <div class="about-mini-card">
+                <i class="bi bi-mortarboard-fill"></i>
+                <div>
+                  <strong>Learn With Purpose</strong>
+                  <small>Build Real-World Skills</small>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="floating-icon icon-laptop">
-            <i class="bi bi-laptop"></i>
+          <!-- RIGHT: ABOUT CONTENT -->
+          <div class="col-lg-7 reveal">
+            <div class="about-content">
+              <span class="section-kicker about-kicker">
+                <span class="kicker-line"></span>
+                ABOUT KRIYASH TECHNOLOGIES
+              </span>
+
+              <h2 class="section-title about-title">
+                Knowledge becomes powerful when you <span class="gradient-text">apply it.</span>
+              </h2>
+
+              <p class="section-description about-description">
+                KRIYASH Technologies is focused on practical IT education
+                and software development. Our goal is to make technology
+                easier to understand through clear concepts, coding practice,
+                assignments and real-world projects.
+              </p>
+
+              <div class="about-features">
+                <div class="about-feature">
+                  <div class="feature-icon">
+                    <i class="bi bi-book-half"></i>
+                  </div>
+                  <div>
+                    <h6>Concept-Based Teaching</h6>
+                    <p>Understand concepts with clarity.</p>
+                  </div>
+                </div>
+
+                <div class="about-feature">
+                  <div class="feature-icon">
+                    <i class="bi bi-code-square"></i>
+                  </div>
+                  <div>
+                    <h6>Hands-on Coding</h6>
+                    <p>Learn by writing real code.</p>
+                  </div>
+                </div>
+
+                <div class="about-feature">
+                  <div class="feature-icon">
+                    <i class="bi bi-journal-check"></i>
+                  </div>
+                  <div>
+                    <h6>Practical Assignments</h6>
+                    <p>Improve skills through practice.</p>
+                  </div>
+                </div>
+
+                <div class="about-feature">
+                  <div class="feature-icon">
+                    <i class="bi bi-rocket-takeoff"></i>
+                  </div>
+                  <div>
+                    <h6>Real-World Projects</h6>
+                    <p>Turn your knowledge into solutions.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="about-actions">
+                <a href="#contact" class="btn btn-brand about-cta">
+                  Start Learning
+                  <i class="bi bi-arrow-up-right ms-2"></i>
+                </a>
+                <span class="about-tagline">
+                  <i class="bi bi-check-circle-fill"></i>
+                  Learn Today. Build Tomorrow.
+                </span>
+              </div>
+            </div>
           </div>
 
-          <div class="floating-icon icon-light">
-            <i class="bi bi-lightbulb"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINER SECTION -->
+    <section class="section section-alt" id="trainer">
+      <div class="container">
+        <div class="row align-items-center g-4">
+
+          <!-- Animated Trainer Profile -->
+          <div class="col-lg-4 text-center reveal">
+            <div class="trainer-profile-card">
+              <img src="kriyash_assets/kriyash-logo.webp"
+                   alt="KRIYASH Technologies Logo"
+                   class="trainer-brand-logo"
+                   onerror="this.style.display='none'">
+
+              <img src="kriyash_assets/Profile.png"
+                   alt="Yashwant Ghole - IT Trainer"
+                   class="trainer-photo"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+
+              <div class="trainer-placeholder mx-auto" style="display:none">
+                <i class="bi bi-person-workspace"></i>
+              </div>
+
+              <div class="profile-status">
+                <i class="bi bi-patch-check-fill"></i> Your Learning Guide
+              </div>
+            </div>
           </div>
 
-          <!-- Main Logo Card -->
-          <div class="about-logo-card">
-            <div class="logo-inner-glow"></div>
-
-            <img
-              src="kriyash_assets/kriyash-logo.webp"
-              alt="KRIYASH Technologies Logo"
-              class="about-logo-img"
-              loading="lazy"
-            >
-
-            <div class="logo-bottom-line"></div>
-          </div>
-
-          <!-- Brand Badge -->
-          <div class="logo-badge">
-            <span class="badge-icon">
-              <i class="bi bi-stars"></i>
+          <!-- Trainer Details -->
+          <div class="col-lg-8 reveal">
+            <span class="section-kicker">
+              <i class="bi bi-person-badge-fill"></i> YOUR TRAINER
             </span>
-            <span>Learn <span class="badge-dot">•</span> Code
-              <span class="badge-dot">•</span> Build</span>
-          </div>
 
-          <!-- Experience mini card -->
-          <div class="about-mini-card">
-            <i class="bi bi-mortarboard-fill"></i>
-            <div>
-              <strong>Learn With Purpose</strong>
-              <small>Build Real-World Skills</small>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- RIGHT: ABOUT CONTENT -->
-      <div class="col-lg-7 reveal">
-
-        <div class="about-content">
-
-          <span class="section-kicker about-kicker">
-            <span class="kicker-line"></span>
-            ABOUT KRIYASH TECHNOLOGIES
-          </span>
-
-          <h2 class="section-title about-title">
-            Knowledge becomes powerful
-            when you
-            <span class="gradient-text">apply it.</span>
-          </h2>
-
-          <p class="section-description about-description">
-            KRIYASH Technologies is focused on practical IT education
-            and software development. Our goal is to make technology
-            easier to understand through clear concepts, coding practice,
-            assignments and real-world projects.
-          </p>
-
-          <!-- FEATURE CARDS -->
-          <div class="about-features">
-
-            <div class="about-feature">
-              <div class="feature-icon">
-                <i class="bi bi-book-half"></i>
-              </div>
-              <div>
-                <h6>Concept-Based Teaching</h6>
-                <p>Understand concepts with clarity.</p>
-              </div>
-            </div>
-
-            <div class="about-feature">
-              <div class="feature-icon">
-                <i class="bi bi-code-square"></i>
-              </div>
-              <div>
-                <h6>Hands-on Coding</h6>
-                <p>Learn by writing real code.</p>
-              </div>
-            </div>
-
-            <div class="about-feature">
-              <div class="feature-icon">
-                <i class="bi bi-journal-check"></i>
-              </div>
-              <div>
-                <h6>Practical Assignments</h6>
-                <p>Improve skills through practice.</p>
-              </div>
-            </div>
-
-            <div class="about-feature">
-              <div class="feature-icon">
-                <i class="bi bi-rocket-takeoff"></i>
-              </div>
-              <div>
-                <h6>Real-World Projects</h6>
-                <p>Turn your knowledge into solutions.</p>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- CTA -->
-          <div class="about-actions">
-            <a href="#contact" class="btn btn-brand about-cta">
-              Start Learning
-              <i class="bi bi-arrow-up-right ms-2"></i>
-            </a>
-
-            <span class="about-tagline">
-              <i class="bi bi-check-circle-fill"></i>
-              Learn Today. Build Tomorrow.
-            </span>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-    
-   <!-- TRAINER SECTION -->
-<section class="section section-alt" id="trainer">
-  <div class="container">
-    <div class="row align-items-center g-4">
-
-      <!-- Animated Trainer Profile -->
-      <div class="col-lg-4 text-center reveal">
-
-        <div class="trainer-profile-card">
-
-          <img src="kriyash_assets/kriyash-logo.webp"
-               alt="KRIYASH Technologies Logo"
-               class="trainer-brand-logo">
-
-          <img src="kriyash_assets/Profile.png"
-               alt="Yashwant Ghole - IT Trainer"
-               class="trainer-photo"
-               onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-
-          <div class="trainer-placeholder mx-auto" style="display:none">
-            <i class="bi bi-person-workspace"></i>
-          </div>
-
-          <div class="profile-status">
-            <i class="bi bi-patch-check-fill"></i> Your Learning Guide
-          </div>
-
-        </div>
-
-      </div>
-
-      <!-- Trainer Details -->
-      <div class="col-lg-8 reveal">
-
-        <span class="section-kicker">
-          <i class="bi bi-person-badge-fill"></i> YOUR TRAINER
-        </span>
-
-        <h2 class="section-title mb-2">
-          Learn with <span class="text-gold">Yashwant Ghole</span>
-        </h2>
-
-        <h6 class="text-gold mb-3">
-          Full Stack Software Trainer & Developer
-        </h6>
-
-        <p class="text-muted-custom mb-3">
-          Helping students become confident programmers through practical
-          IT training, logical thinking and real-world projects.
-        </p>
-
-        <div class="d-flex flex-wrap gap-3 mb-3">
-          <div class="glass-card px-3 py-2">
-            <strong class="text-gold">5+ Years</strong>
-            <small class="text-muted-custom d-block">Experience</small>
-          </div>
-
-          <div class="glass-card px-3 py-2">
-            <strong class="text-gold">100+ Students</strong>
-            <small class="text-muted-custom d-block">Trained</small>
-          </div>
-        </div>
-
-        <p class="fw-bold mb-2">Technologies</p>
-
-        <div class="trainer-skills mb-3">
-          <span>Java</span>
-          <span>Spring Boot</span>
-          <span>Python</span>
-          <span>MySQL</span>
-          <span>JavaScript</span>
-          <span>Bootstrap</span>
-        </div>
-
-        <p class="text-muted-custom mb-3">
-          <i class="bi bi-lightbulb-fill text-gold me-2"></i>
-          Learn practical skills, build real applications and gain confidence.
-          Our focus is on knowledge, not just certificates.
-        </p>
-
-        <h6 class="text-gold fw-semibold mb-3">
-          Beginner Today. Skilled Developer Tomorrow!
-        </h6>
-
-        <div class="d-flex flex-wrap gap-2">
-          <a href="#courses" class="btn btn-gold px-4">
-            Explore Courses <i class="bi bi-arrow-right ms-1"></i>
-          </a>
-
-          <a href="https://wa.me/917350059415?text=Hello%2C%20I%20want%20to%20join%20KRIYASH%20Technologies."
-             target="_blank" rel="noopener"
-             class="btn btn-outline-light px-4">
-            <i class="bi bi-whatsapp me-1"></i> Join Now
-          </a>
-        </div>
-
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ========================= IT COURSES ========================= -->
-
-<section class="section-space" id="courses">
-
-    <div class="container">
-
-        <!-- SECTION HEADING -->
-        <div class="text-center mb-4 reveal">
-
-            <div class="section-kicker">
-                <i class="bi bi-stars"></i>
-                Build Your Tech Skills
-            </div>
-
-            <h2 class="section-title mt-2">
-                Explore <span class="text-gold">IT Courses</span>
+            <h2 class="section-title mb-2">
+              Learn with <span class="text-gold">Yashwant Ghole</span>
             </h2>
 
-            <p class="section-subtitle">
-                Learn programming step by step with practical sessions,
-                coding exercises, real-world assignments and project-based learning.
+            <h6 class="text-gold mb-3">
+              Full Stack Software Trainer & Developer
+            </h6>
+
+            <p class="text-muted-custom mb-3">
+              Helping students become confident programmers through practical
+              IT training, logical thinking and real-world projects.
             </p>
 
-        </div>
+            <div class="d-flex flex-wrap gap-3 mb-3">
+              <div class="glass-card px-3 py-2">
+                <strong class="text-gold">5+ Years</strong>
+                <small class="text-muted-custom d-block">Experience</small>
+              </div>
 
+              <div class="glass-card px-3 py-2">
+                <strong class="text-gold">100+ Students</strong>
+                <small class="text-muted-custom d-block">Trained</small>
+              </div>
+            </div>
+
+            <p class="fw-bold mb-2">Technologies</p>
+
+            <div class="trainer-skills mb-3">
+              <span>Java</span>
+              <span>Spring Boot</span>
+              <span>Python</span>
+              <span>MySQL</span>
+              <span>JavaScript</span>
+              <span>Bootstrap</span>
+            </div>
+
+            <p class="text-muted-custom mb-3">
+              <i class="bi bi-lightbulb-fill text-gold me-2"></i>
+              Learn practical skills, build real applications and gain confidence.
+              Our focus is on knowledge, not just certificates.
+            </p>
+
+            <h6 class="text-gold fw-semibold mb-3">
+              Beginner Today. Skilled Developer Tomorrow!
+            </h6>
+
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#courses" class="btn btn-gold px-4">
+                Explore Courses <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+
+              <a href="https://wa.me/917350059415?text=Hello%2C%20I%20want%20to%20join%20KRIYASH%20Technologies."
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn btn-outline-light px-4">
+                <i class="bi bi-whatsapp me-1"></i> Join Now
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- IT COURSES -->
+    <section class="section-space" id="courses">
+      <div class="container">
+
+        <div class="text-center mb-4 reveal">
+          <div class="section-kicker">
+            <i class="bi bi-stars"></i>
+            Build Your Tech Skills
+          </div>
+          <h2 class="section-title mt-2">
+            Explore <span class="text-gold">IT Courses</span>
+          </h2>
+          <p class="section-subtitle">
+            Learn programming step by step with practical sessions,
+            coding exercises, real-world assignments and project-based learning.
+          </p>
+        </div>
 
         <!-- COURSE FILTER BUTTONS -->
-
         <div class="course-filter-wrapper">
-
-            <button class="course-filter-btn active" data-filter="all">
-                All Courses
-            </button>
-
-            <button class="course-filter-btn" data-filter="programming">
-                <i class="bi bi-code-slash"></i> Programming
-            </button>
-
-            <button class="course-filter-btn" data-filter="java">
-                <i class="bi bi-cup-hot"></i> Java
-            </button>
-
-            <button class="course-filter-btn" data-filter="development">
-                <i class="bi bi-laptop"></i> Development
-            </button>
-
+          <button class="course-filter-btn active" data-filter="all" type="button">
+            All Courses
+          </button>
+          <button class="course-filter-btn" data-filter="programming" type="button">
+            <i class="bi bi-code-slash"></i> Programming
+          </button>
+          <button class="course-filter-btn" data-filter="java" type="button">
+            <i class="bi bi-cup-hot"></i> Java
+          </button>
+          <button class="course-filter-btn" data-filter="development" type="button">
+            <i class="bi bi-laptop"></i> Development
+          </button>
         </div>
-
 
         <!-- COURSE GRID -->
-
         <div class="row g-4" id="courseGrid">
 
-
-            <!-- 1. C PROGRAMMING -->
-
-            <div class="col-md-6 col-lg-4 course-item"
-                 data-category="programming">
-
-                <div class="course-card">
-
-                    <div class="course-image-wrapper">
-<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=85"
-     alt="C Programming and Coding"
-     loading="lazy">
-                      
-                        <span class="course-category">
-                            PROGRAMMING
-                        </span>
-
-                    </div>
-
-                    <div class="card-body">
-
-                        <h5>C Programming</h5>
-
-                        <p>
-                            Develop strong programming logic through
-                            variables, operators, conditions, loops,
-                            arrays, functions and practical programs.
-                        </p>
-
-                        <div class="course-highlights">
-                            <span><i class="bi bi-check-circle"></i> Basics</span>
-                            <span><i class="bi bi-check-circle"></i> Logic Building</span>
-                            <span><i class="bi bi-check-circle"></i> Practical</span>
-                        </div>
-
-                        <button class="course-enquire-btn syllabus-btn"
-                                data-course="C Programming"
-                                data-syllabus="c-syllabus.html">
-
-                            Enquire & View Syllabus
-                            <i class="bi bi-arrow-right"></i>
-
-                        </button>
-
-                    </div>
-
+          <!-- 1. C PROGRAMMING -->
+          <div class="col-md-6 col-lg-4 course-item" data-category="programming">
+            <div class="course-card">
+              <div class="course-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=85"
+                     alt="C Programming and Coding"
+                     loading="lazy">
+                <span class="course-category">PROGRAMMING</span>
+              </div>
+              <div class="card-body">
+                <h5>C Programming</h5>
+                <p>
+                  Develop strong programming logic through
+                  variables, operators, conditions, loops,
+                  arrays, functions and practical programs.
+                </p>
+                <div class="course-highlights">
+                  <span><i class="bi bi-check-circle"></i> Basics</span>
+                  <span><i class="bi bi-check-circle"></i> Logic Building</span>
+                  <span><i class="bi bi-check-circle"></i> Practical</span>
                 </div>
-
+                <button class="course-enquire-btn syllabus-btn" type="button"
+                        data-course="C Programming"
+                        data-syllabus="c-syllabus.html">
+                  Enquire & View Syllabus
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
             </div>
+          </div>
 
-
-            <!-- 2. CORE JAVA -->
-
-            <div class="col-md-6 col-lg-4 course-item"
-                 data-category="java">
-
-                <div class="course-card">
-
-                    <div class="course-image-wrapper">
-
-                       <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=85"
-     alt="Core Java Programming"
-     loading="lazy">
-                      
-                        <span class="course-category">
-                            JAVA
-                        </span>
-
-                    </div>
-
-                    <div class="card-body">
-
-                        <h5>Core Java</h5>
-
-                        <p>
-                            Master Java programming, OOP concepts,
-                            classes, objects, inheritance, polymorphism,
-                            abstraction, exceptions and collections.
-                        </p>
-
-                        <div class="course-highlights">
-                            <span><i class="bi bi-check-circle"></i> OOP</span>
-                            <span><i class="bi bi-check-circle"></i> Collections</span>
-                            <span><i class="bi bi-check-circle"></i> Programs</span>
-                        </div>
-
-                        <button class="course-enquire-btn syllabus-btn"
-                                data-course="Core Java"
-                                data-syllabus="core-java-syllabus.html">
-
-                            Enquire & View Syllabus
-                            <i class="bi bi-arrow-right"></i>
-
-                        </button>
-
-                    </div>
-
+          <!-- 2. CORE JAVA -->
+          <div class="col-md-6 col-lg-4 course-item" data-category="java">
+            <div class="course-card">
+              <div class="course-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=85"
+                     alt="Core Java Programming"
+                     loading="lazy">
+                <span class="course-category">JAVA</span>
+              </div>
+              <div class="card-body">
+                <h5>Core Java</h5>
+                <p>
+                  Master Java programming, OOP concepts,
+                  classes, objects, inheritance, polymorphism,
+                  abstraction, exceptions and collections.
+                </p>
+                <div class="course-highlights">
+                  <span><i class="bi bi-check-circle"></i> OOP</span>
+                  <span><i class="bi bi-check-circle"></i> Collections</span>
+                  <span><i class="bi bi-check-circle"></i> Programs</span>
                 </div>
-
+                <button class="course-enquire-btn syllabus-btn" type="button"
+                        data-course="Core Java"
+                        data-syllabus="core-java-syllabus.html">
+                  Enquire & View Syllabus
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
             </div>
+          </div>
 
-
-            <!-- 3. ADVANCED JAVA -->
-
-            <div class="col-md-6 col-lg-4 course-item"
-                 data-category="java">
-
-                <div class="course-card">
-
-                    <div class="course-image-wrapper">
-
-                     <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85"
-     alt="Advanced Java Backend and Database"
-     loading="lazy">
-                      
-                        <span class="course-category">
-                            ADVANCED JAVA
-                        </span>
-
-                    </div>
-
-                    <div class="card-body">
-
-                        <h5>Advanced Java & JDBC</h5>
-
-                        <p>
-                            Learn JDBC connectivity, Servlets,
-                            RequestDispatcher, session management,
-                            MySQL integration and complete CRUD projects.
-                        </p>
-
-                        <div class="course-highlights">
-                            <span><i class="bi bi-check-circle"></i> JDBC</span>
-                            <span><i class="bi bi-check-circle"></i> Servlet</span>
-                            <span><i class="bi bi-check-circle"></i> CRUD</span>
-                        </div>
-
-                        <button class="course-enquire-btn syllabus-btn"
-                                data-course="Advanced Java & JDBC"
-                                data-syllabus="java-syllabus.html">
-
-                            Enquire & View Syllabus
-                            <i class="bi bi-arrow-right"></i>
-
-                        </button>
-
-                    </div>
-
+          <!-- 3. ADVANCED JAVA -->
+          <div class="col-md-6 col-lg-4 course-item" data-category="java">
+            <div class="course-card">
+              <div class="course-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=85"
+                     alt="Advanced Java Backend and Database"
+                     loading="lazy">
+                <span class="course-category">ADVANCED JAVA</span>
+              </div>
+              <div class="card-body">
+                <h5>Advanced Java & JDBC</h5>
+                <p>
+                  Learn JDBC connectivity, Servlets,
+                  RequestDispatcher, session management,
+                  MySQL integration and complete CRUD projects.
+                </p>
+                <div class="course-highlights">
+                  <span><i class="bi bi-check-circle"></i> JDBC</span>
+                  <span><i class="bi bi-check-circle"></i> Servlet</span>
+                  <span><i class="bi bi-check-circle"></i> CRUD</span>
                 </div>
-
+                <button class="course-enquire-btn syllabus-btn" type="button"
+                        data-course="Advanced Java & JDBC"
+                        data-syllabus="java-syllabus.html">
+                  Enquire & View Syllabus
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
             </div>
+          </div>
 
-
-            <!-- 4. WEB DEVELOPMENT -->
-
-            <div class="col-md-6 col-lg-4 course-item"
-                 data-category="development">
-
-                <div class="course-card">
-
-                    <div class="course-image-wrapper">
-
-                       <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=85"
-     alt="HTML CSS JavaScript Web Development"
-     loading="lazy">
-                      
-                        <span class="course-category">
-                            DEVELOPMENT
-                        </span>
-
-                    </div>
-
-                    <div class="card-body">
-
-                        <h5>Web Development</h5>
-
-                        <p>
-                            Build responsive and modern websites
-                            using HTML, CSS, JavaScript, Bootstrap
-                            and practical website development projects.
-                        </p>
-
-                        <div class="course-highlights">
-                            <span><i class="bi bi-check-circle"></i> HTML & CSS</span>
-                            <span><i class="bi bi-check-circle"></i> JavaScript</span>
-                            <span><i class="bi bi-check-circle"></i> Bootstrap</span>
-                        </div>
-
-                        <button class="course-enquire-btn syllabus-btn"
-                                data-course="Web Development"
-                                data-syllabus="web-development-syllabus.html">
-
-                            Enquire & View Syllabus
-                            <i class="bi bi-arrow-right"></i>
-
-                        </button>
-
-                    </div>
-
+          <!-- 4. WEB DEVELOPMENT -->
+          <div class="col-md-6 col-lg-4 course-item" data-category="development">
+            <div class="course-card">
+              <div class="course-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=85"
+                     alt="HTML CSS JavaScript Web Development"
+                     loading="lazy">
+                <span class="course-category">DEVELOPMENT</span>
+              </div>
+              <div class="card-body">
+                <h5>Web Development</h5>
+                <p>
+                  Build responsive and modern websites
+                  using HTML, CSS, JavaScript, Bootstrap
+                  and practical website development projects.
+                </p>
+                <div class="course-highlights">
+                  <span><i class="bi bi-check-circle"></i> HTML & CSS</span>
+                  <span><i class="bi bi-check-circle"></i> JavaScript</span>
+                  <span><i class="bi bi-check-circle"></i> Bootstrap</span>
                 </div>
-
+                <button class="course-enquire-btn syllabus-btn" type="button"
+                        data-course="Web Development"
+                        data-syllabus="web-development-syllabus.html">
+                  Enquire & View Syllabus
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
             </div>
+          </div>
 
-
-            <!-- 5. PYTHON -->
-
-            <div class="col-md-6 col-lg-4 course-item"
-                 data-category="programming">
-
-                <div class="course-card">
-
-                    <div class="course-image-wrapper">
-
-                       <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=900&q=85"
-     alt="Python Programming Course"
-     loading="lazy">
-                      
-                        <span class="course-category">
-                            PROGRAMMING
-                        </span>
-
-                    </div>
-
-                    <div class="card-body">
-
-                        <h5>Python Programming</h5>
-
-                        <p>
-                            Start learning Python from fundamentals
-                            to data structures, functions, OOP,
-                            problem-solving and real-world projects.
-                        </p>
-
-                        <div class="course-highlights">
-                            <span><i class="bi bi-check-circle"></i> Python Basics</span>
-                            <span><i class="bi bi-check-circle"></i> OOP</span>
-                            <span><i class="bi bi-check-circle"></i> Projects</span>
-                        </div>
-
-                        <button class="course-enquire-btn syllabus-btn"
-                                data-course="Python Programming"
-                                data-syllabus="python-syllabus.html">
-
-                            Enquire & View Syllabus
-                            <i class="bi bi-arrow-right"></i>
-
-                        </button>
-
-                    </div>
-
+          <!-- 5. PYTHON -->
+          <div class="col-md-6 col-lg-4 course-item" data-category="programming">
+            <div class="course-card">
+              <div class="course-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=900&q=85"
+                     alt="Python Programming Course"
+                     loading="lazy">
+                <span class="course-category">PROGRAMMING</span>
+              </div>
+              <div class="card-body">
+                <h5>Python Programming</h5>
+                <p>
+                  Start learning Python from fundamentals
+                  to data structures, functions, OOP,
+                  problem-solving and real-world projects.
+                </p>
+                <div class="course-highlights">
+                  <span><i class="bi bi-check-circle"></i> Python Basics</span>
+                  <span><i class="bi bi-check-circle"></i> OOP</span>
+                  <span><i class="bi bi-check-circle"></i> Projects</span>
                 </div>
-
+                <button class="course-enquire-btn syllabus-btn" type="button"
+                        data-course="Python Programming"
+                        data-syllabus="python-syllabus.html">
+                  Enquire & View Syllabus
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
             </div>
+          </div>
 
-
-            <!-- 6. JAVA FULL STACK -->
-
-            <div class="col-md-6 col-lg-4 course-item"
-                 data-category="java development">
-
-                <div class="course-card">
-
-                    <div class="course-image-wrapper">
-
-                       <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85"
-     alt="Java Full Stack Development"
-     loading="lazy">
-                        <span class="course-category">
-                            FULL STACK
-                        </span>
-
-                    </div>
-
-                    <div class="card-body">
-
-                        <h5>Java Full Stack Development</h5>
-
-                        <p>
-                            Follow a practical development path covering
-                            frontend technologies, Java backend,
-                            database connectivity and project development.
-                        </p>
-
-                        <div class="course-highlights">
-                            <span><i class="bi bi-check-circle"></i> Frontend</span>
-                            <span><i class="bi bi-check-circle"></i> Backend</span>
-                            <span><i class="bi bi-check-circle"></i> Database</span>
-                        </div>
-
-                        <button class="course-enquire-btn syllabus-btn"
-                                data-course="Java Full Stack Development"
-                                data-syllabus="java-syllabus.html">
-
-                            Enquire & View Syllabus
-                            <i class="bi bi-arrow-right"></i>
-
-                        </button>
-
-                    </div>
-
+          <!-- 6. JAVA FULL STACK -->
+          <div class="col-md-6 col-lg-4 course-item" data-category="java development">
+            <div class="course-card">
+              <div class="course-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85"
+                     alt="Java Full Stack Development"
+                     loading="lazy">
+                <span class="course-category">FULL STACK</span>
+              </div>
+              <div class="card-body">
+                <h5>Java Full Stack Development</h5>
+                <p>
+                  Follow a practical development path covering
+                  frontend technologies, Java backend,
+                  database connectivity and project development.
+                </p>
+                <div class="course-highlights">
+                  <span><i class="bi bi-check-circle"></i> Frontend</span>
+                  <span><i class="bi bi-check-circle"></i> Backend</span>
+                  <span><i class="bi bi-check-circle"></i> Database</span>
                 </div>
-
+                <button class="course-enquire-btn syllabus-btn" type="button"
+                        data-course="Java Full Stack Development"
+                        data-syllabus="java-syllabus.html">
+                  Enquire & View Syllabus
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
             </div>
-
+          </div>
 
         </div>
-
-
-    </div>
-
-</section>
-
-
-
-   
-<!-- SCHOOL CODING SECTION -->
-<section class="school-section py-5" id="school-courses">
-  <div class="container">
-
-    <div class="text-center mb-5 reveal">
-      <span class="section-kicker">Coding for Young Minds</span>
-      <h2 class="section-title mt-3">
-        School <span class="gradient-text">Coding Courses</span>
-      </h2>
-      <p class="section-description mx-auto">
-        Learn coding, improve logical thinking and create exciting projects!
-      </p>
-    </div>
-
-    <div class="row g-4 justify-content-center">
-
-      <!-- CLASS 7 -->
-      <div class="col-xl-3 col-md-6 col-sm-6">
-        <article class="school-card" data-course="7th Standard Coding">
-          <div class="school-img">
-            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700"
-                 alt="School students learning" loading="lazy">
-            <span class="grade-badge">Beginner</span>
-          </div>
-          <div class="school-content">
-            <span class="grade-label">CLASS 07</span>
-            <h3>7th Standard</h3>
-            <p>Explore computers and start your first coding journey.</p>
-            <ul>
-              <li>Computer Fundamentals</li>
-              <li>Scratch Programming</li>
-              <li>Logic Building</li>
-            </ul>
-            <button class="school-btn" type="button">
-              Enquire Now <i class="bi bi-arrow-right"></i>
-            </button>
-          </div>
-        </article>
       </div>
+    </section>
 
-      <!-- CLASS 8 -->
-      <div class="col-xl-3 col-md-6 col-sm-6">
-        <article class="school-card" data-course="8th Standard Coding">
-          <div class="school-img">
-            <img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?w=700"
-                 alt="Student learning with books" loading="lazy">
-            <span class="grade-badge">Creative</span>
+    <!-- SCHOOL CODING SECTION -->
+    <section class="school-section py-5" id="school-courses">
+      <div class="container">
+
+        <div class="text-center mb-5 reveal">
+          <span class="section-kicker">Coding for Young Minds</span>
+          <h2 class="section-title mt-3">
+            School <span class="gradient-text">Coding Courses</span>
+          </h2>
+          <p class="section-description mx-auto">
+            Learn coding, improve logical thinking and create exciting projects!
+          </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+          <!-- CLASS 7 -->
+          <div class="col-xl-3 col-md-6 col-sm-6">
+            <article class="school-card" data-course="7th Standard Coding">
+              <div class="school-img">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700"
+                     alt="School students learning" loading="lazy">
+                <span class="grade-badge">Beginner</span>
+              </div>
+              <div class="school-content">
+                <span class="grade-label">CLASS 07</span>
+                <h3>7th Standard</h3>
+                <p>Explore computers and start your first coding journey.</p>
+                <ul>
+                  <li>Computer Fundamentals</li>
+                  <li>Scratch Programming</li>
+                  <li>Logic Building</li>
+                </ul>
+                <button class="school-btn" type="button">
+                  Enquire Now <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
+            </article>
           </div>
-          <div class="school-content">
-            <span class="grade-label">CLASS 08</span>
-            <h3>8th Standard</h3>
-            <p>Build creativity through coding, animations and games.</p>
-            <ul>
-              <li>Advanced Scratch</li>
-              <li>Animations & Games</li>
-              <li>Mini Projects</li>
-            </ul>
-            <button class="school-btn" type="button">
-              Enquire Now <i class="bi bi-arrow-right"></i>
-            </button>
+
+          <!-- CLASS 8 -->
+          <div class="col-xl-3 col-md-6 col-sm-6">
+            <article class="school-card" data-course="8th Standard Coding">
+              <div class="school-img">
+                <img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?w=700"
+                     alt="Student learning with books" loading="lazy">
+                <span class="grade-badge">Creative</span>
+              </div>
+              <div class="school-content">
+                <span class="grade-label">CLASS 08</span>
+                <h3>8th Standard</h3>
+                <p>Build creativity through coding, animations and games.</p>
+                <ul>
+                  <li>Advanced Scratch</li>
+                  <li>Animations & Games</li>
+                  <li>Mini Projects</li>
+                </ul>
+                <button class="school-btn" type="button">
+                  Enquire Now <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
+            </article>
           </div>
-        </article>
+
+          <!-- CLASS 9 -->
+          <div class="col-xl-3 col-md-6 col-sm-6">
+            <article class="school-card" data-course="9th Standard Python Coding">
+              <div class="school-img">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+                     alt="Student using computer" loading="lazy">
+                <span class="grade-badge">Intermediate</span>
+              </div>
+              <div class="school-content">
+                <span class="grade-label">CLASS 09</span>
+                <h3>9th Standard</h3>
+                <p>Discover Python programming and develop coding skills.</p>
+                <ul>
+                  <li>Python Fundamentals</li>
+                  <li>Loops & Conditions</li>
+                  <li>Practical Programs</li>
+                </ul>
+                <button class="school-btn" type="button">
+                  Enquire Now <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- CLASS 10 -->
+          <div class="col-xl-3 col-md-6 col-sm-6">
+            <article class="school-card" data-course="10th Standard Web Development">
+              <div class="school-img">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
+                     alt="Web development on laptop" loading="lazy">
+                <span class="grade-badge">Advanced</span>
+              </div>
+              <div class="school-content">
+                <span class="grade-label">CLASS 10</span>
+                <h3>10th Standard</h3>
+                <p>Create your own websites and learn web development.</p>
+                <ul>
+                  <li>HTML & CSS</li>
+                  <li>JavaScript Basics</li>
+                  <li>Website Projects</li>
+                </ul>
+                <button class="school-btn" type="button">
+                  Enquire Now <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+
+        </div>
       </div>
-
-      <!-- CLASS 9 -->
-      <div class="col-xl-3 col-md-6 col-sm-6">
-        <article class="school-card" data-course="9th Standard Python Coding">
-          <div class="school-img">
-            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
-                 alt="Student using computer" loading="lazy">
-            <span class="grade-badge">Intermediate</span>
-          </div>
-          <div class="school-content">
-            <span class="grade-label">CLASS 09</span>
-            <h3>9th Standard</h3>
-            <p>Discover Python programming and develop coding skills.</p>
-            <ul>
-              <li>Python Fundamentals</li>
-              <li>Loops & Conditions</li>
-              <li>Practical Programs</li>
-            </ul>
-            <button class="school-btn" type="button">
-              Enquire Now <i class="bi bi-arrow-right"></i>
-            </button>
-          </div>
-        </article>
-      </div>
-
-      <!-- CLASS 10 -->
-      <div class="col-xl-3 col-md-6 col-sm-6">
-        <article class="school-card" data-course="10th Standard Web Development">
-          <div class="school-img">
-            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
-                 alt="Web development on laptop" loading="lazy">
-            <span class="grade-badge">Advanced</span>
-          </div>
-          <div class="school-content">
-            <span class="grade-label">CLASS 10</span>
-            <h3>10th Standard</h3>
-            <p>Create your own websites and learn web development.</p>
-            <ul>
-              <li>HTML & CSS</li>
-              <li>JavaScript Basics</li>
-              <li>Website Projects</li>
-            </ul>
-            <button class="school-btn" type="button">
-              Enquire Now <i class="bi bi-arrow-right"></i>
-            </button>
-          </div>
-        </article>
-      </div>
-
-    </div>
-  </div>
-</section>
+    </section>
 
     <!-- SERVICES -->
     <section class="about-section" id="services">
       <div class="container">
-        <div class="text-center mb-5 reveal"><span class="section-kicker">What We Do</span><h2 class="section-title">Technology <span class="gradient-text">Services</span></h2>
-          <p class="section-description mx-auto">From learning technology to building digital solutions, turn your ideas into working products.</p></div>
+        <div class="text-center mb-5 reveal">
+          <span class="section-kicker">What We Do</span>
+          <h2 class="section-title">Technology <span class="gradient-text">Services</span></h2>
+          <p class="section-description mx-auto">From learning technology to building digital solutions, turn your ideas into working products.</p>
+        </div>
         <div class="row g-4">
           <div class="col-md-4 reveal"><div class="surface-card service-card"><div class="icon-box mb-4"><i class="bi bi-globe2"></i></div><h3 class="h4">Business Websites</h3><p>Professional, responsive websites to present your business, services and contact information online.</p><a href="#contact" class="text-info fw-bold">Discuss your website <i class="bi bi-arrow-up-right"></i></a></div></div>
           <div class="col-md-4 reveal"><div class="surface-card service-card"><div class="icon-box mb-4"><i class="bi bi-person-badge"></i></div><h3 class="h4">Portfolio Websites</h3><p>Personal portfolios to showcase your skills, projects, achievements and professional profile.</p><a href="#contact" class="text-info fw-bold">Build your portfolio <i class="bi bi-arrow-up-right"></i></a></div></div>
@@ -3093,7 +2598,11 @@ footer {
     <!-- PROCESS -->
     <section id="process">
       <div class="container">
-        <div class="text-center mb-5 reveal"><span class="section-kicker">Simple Learning Journey</span><h2 class="section-title">How It <span class="gradient-text">Works</span></h2><p class="section-description mx-auto">A clear process from your first enquiry to practical learning.</p></div>
+        <div class="text-center mb-5 reveal">
+          <span class="section-kicker">Simple Learning Journey</span>
+          <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+          <p class="section-description mx-auto">A clear process from your first enquiry to practical learning.</p>
+        </div>
         <div class="row g-4">
           <div class="col-md-3 reveal"><div class="surface-card p-4"><div class="step-number">01</div><h3 class="h5">Make an Enquiry</h3><p class="text-muted-custom small mb-0">Tell us which course or service interests you.</p></div></div>
           <div class="col-md-3 reveal"><div class="surface-card p-4"><div class="step-number">02</div><h3 class="h5">Discuss Your Goal</h3><p class="text-muted-custom small mb-0">Understand the course, learning plan and requirements.</p></div></div>
@@ -3106,7 +2615,10 @@ footer {
     <!-- FAQ -->
     <section class="about-section" id="faq">
       <div class="container">
-        <div class="text-center mb-5 reveal"><span class="section-kicker">Need Help?</span><h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2></div>
+        <div class="text-center mb-5 reveal">
+          <span class="section-kicker">Need Help?</span>
+          <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+        </div>
         <div class="row justify-content-center"><div class="col-lg-9 reveal"><div class="accordion" id="faqAccordion">
           <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true">Are the courses practical?</button></h3><div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">The training approach focuses on concepts, coding practice, assignments and practical project work.</div></div></div>
           <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false">Are online classes available?</button></h3><div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Online training can be discussed during your enquiry. Contact us to confirm the available batch and schedule.</div></div></div>
@@ -3120,7 +2632,8 @@ footer {
     <section class="contact-section" id="contact">
       <div class="container"><div class="row g-5 align-items-center">
         <div class="col-lg-5 reveal">
-          <span class="section-kicker">Let's Connect</span><h2 class="section-title">Ready to start your <span class="gradient-text">journey?</span></h2>
+          <span class="section-kicker">Let's Connect</span>
+          <h2 class="section-title">Ready to start your <span class="gradient-text">journey?</span></h2>
           <p class="section-description">Tell us about your learning goal or project. We will be happy to discuss the next steps.</p>
           <a class="contact-link" href="tel:+917350059415"><i class="bi bi-telephone-fill"></i><span>7350059415</span></a>
           <a class="contact-link" href="tel:+917208921898"><i class="bi bi-telephone-fill"></i><span>7208921898</span></a>
@@ -3133,7 +2646,7 @@ footer {
             <div class="row g-3">
               <div class="col-md-6"><label for="contactName" class="form-label">Your Name *</label><input type="text" class="form-control" id="contactName" name="name" placeholder="Enter your name" minlength="2" maxlength="60" autocomplete="name" required><div class="invalid-feedback">Please enter a name (at least 2 characters).</div></div>
               <div class="col-md-6"><label for="contactPhone" class="form-label">Mobile Number *</label><input type="tel" class="form-control" id="contactPhone" name="phone" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel" maxlength="15" required><div class="invalid-feedback">Enter a valid 10-digit Indian mobile number.</div></div>
-              <div class="col-12"><label for="contactEmail" class="form-label">Email (Optional)</label><input type="email" class="form-control" id="contactEmail" name="email" placeholder="Enter Email " maxlength="100" autocomplete="email"><div class="invalid-feedback">Please enter a valid email address.</div></div>
+              <div class="col-12"><label for="contactEmail" class="form-label">Email (Optional)</label><input type="email" class="form-control" id="contactEmail" name="email" placeholder="Enter Email" maxlength="100" autocomplete="email"><div class="invalid-feedback">Please enter a valid email address.</div></div>
               <div class="col-12"><label for="contactCourse" class="form-label">Interested In *</label><select class="form-select" id="contactCourse" name="course" required><option value="">Select course or service</option><option>C Programming</option><option>Core Java</option><option>Advanced Java & JDBC</option><option>Web Development</option><option>Python Programming</option><option>Java Full Stack Development</option><option>School Coding - 7th Standard</option><option>School Coding - 8th Standard</option><option>School Coding - 9th Standard</option><option>School Coding - 10th Standard</option><option>Website Development</option><option>Custom Web Application</option><option>Other</option></select><div class="invalid-feedback">Please select a course or service.</div></div>
               <div class="col-12"><label for="contactMessage" class="form-label">Your Message</label><textarea class="form-control" id="contactMessage" name="message" rows="4" maxlength="1000" placeholder="Tell us what you want to learn or build..."></textarea></div>
               <div class="col-12">
@@ -3190,924 +2703,237 @@ footer {
     </div></div>
   </div>
 
-  
-<!-- =========================================================
-     KRIYASH TECHNOLOGIES
-     COMPLETE JAVASCRIPT
-     Bootstrap 5.3.3
-========================================================= -->
+  <!-- BOOTSTRAP JAVASCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+  <script>
+    "use strict";
 
-<!-- =========================================================
-     KRIYASH TECHNOLOGIES
-     COMPLETE WEBSITE JAVASCRIPT
-     Framework : Bootstrap 5.3.3
-     Features:
-     1. Navbar Scroll Effect
-     2. Back To Top
-     3. Active Navigation
-     4. Scroll Reveal Animation
-     5. Mobile Navbar Auto Close
-     6. IT Course Filter
-     7. Contact Form Validation
-     8. Enquiry Draft Save / Restore
-     9. Dynamic Course Syllabus Enquiry
-    10. WhatsApp Integration
-    11. Syllabus Confirmation & Unlock
-    12. School Course Enquiry
-    13. Dynamic Footer Year
-========================================================= -->
+    /* 1. CONFIGURATION */
+    const WHATSAPP_NUMBER = "917350059415";
+    const DRAFT_STORAGE_KEY = "kriyash_enquiry_draft_v1";
 
-<!-- BOOTSTRAP JAVASCRIPT -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<script>
-"use strict";
-
-
-/* =========================================================
-   1. WEBSITE CONFIGURATION
-========================================================= */
-
-const WHATSAPP_NUMBER = "917350059415";
-
-const DRAFT_STORAGE_KEY = "kriyash_enquiry_draft_v1";
-
-
-/* =========================================================
-   2. COMMON HELPER FUNCTIONS
-========================================================= */
-
-// Generate WhatsApp URL
-function createWhatsAppUrl(message) {
-
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-}
-
-
-// Validate Indian mobile number
-function isValidIndianMobile(value) {
-
-    const digits = value.replace(/\D/g, "");
-
-    return /^[6-9]\d{9}$/.test(digits);
-
-}
-
-
-// Validate name
-function isValidName(value) {
-
-    return value.trim().length >= 2 &&
-           value.trim().length <= 60;
-
-}
-
-
-// Validate email (optional)
-function isValidEmail(value) {
-
-    if (!value.trim()) {
-        return true;
+    /* 2. HELPER FUNCTIONS */
+    function createWhatsAppUrl(message) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     }
 
-    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+    function isValidIndianMobile(value) {
+      const digits = value.replace(/\D/g, "");
+      return /^[6-9]\d{9}$/.test(digits);
+    }
 
-}
+    function isValidName(value) {
+      return value.trim().length >= 2 && value.trim().length <= 60;
+    }
 
+    function isValidEmail(value) {
+      if (!value.trim()) return true;
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+    }
 
-// Open WhatsApp
-function openWhatsApp(message) {
+    function isSafeSyllabusPath(path) {
+      return typeof path === "string" && /^[a-zA-Z0-9_-]+\.html$/.test(path);
+    }
 
-    const url = createWhatsAppUrl(message);
-
-    const whatsappWindow = window.open("about:blank", "_blank");
-
-    if (whatsappWindow) {
-
+    function openWhatsApp(message) {
+      const url = createWhatsAppUrl(message);
+      const whatsappWindow = window.open("about:blank", "_blank");
+      if (whatsappWindow) {
         whatsappWindow.opener = null;
-
         whatsappWindow.location.href = url;
-
-    } else {
-
-        // Popup blocked fallback
+      } else {
         window.location.href = url;
-
+      }
+      return url;
     }
 
-    return url;
+    /* 3. NAVBAR SCROLL EFFECT & BACK TO TOP */
+    const navbar = document.getElementById("mainNavbar");
+    const backToTop = document.getElementById("backToTop");
 
-}
-
-
-/* =========================================================
-   3. NAVBAR SCROLL EFFECT
-========================================================= */
-
-const navbar = document.getElementById("mainNavbar");
-
-const backToTop = document.getElementById("backToTop");
-
-
-window.addEventListener("scroll", () => {
-
-    const scrolled = window.scrollY > 40;
-
-    if (navbar) {
-
-        navbar.classList.toggle("scrolled", scrolled);
-
-    }
+    window.addEventListener("scroll", () => {
+      const scrolled = window.scrollY > 40;
+      if (navbar) navbar.classList.toggle("scrolled", scrolled);
+      if (backToTop) backToTop.style.display = window.scrollY > 450 ? "grid" : "none";
+    }, { passive: true });
 
     if (backToTop) {
-
-        backToTop.style.display =
-            window.scrollY > 450 ? "grid" : "none";
-
+      backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     }
 
-}, { passive: true });
+    /* 4. ACTIVE NAVIGATION HIGHLIGHT */
+    const navLinks = document.querySelectorAll(".navbar .nav-link");
+    const pageSections = document.querySelectorAll("main section[id]");
 
-
-/* =========================================================
-   4. BACK TO TOP BUTTON
-========================================================= */
-
-if (backToTop) {
-
-    backToTop.addEventListener("click", () => {
-
-        window.scrollTo({
-
-            top: 0,
-
-            behavior: "smooth"
-
+    if ("IntersectionObserver" in window) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(link => {
+              link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+            });
+          }
         });
+      }, { rootMargin: "-35% 0px -55% 0px" });
 
-    });
+      pageSections.forEach(section => sectionObserver.observe(section));
+    }
 
-}
+    /* 5. SCROLL REVEAL ANIMATION */
+    const revealElements = document.querySelectorAll(".reveal");
 
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
 
-/* =========================================================
-   5. ACTIVE NAVIGATION SECTION
-========================================================= */
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add("visible"));
+    }
 
-const navLinks = document.querySelectorAll(
-    ".navbar .nav-link"
-);
-
-const pageSections = document.querySelectorAll(
-    "main section[id]"
-);
-
-
-if ("IntersectionObserver" in window) {
-
-    const sectionObserver = new IntersectionObserver(
-
-        entries => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    navLinks.forEach(link => {
-
-                        link.classList.toggle(
-
-                            "active",
-
-                            link.getAttribute("href") ===
-                            `#${entry.target.id}`
-
-                        );
-
-                    });
-
-                }
-
-            });
-
-        },
-
-        {
-            rootMargin: "-35% 0px -55% 0px"
-        }
-
-    );
-
-
-    pageSections.forEach(section => {
-
-        sectionObserver.observe(section);
-
-    });
-
-}
-
-
-/* =========================================================
-   6. SCROLL REVEAL ANIMATION
-========================================================= */
-
-const revealElements = document.querySelectorAll(".reveal");
-
-
-if ("IntersectionObserver" in window) {
-
-    const revealObserver = new IntersectionObserver(
-
-        (entries, observer) => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add("visible");
-
-                    observer.unobserve(entry.target);
-
-                }
-
-            });
-
-        },
-
-        {
-            threshold: 0.12
-        }
-
-    );
-
-
-    revealElements.forEach(element => {
-
-        revealObserver.observe(element);
-
-    });
-
-} else {
-
-    revealElements.forEach(element => {
-
-        element.classList.add("visible");
-
-    });
-
-}
-
-
-/* =========================================================
-   7. MOBILE NAVBAR AUTO CLOSE
-========================================================= */
-
-navLinks.forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        const menu = document.getElementById("mainMenu");
-
-        if (!menu) {
-            return;
-        }
-
+    /* 6. MOBILE NAVBAR AUTO CLOSE (FIXED: #mainNav) */
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        const menu = document.getElementById("mainNav");
+        if (!menu || !menu.classList.contains("show")) return;
         const collapse = bootstrap.Collapse.getInstance(menu);
-
-        if (collapse) {
-
-            collapse.hide();
-
-        }
-
+        if (collapse) collapse.hide();
+      });
     });
 
-});
-
-
-
-/* =====================================================
-   KRIYASH TECHNOLOGIES
-   IT COURSE FILTER + ENQUIRY + SYLLABUS GATE
-===================================================== */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    // -----------------------------------------
-    // 1. COURSE FILTER FUNCTIONALITY
-    // -----------------------------------------
-
+    /* 7. IT COURSE FILTER */
     const filterButtons = document.querySelectorAll(".course-filter-btn");
     const courseItems = document.querySelectorAll(".course-item");
 
     filterButtons.forEach(button => {
+      button.addEventListener("click", function () {
+        const selectedFilter = this.dataset.filter;
 
-        button.addEventListener("click", function () {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        this.classList.add("active");
 
-            const selectedFilter = this.dataset.filter;
+        courseItems.forEach(course => {
+          const categories = (course.dataset.category || "").split(" ");
+          const shouldShow = selectedFilter === "all" || categories.includes(selectedFilter);
 
-            // Update active button
-            filterButtons.forEach(btn => btn.classList.remove("active"));
-            this.classList.add("active");
-
-            // Filter courses
-            courseItems.forEach((course, index) => {
-
-                const categories = course.dataset.category.split(" ");
-
-                const shouldShow =
-                    selectedFilter === "all" ||
-                    categories.includes(selectedFilter);
-
-                if (shouldShow) {
-
-                    course.classList.remove("filter-hidden");
-
-                    // Restart animation
-                    course.classList.remove("course-animate");
-                    void course.offsetWidth;
-
-                    course.classList.add("course-animate");
-
-                } else {
-
-                    course.classList.add("filter-hidden");
-                    course.classList.remove("course-animate");
-
-                }
-
-            });
-
+          if (shouldShow) {
+            course.classList.remove("filter-hidden");
+            course.classList.remove("course-animate");
+            void course.offsetWidth;
+            course.classList.add("course-animate");
+          } else {
+            course.classList.add("filter-hidden");
+            course.classList.remove("course-animate");
+          }
         });
-
+      });
     });
 
-
-    // -----------------------------------------
-    // 2. MODAL ELEMENTS
-    // -----------------------------------------
-
-    const modalElement = document.getElementById("syllabusGateModal");
-
-    if (!modalElement) return;
-
-    const syllabusModal =
-        bootstrap.Modal.getOrCreateInstance(modalElement);
-
-    const courseName = document.getElementById("gateCourseName");
-
-    const enquiryForm = document.getElementById("gateEnquiryForm");
-
-    const formPanel = document.getElementById("gateFormPanel");
-
-    const confirmPanel = document.getElementById("gateConfirmPanel");
-
-    const nameInput = document.getElementById("gateName");
-
-    const phoneInput = document.getElementById("gatePhone");
-
-    const emailInput = document.getElementById("gateEmail");
-
-    const sentCheckbox = document.getElementById("sentConfirmation");
-
-    const unlockButton = document.getElementById("unlockSyllabusBtn");
-
-    const resendButton = document.getElementById("resendWhatsAppBtn");
-
-
-    // -----------------------------------------
-    // 3. SELECTED COURSE DETAILS
-    // -----------------------------------------
-
-    let selectedCourse = "";
-    let selectedSyllabus = "";
-    let whatsappMessage = "";
-
-    // Your official KRIYASH WhatsApp number
-    const WHATSAPP_NUMBER = "917350059415";
-
-
-    // -----------------------------------------
-    // 4. OPEN ENQUIRY MODAL
-    // -----------------------------------------
-
-    document.querySelectorAll(".syllabus-btn").forEach(button => {
-
-        button.addEventListener("click", function () {
-
-            selectedCourse = this.dataset.course;
-            selectedSyllabus = this.dataset.syllabus;
-
-            // Display selected course
-            courseName.textContent = selectedCourse;
-
-            // Reset form and confirmation
-            enquiryForm.reset();
-
-            formPanel.classList.remove("d-none");
-            confirmPanel.classList.add("d-none");
-
-            sentCheckbox.checked = false;
-            unlockButton.disabled = true;
-
-            syllabusModal.show();
-
-        });
-
-    });
-
-
-    // -----------------------------------------
-    // 5. CREATE WHATSAPP MESSAGE
-    // -----------------------------------------
-
-    function openWhatsApp() {
-
-        const whatsappURL =
-            "https://wa.me/" +
-            WHATSAPP_NUMBER +
-            "?text=" +
-            encodeURIComponent(whatsappMessage);
-
-        window.open(whatsappURL, "_blank");
-
-    }
-
-
-    // -----------------------------------------
-    // 6. ENQUIRY FORM SUBMISSION
-    // -----------------------------------------
-
-    enquiryForm.addEventListener("submit", function (event) {
-
-        event.preventDefault();
-
-        if (!enquiryForm.checkValidity()) {
-
-            enquiryForm.reportValidity();
-            return;
-
-        }
-
-        const studentName = nameInput.value.trim();
-        const studentPhone = phoneInput.value.trim();
-        const studentEmail = emailInput.value.trim();
-
-        // Additional phone validation
-        if (!/^[6-9][0-9]{9}$/.test(studentPhone)) {
-
-            alert("Please enter a valid 10 digit mobile number.");
-            phoneInput.focus();
-            return;
-
-        }
-
-        // Validate selected syllabus filename
-        if (!/^[a-zA-Z0-9_-]+\.html$/.test(selectedSyllabus)) {
-
-            alert("Invalid syllabus selection.");
-            return;
-
-        }
-
-        // Prepare enquiry message
-        whatsappMessage =
-`Hello KRIYASH TECHNOLOGIES,
-
-I am interested in joining your IT training course.
-
-Student Name: ${studentName}
-Mobile Number: ${studentPhone}
-Email: ${studentEmail || "Not Provided"}
-
-Selected Course: ${selectedCourse}
-
-Please share the course details, fees, batch timings and syllabus.
-
-Thank you.
-`;
-
-        // Open WhatsApp directly from the user interaction
-        openWhatsApp();
-
-        // Display confirmation panel
-        formPanel.classList.add("d-none");
-        confirmPanel.classList.remove("d-none");
-
-    });
-
-
-    // -----------------------------------------
-    // 7. REOPEN WHATSAPP
-    // -----------------------------------------
-
-    resendButton.addEventListener("click", function () {
-
-        if (whatsappMessage) {
-            openWhatsApp();
-        }
-
-    });
-
-
-    // -----------------------------------------
-    // 8. STUDENT CONFIRMATION
-    // -----------------------------------------
-
-    sentCheckbox.addEventListener("change", function () {
-
-        unlockButton.disabled = !this.checked;
-
-    });
-
-
-    // -----------------------------------------
-    // 9. UNLOCK COURSE SYLLABUS
-    // -----------------------------------------
-
-    unlockButton.addEventListener("click", function () {
-
-        if (!sentCheckbox.checked) {
-
-            alert("Please confirm that you have sent the enquiry.");
-            return;
-
-        }
-
-        if (!selectedSyllabus ||
-            !/^[a-zA-Z0-9_-]+\.html$/.test(selectedSyllabus)) {
-
-            alert("Syllabus page not found.");
-            return;
-
-        }
-
-        // Open selected syllabus page
-        window.location.href = selectedSyllabus;
-
-    });
-
-
-    // -----------------------------------------
-    // 10. RESET MODAL WHEN CLOSED
-    // -----------------------------------------
-
-    modalElement.addEventListener("hidden.bs.modal", function () {
-
-        enquiryForm.reset();
-
-        formPanel.classList.remove("d-none");
-        confirmPanel.classList.add("d-none");
-
-        sentCheckbox.checked = false;
-        unlockButton.disabled = true;
-
-        selectedCourse = "";
-        selectedSyllabus = "";
-        whatsappMessage = "";
-
-    });
-
-});
-
-/* =========================================================
-   9. CONTACT FORM ELEMENTS
-========================================================= */
-
-const contactForm = document.getElementById("contactForm");
-
-const draftConsent = document.getElementById("saveDraftConsent");
-
-const contactStatus = document.getElementById("contactFormStatus");
-
-
-const contactFields = [
-
-    "contactName",
-
-    "contactPhone",
-
-    "contactEmail",
-
-    "contactCourse",
-
-    "contactMessage"
-
-];
-
-
-/* =========================================================
-   10. RESTORE SAVED ENQUIRY DRAFT
-========================================================= */
-
-function readContactDraft() {
-
-    if (!contactForm || !draftConsent) {
-        return;
-    }
-
-    try {
-
+    /* 8. CONTACT FORM & LOCALSTORAGE DRAFT */
+    const contactForm = document.getElementById("contactForm");
+    const draftConsent = document.getElementById("saveDraftConsent");
+    const contactStatus = document.getElementById("contactFormStatus");
+    const contactFields = ["contactName", "contactPhone", "contactEmail", "contactCourse", "contactMessage"];
+
+    function readContactDraft() {
+      if (!contactForm || !draftConsent) return;
+      try {
         const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
-
-        if (!raw) {
-            return;
-        }
-
+        if (!raw) return;
         const draft = JSON.parse(raw);
 
-
         contactFields.forEach(id => {
-
-            const field = document.getElementById(id);
-
-            if (field && typeof draft[id] === "string") {
-
-                field.value = draft[id];
-
-            }
-
+          const field = document.getElementById(id);
+          if (field && typeof draft[id] === "string") field.value = draft[id];
         });
 
-
         if (draft.saveDraft === true) {
-
-            draftConsent.checked = true;
-
-            if (contactStatus) {
-
-                contactStatus.textContent =
-                    "Your saved enquiry draft was restored.";
-
-            }
-
+          draftConsent.checked = true;
+          if (contactStatus) contactStatus.textContent = "Your saved enquiry draft was restored.";
         }
-
-    } catch (error) {
-
+      } catch (error) {
         console.warn("Draft restoration error:", error);
-
+      }
     }
 
-}
-
-
-/* =========================================================
-   11. SAVE ENQUIRY DRAFT
-========================================================= */
-
-function saveContactDraft() {
-
-    if (!contactForm || !draftConsent) {
+    function saveContactDraft() {
+      if (!contactForm || !draftConsent) return;
+      if (!draftConsent.checked) {
+        try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) { console.warn(e); }
         return;
-    }
+      }
 
-
-    // Remove saved draft if consent is disabled
-    if (!draftConsent.checked) {
-
-        try {
-
-            localStorage.removeItem(DRAFT_STORAGE_KEY);
-
-        } catch (error) {
-
-            console.warn(error);
-
-        }
-
-        return;
-
-    }
-
-
-    const draft = {
-
-        saveDraft: true,
-
-        updatedAt: new Date().toISOString()
-
-    };
-
-
-    contactFields.forEach(id => {
-
+      const draft = { saveDraft: true, updatedAt: new Date().toISOString() };
+      contactFields.forEach(id => {
         const field = document.getElementById(id);
+        if (field) draft[id] = field.value;
+      });
 
-        if (field) {
-
-            draft[id] = field.value;
-
-        }
-
-    });
-
-
-    try {
-
-        localStorage.setItem(
-
-            DRAFT_STORAGE_KEY,
-
-            JSON.stringify(draft)
-
-        );
-
-
-        if (contactStatus) {
-
-            contactStatus.textContent =
-                "Enquiry draft saved on this device.";
-
-        }
-
-    } catch (error) {
-
-        if (contactStatus) {
-
-            contactStatus.textContent =
-                "Unable to save draft. You can still continue to WhatsApp.";
-
-        }
-
+      try {
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+        if (contactStatus) contactStatus.textContent = "Enquiry draft saved on this device.";
+      } catch (error) {
+        if (contactStatus) contactStatus.textContent = "Unable to save draft. You can still continue to WhatsApp.";
         console.warn("LocalStorage error:", error);
-
+      }
     }
 
-}
+    if (contactForm && draftConsent) {
+      readContactDraft();
 
-
-/* =========================================================
-   12. INITIALIZE DRAFT SYSTEM
-========================================================= */
-
-if (contactForm && draftConsent) {
-
-    readContactDraft();
-
-
-    contactFields.forEach(id => {
-
+      contactFields.forEach(id => {
         const field = document.getElementById(id);
-
-        if (!field) {
-            return;
-        }
-
+        if (!field) return;
         field.addEventListener("input", saveContactDraft);
-
         field.addEventListener("change", saveContactDraft);
+      });
 
-    });
-
-
-    draftConsent.addEventListener("change", () => {
-
+      draftConsent.addEventListener("change", () => {
         if (draftConsent.checked) {
-
-            saveContactDraft();
-
+          saveContactDraft();
         } else {
-
-            try {
-
-                localStorage.removeItem(DRAFT_STORAGE_KEY);
-
-            } catch (error) {
-
-                console.warn(error);
-
-            }
-
-
-            if (contactStatus) {
-
-                contactStatus.textContent =
-                    "Saved enquiry draft removed from this device.";
-
-            }
-
+          try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) { console.warn(e); }
+          if (contactStatus) contactStatus.textContent = "Saved enquiry draft removed from this device.";
         }
+      });
 
-    });
-
-}
-
-
-/* =========================================================
-   13. MAIN CONTACT FORM VALIDATION
-========================================================= */
-
-if (contactForm) {
-
-    contactForm.addEventListener("submit", event => {
-
+      contactForm.addEventListener("submit", event => {
         event.preventDefault();
 
-
         const nameField = document.getElementById("contactName");
-
         const phoneField = document.getElementById("contactPhone");
-
         const emailField = document.getElementById("contactEmail");
-
         const courseField = document.getElementById("contactCourse");
-
         const messageField = document.getElementById("contactMessage");
 
-
-        if (
-            !nameField ||
-            !phoneField ||
-            !emailField ||
-            !courseField ||
-            !messageField
-        ) {
-
-            console.error("Contact form fields are missing.");
-
-            return;
-
-        }
-
-
         const name = nameField.value.trim();
-
         const phone = phoneField.value.trim();
-
         const email = emailField.value.trim();
-
         const course = courseField.value;
-
         const messageText = messageField.value.trim();
 
+        nameField.setCustomValidity(isValidName(name) ? "" : "Please enter a valid name.");
+        phoneField.setCustomValidity(isValidIndianMobile(phone) ? "" : "Enter a valid 10-digit Indian mobile number.");
+        emailField.setCustomValidity(isValidEmail(email) ? "" : "Enter a valid email address.");
+        courseField.setCustomValidity(course ? "" : "Please select a course.");
 
-        // Name validation
-        nameField.setCustomValidity(
-
-            isValidName(name)
-                ? ""
-                : "Please enter a valid name."
-
-        );
-
-
-        // Mobile validation
-        phoneField.setCustomValidity(
-
-            isValidIndianMobile(phone)
-                ? ""
-                : "Enter a valid 10-digit Indian mobile number."
-
-        );
-
-
-        // Email validation
-        emailField.setCustomValidity(
-
-            isValidEmail(email)
-                ? ""
-                : "Enter a valid email address."
-
-        );
-
-
-        // Course validation
-        courseField.setCustomValidity(
-
-            course
-                ? ""
-                : "Please select a course."
-
-        );
-
-
-        // Check form validity
         if (!contactForm.checkValidity()) {
-
-            contactForm.classList.add("was-validated");
-
-            contactForm.reportValidity();
-
-
-            if (contactStatus) {
-
-                contactStatus.textContent =
-                    "Please correct the highlighted fields.";
-
-            }
-
-            return;
-
+          contactForm.classList.add("was-validated");
+          contactForm.reportValidity();
+          if (contactStatus) contactStatus.textContent = "Please correct the highlighted fields.";
+          return;
         }
 
-
-        // Create WhatsApp enquiry
         const whatsappMessage =
-
 `Hello KRIYASH TECHNOLOGIES,
 
 New Website Enquiry
@@ -4121,313 +2947,85 @@ Message: ${messageText || "No additional message"}
 
 Thank you.`;
 
-
-        // Open WhatsApp
         openWhatsApp(whatsappMessage);
 
-
-        if (contactStatus) {
-
-            contactStatus.textContent =
-                "WhatsApp opened. Review your enquiry and press Send.";
-
+        if (contactStatus) contactStatus.textContent = "WhatsApp opened. Review your enquiry and press Send.";
+        if (draftConsent.checked) {
+          try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) { console.warn(e); }
         }
+      });
+    }
 
+    /* 9. SYLLABUS ENQUIRY GATE MODAL (SINGLE CLEAN HANDLER) */
+    const gateModalElement = document.getElementById("syllabusGateModal");
+    const gateModal = gateModalElement ? bootstrap.Modal.getOrCreateInstance(gateModalElement) : null;
+    const gateCourseName = document.getElementById("gateCourseName");
+    const gateFormPanel = document.getElementById("gateFormPanel");
+    const gateConfirmPanel = document.getElementById("gateConfirmPanel");
+    const gateEnquiryForm = document.getElementById("gateEnquiryForm");
+    const sentConfirmation = document.getElementById("sentConfirmation");
+    const unlockSyllabusBtn = document.getElementById("unlockSyllabusBtn");
+    const resendWhatsAppBtn = document.getElementById("resendWhatsAppBtn");
 
-        // Clear saved draft after handoff
-        if (draftConsent && draftConsent.checked) {
+    let pendingCourse = "";
+    let pendingSyllabus = "";
+    let lastGateWhatsAppUrl = "";
 
-            try {
-
-                localStorage.removeItem(DRAFT_STORAGE_KEY);
-
-            } catch (error) {
-
-                console.warn(error);
-
-            }
-
-        }
-
-    });
-
-}
-
-
-/* =========================================================
-   14. SYLLABUS ENQUIRY GATE SYSTEM
-========================================================= */
-
-// Modal element
-const gateModalElement =
-    document.getElementById("syllabusGateModal");
-
-
-// Modal instance
-let gateModal = null;
-
-if (gateModalElement) {
-
-    gateModal = bootstrap.Modal.getOrCreateInstance(
-        gateModalElement
-    );
-
-}
-
-
-// Modal elements
-const gateCourseName =
-    document.getElementById("gateCourseName");
-
-const gateFormPanel =
-    document.getElementById("gateFormPanel");
-
-const gateConfirmPanel =
-    document.getElementById("gateConfirmPanel");
-
-const gateEnquiryForm =
-    document.getElementById("gateEnquiryForm");
-
-const sentConfirmation =
-    document.getElementById("sentConfirmation");
-
-const unlockSyllabusBtn =
-    document.getElementById("unlockSyllabusBtn");
-
-const resendWhatsAppBtn =
-    document.getElementById("resendWhatsAppBtn");
-
-
-// Selected course information
-let pendingCourse = "";
-
-let pendingSyllabus = "";
-
-let lastGateWhatsAppUrl = "";
-
-
-/* =========================================================
-   15. SYLLABUS FILE SECURITY VALIDATION
-========================================================= */
-
-function isSafeSyllabusPath(path) {
-
-    return typeof path === "string" &&
-
-        /^[a-zA-Z0-9_-]+\.html$/.test(path);
-
-}
-
-
-/* =========================================================
-   16. OPEN SYLLABUS ENQUIRY MODAL
-========================================================= */
-
-document.querySelectorAll(".syllabus-btn").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        // Get selected course information
+    document.querySelectorAll(".syllabus-btn").forEach(button => {
+      button.addEventListener("click", () => {
         const course = button.dataset.course || "";
-
         const syllabus = button.dataset.syllabus || "";
 
+        if (!course || !isSafeSyllabusPath(syllabus)) return;
 
-        // Validate course and syllabus
-        if (!course || !isSafeSyllabusPath(syllabus)) {
-
-            alert(
-                "Syllabus link is not configured correctly. Please contact KRIYASH TECHNOLOGIES."
-            );
-
-            return;
-
-        }
-
-
-        // Store selected course
         pendingCourse = course;
-
         pendingSyllabus = syllabus;
 
-
-        // Display selected course name
-        if (gateCourseName) {
-
-            gateCourseName.textContent = pendingCourse;
-
-        }
-
-
-        // Reset enquiry form
+        if (gateCourseName) gateCourseName.textContent = pendingCourse;
         if (gateEnquiryForm) {
-
-            gateEnquiryForm.reset();
-
-            gateEnquiryForm.classList.remove("was-validated");
-
+          gateEnquiryForm.reset();
+          gateEnquiryForm.classList.remove("was-validated");
         }
 
-
-        // Clear validation errors
         ["gateName", "gatePhone", "gateEmail"].forEach(id => {
-
-            const field = document.getElementById(id);
-
-            if (field) {
-
-                field.setCustomValidity("");
-
-            }
-
+          const field = document.getElementById(id);
+          if (field) field.setCustomValidity("");
         });
 
-
-        // Reset confirmation checkbox
-        if (sentConfirmation) {
-
-            sentConfirmation.checked = false;
-
-        }
-
-
-        // Disable syllabus button initially
-        if (unlockSyllabusBtn) {
-
-            unlockSyllabusBtn.disabled = true;
-
-        }
-
-
-        // Show enquiry form
-        if (gateFormPanel) {
-
-            gateFormPanel.classList.remove("d-none");
-
-        }
-
-
-        // Hide confirmation panel
-        if (gateConfirmPanel) {
-
-            gateConfirmPanel.classList.add("d-none");
-
-        }
-
-
-        // Clear previous WhatsApp URL
+        if (sentConfirmation) sentConfirmation.checked = false;
+        if (unlockSyllabusBtn) unlockSyllabusBtn.disabled = true;
+        if (gateFormPanel) gateFormPanel.classList.remove("d-none");
+        if (gateConfirmPanel) gateConfirmPanel.classList.add("d-none");
         lastGateWhatsAppUrl = "";
 
-
-        // Open Bootstrap modal
-        if (gateModal) {
-
-            gateModal.show();
-
-        }
-
+        if (gateModal) gateModal.show();
+      });
     });
 
-});
-
-
-/* =========================================================
-   17. SYLLABUS ENQUIRY FORM SUBMISSION
-========================================================= */
-
-if (gateEnquiryForm) {
-
-    gateEnquiryForm.addEventListener("submit", event => {
-
+    if (gateEnquiryForm) {
+      gateEnquiryForm.addEventListener("submit", event => {
         event.preventDefault();
+        if (!pendingCourse || !isSafeSyllabusPath(pendingSyllabus)) return;
 
-
-        // Validate selected course
-        if (
-            !pendingCourse ||
-            !isSafeSyllabusPath(pendingSyllabus)
-        ) {
-
-            alert("Please select a valid course.");
-
-            return;
-
-        }
-
-
-        // Get form elements
         const nameField = document.getElementById("gateName");
-
         const phoneField = document.getElementById("gatePhone");
-
         const emailField = document.getElementById("gateEmail");
 
-
-        if (!nameField || !phoneField || !emailField) {
-
-            console.error("Syllabus enquiry form fields are missing.");
-
-            return;
-
-        }
-
-
-        // Get form values
         const name = nameField.value.trim();
-
         const phone = phoneField.value.trim();
-
         const email = emailField.value.trim();
 
+        nameField.setCustomValidity(isValidName(name) ? "" : "Please enter a valid name.");
+        phoneField.setCustomValidity(isValidIndianMobile(phone) ? "" : "Enter a valid 10-digit Indian mobile number.");
+        emailField.setCustomValidity(isValidEmail(email) ? "" : "Enter a valid email address.");
 
-        // Name validation
-        nameField.setCustomValidity(
-
-            isValidName(name)
-                ? ""
-                : "Please enter a valid name."
-
-        );
-
-
-        // Mobile validation
-        phoneField.setCustomValidity(
-
-            isValidIndianMobile(phone)
-                ? ""
-                : "Enter a valid 10-digit Indian mobile number."
-
-        );
-
-
-        // Email validation (optional)
-        emailField.setCustomValidity(
-
-            isValidEmail(email)
-                ? ""
-                : "Enter a valid email address."
-
-        );
-
-
-        // Check validity
         if (!gateEnquiryForm.checkValidity()) {
-
-            gateEnquiryForm.classList.add("was-validated");
-
-            gateEnquiryForm.reportValidity();
-
-            return;
-
+          gateEnquiryForm.classList.add("was-validated");
+          gateEnquiryForm.reportValidity();
+          return;
         }
 
-
-        /* ---------------------------------------------
-           CREATE DYNAMIC WHATSAPP ENQUIRY MESSAGE
-        --------------------------------------------- */
-
         const message =
-
 `Hello KRIYASH TECHNOLOGIES,
 
 I am interested in your IT course.
@@ -4444,463 +3042,124 @@ Please share course details and admission information.
 
 Thank you.`;
 
+        lastGateWhatsAppUrl = createWhatsAppUrl(message);
 
-        // Generate WhatsApp URL
-        lastGateWhatsAppUrl =
-            createWhatsAppUrl(message);
-
-
-        /* ---------------------------------------------
-           OPEN WHATSAPP IN NEW TAB
-        --------------------------------------------- */
-
-        // Open blank tab during the form submission
         const whatsappTab = window.open("about:blank", "_blank");
-
-
         if (whatsappTab) {
-
-            whatsappTab.opener = null;
-
-            whatsappTab.location.href = lastGateWhatsAppUrl;
-
-        } else {
-
-            // If popup is blocked, show resend option
-            console.warn("WhatsApp popup was blocked.");
-
+          whatsappTab.opener = null;
+          whatsappTab.location.href = lastGateWhatsAppUrl;
         }
 
-
-        /* ---------------------------------------------
-           SHOW CONFIRMATION PANEL
-        --------------------------------------------- */
-
-        // Hide enquiry form
-        if (gateFormPanel) {
-
-            gateFormPanel.classList.add("d-none");
-
-        }
-
-
-        // Show confirmation panel
-        if (gateConfirmPanel) {
-
-            gateConfirmPanel.classList.remove("d-none");
-
-        }
-
-
-        // Reset checkbox
-        if (sentConfirmation) {
-
-            sentConfirmation.checked = false;
-
-        }
-
-
-        // Keep syllabus locked
-        if (unlockSyllabusBtn) {
-
-            unlockSyllabusBtn.disabled = true;
-
-        }
-
-    });
-
-}
-
-
-/* =========================================================
-   18. WHATSAPP SENT CONFIRMATION
-========================================================= */
-
-if (sentConfirmation && unlockSyllabusBtn) {
-
-    sentConfirmation.addEventListener("change", () => {
-
-        // Enable button after visitor confirmation
-        unlockSyllabusBtn.disabled =
-            !sentConfirmation.checked;
-
-    });
-
-}
-
-
-/* =========================================================
-   19. RESEND WHATSAPP ENQUIRY
-========================================================= */
-
-if (resendWhatsAppBtn) {
-
-    resendWhatsAppBtn.addEventListener("click", () => {
-
-        if (!lastGateWhatsAppUrl) {
-
-            alert("Please submit your enquiry first.");
-
-            return;
-
-        }
-
-
-        // Open WhatsApp again
-        const whatsappTab = window.open(
-            lastGateWhatsAppUrl,
-            "_blank"
-        );
-
-
-        if (whatsappTab) {
-
-            whatsappTab.opener = null;
-
-        } else {
-
-            window.location.href = lastGateWhatsAppUrl;
-
-        }
-
-    });
-
-}
-
-
-/* =========================================================
-   20. UNLOCK AND OPEN SELECTED SYLLABUS
-========================================================= */
-
-if (unlockSyllabusBtn) {
-
-    unlockSyllabusBtn.addEventListener("click", () => {
-
-        // Check student confirmation
-        if (
-            !sentConfirmation ||
-            !sentConfirmation.checked
-        ) {
-
-            alert(
-                "Please confirm that you have sent the WhatsApp enquiry."
-            );
-
-            return;
-
-        }
-
-
-        // Validate syllabus filename
-        if (!isSafeSyllabusPath(pendingSyllabus)) {
-
-            alert("Invalid syllabus file.");
-
-            return;
-
-        }
-
-
-        // Open selected course syllabus
-        const syllabusTab = window.open(
-            pendingSyllabus,
-            "_blank"
-        );
-
-
-        if (syllabusTab) {
-
-            syllabusTab.opener = null;
-
-        } else {
-
-            // Popup blocked fallback
-            window.location.href = pendingSyllabus;
-
-            return;
-
-        }
-
-
-        // Close enquiry modal
-        if (gateModal) {
-
-            gateModal.hide();
-
-        }
-
-    });
-
-}
-
-
-/* =========================================================
-   21. RESET SYLLABUS MODAL WHEN CLOSED
-========================================================= */
-
-if (gateModalElement) {
-
-    gateModalElement.addEventListener(
-        "hidden.bs.modal",
-        () => {
-
-            // Clear selected course
-            pendingCourse = "";
-
-            pendingSyllabus = "";
-
-            lastGateWhatsAppUrl = "";
-
-
-            // Reset enquiry form
-            if (gateEnquiryForm) {
-
-                gateEnquiryForm.reset();
-
-                gateEnquiryForm.classList.remove(
-                    "was-validated"
-                );
-
-            }
-
-
-            // Reset checkbox
-            if (sentConfirmation) {
-
-                sentConfirmation.checked = false;
-
-            }
-
-
-            // Disable syllabus button
-            if (unlockSyllabusBtn) {
-
-                unlockSyllabusBtn.disabled = true;
-
-            }
-
-
-            // Restore enquiry panel
-            if (gateFormPanel) {
-
-                gateFormPanel.classList.remove("d-none");
-
-            }
-
-
-            // Hide confirmation panel
-            if (gateConfirmPanel) {
-
-                gateConfirmPanel.classList.add("d-none");
-
-            }
-
-        }
-    );
-
-}
-
-
-/* =========================================================
-   22. SCHOOL COURSE ENQUIRY BUTTONS
-========================================================= */
-
-document.querySelectorAll(".school-enquiry").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        const course =
-            button.dataset.course || "School Coding";
-
-
-        const message =
-
-`Hello KRIYASH TECHNOLOGIES,
-
-I am interested in ${course}.
-
-Please share:
-
-1. Course syllabus
-2. Course fees
-3. Batch details
-4. Admission process
-
-Thank you.`;
-
-
-        // Open WhatsApp
-        openWhatsApp(message);
-
-    });
-
-});
-
-
-/* =========================================================
-   23. FOOTER DYNAMIC COPYRIGHT YEAR
-========================================================= */
-
-const currentYear = document.getElementById("currentYear");
-
-if (currentYear) {
-
-    currentYear.textContent = new Date().getFullYear();
-
-}
-
-
-/* =========================================================
-   24. WEBSITE INITIALIZATION
-========================================================= */
-
-console.log(
-    "%cKRIYASH TECHNOLOGIES",
-    "color:#d4af37;font-size:22px;font-weight:bold;"
-);
-
-console.log("Learn • Code • Build");
-
-console.log("Website JavaScript initialized successfully.");
-
-
-/* =========================================================
-   END OF KRIYASH TECHNOLOGIES JAVASCRIPT
-========================================================= */
-
-  
-// SCHOOL COURSE CARD INTERACTION
-
-document.querySelectorAll(".school-card").forEach(card => {
-
-  card.addEventListener("click", function(event) {
-
-    // Avoid duplicate clicks from nested elements
-    document.querySelectorAll(".school-card").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    this.classList.add("active");
-
-    const course = this.dataset.course;
-
-    // Friendly student message
-    const message = document.createElement("div");
-
-    message.innerHTML = `
-      <div style="
-        position:fixed;
-        bottom:25px;
-        left:50%;
-        transform:translateX(-50%);
-        background:#071426;
-        color:#f5c76a;
-        padding:16px 25px;
-        border-radius:16px;
-        z-index:9999;
-        text-align:center;
-        box-shadow:0 10px 30px rgba(0,0,0,.25);
-        min-width:250px;
-      ">
-        <div style="font-size:25px;">😊 🎉</div>
-        <strong>Great Choice!</strong>
-        <div style="font-size:13px;margin-top:5px;">
-          Let's start your coding journey!
-        </div>
-      </div>
-    `;
-
-    document.body.appendChild(message);
-
-    setTimeout(() => message.remove(), 2200);
-
-    // WhatsApp enquiry after friendly message
-    setTimeout(() => {
-
-      const phone = "917350059415";
-
-      const text = encodeURIComponent(
-        "Hello KRIYASH TECHNOLOGIES! 😊\n" +
-        "I am interested in " + course +
-        ". Please share course details."
-      );
-
-      window.open(
-        "https://wa.me/" + phone + "?text=" + text,
-        "_blank"
-      );
-
-    }, 2300);
-
-  });
-
-});
-
-
-  
-/* =========================================
-   KRIYASH TECHNOLOGIES - COURSE SCRIPT
-========================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const courseItems = document.querySelectorAll(".course-item");
-    const enquiryButtons = document.querySelectorAll(".syllabus-btn");
-
-    // Create Toast Message
-    const toast = document.createElement("div");
-    toast.className = "course-toast";
-    toast.setAttribute("role", "status");
-    toast.setAttribute("aria-live", "polite");
-    document.body.appendChild(toast);
-
-    let toastTimer;
-
-    function showMessage(message) {
-        toast.textContent = message;
-        toast.classList.add("show");
-
-        clearTimeout(toastTimer);
-
-        toastTimer = setTimeout(function () {
-            toast.classList.remove("show");
-        }, 3000);
+        if (gateFormPanel) gateFormPanel.classList.add("d-none");
+        if (gateConfirmPanel) gateConfirmPanel.classList.remove("d-none");
+        if (sentConfirmation) sentConfirmation.checked = false;
+        if (unlockSyllabusBtn) unlockSyllabusBtn.disabled = true;
+      });
     }
 
-    // Course Filter
-    filterButtons.forEach(function (button) {
+    if (sentConfirmation && unlockSyllabusBtn) {
+      sentConfirmation.addEventListener("change", () => {
+        unlockSyllabusBtn.disabled = !sentConfirmation.checked;
+      });
+    }
 
-        button.addEventListener("click", function () {
+    if (resendWhatsAppBtn) {
+      resendWhatsAppBtn.addEventListener("click", () => {
+        if (!lastGateWhatsAppUrl) return;
+        const whatsappTab = window.open(lastGateWhatsAppUrl, "_blank");
+        if (whatsappTab) {
+          whatsappTab.opener = null;
+        } else {
+          window.location.href = lastGateWhatsAppUrl;
+        }
+      });
+    }
 
-            const selectedFilter = button.dataset.filter;
+    if (unlockSyllabusBtn) {
+      unlockSyllabusBtn.addEventListener("click", () => {
+        if (!sentConfirmation || !sentConfirmation.checked) return;
+        if (!isSafeSyllabusPath(pendingSyllabus)) return;
 
-            filterButtons.forEach(function (btn) {
-                btn.classList.remove("active");
-                btn.setAttribute("aria-pressed", "false");
-            });
+        const syllabusTab = window.open(pendingSyllabus, "_blank");
+        if (syllabusTab) {
+          syllabusTab.opener = null;
+        } else {
+          window.location.href = pendingSyllabus;
+          return;
+        }
 
-            button.classList.add("active");
-            button.setAttribute("aria-pressed", "true");
+        if (gateModal) gateModal.hide();
+      });
+    }
 
-            courseItems.forEach(function (item) {
+    if (gateModalElement) {
+      gateModalElement.addEventListener("hidden.bs.modal", () => {
+        pendingCourse = "";
+        pendingSyllabus = "";
+        lastGateWhatsAppUrl = "";
+        if (gateEnquiryForm) {
+          gateEnquiryForm.reset();
+          gateEnquiryForm.classList.remove("was-validated");
+        }
+        if (sentConfirmation) sentConfirmation.checked = false;
+        if (unlockSyllabusBtn) unlockSyllabusBtn.disabled = true;
+        if (gateFormPanel) gateFormPanel.classList.remove("d-none");
+        if (gateConfirmPanel) gateConfirmPanel.classList.add("d-none");
+      });
+    }
 
-                const category = item.dataset.category;
+    /* 10. SCHOOL COURSE CARD INTERACTION */
+    document.querySelectorAll(".school-card").forEach(card => {
+      card.addEventListener("click", function () {
+        document.querySelectorAll(".school-card").forEach(item => item.classList.remove("active"));
+        this.classList.add("active");
 
-                const show =
-                    selectedFilter === "all" ||
-                    category === selectedFilter;
+        const course = this.dataset.course || "School Coding";
 
-                item.classList.toggle("filter-hidden", !show);
+        const toastWrap = document.createElement("div");
+        toastWrap.innerHTML = `
+          <div style="
+            position:fixed;
+            bottom:25px;
+            left:50%;
+            transform:translateX(-50%);
+            background:#071426;
+            color:#f5c76a;
+            padding:16px 25px;
+            border-radius:16px;
+            border:1px solid #f5c76a;
+            z-index:9999;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,.25);
+            min-width:250px;
+          ">
+            <div style="font-size:25px;">😊 🎉</div>
+            <strong>Great Choice!</strong>
+            <div style="font-size:13px;margin-top:5px;">
+              Let's start your coding journey!
+            </div>
+          </div>
+        `;
+        document.body.appendChild(toastWrap);
+        setTimeout(() => toastWrap.remove(), 2200);
 
-            });
-
-        });
-
+        setTimeout(() => {
+          const text = encodeURIComponent(
+            "Hello KRIYASH TECHNOLOGIES! 😊\n" +
+            "I am interested in " + course +
+            ". Please share course details."
+          );
+          window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
+        }, 2300);
+      });
     });
 
-    
+    /* 11. FOOTER DYNAMIC COPYRIGHT YEAR */
+    const currentYear = document.getElementById("currentYear");
+    if (currentYear) currentYear.textContent = new Date().getFullYear();
 
-</script>
+    console.log("%cKRIYASH TECHNOLOGIES", "color:#d4af37;font-size:22px;font-weight:bold;");
+    console.log("Learn • Code • Build — Website initialized successfully.");
+  </script>
 </body>
 </html>
