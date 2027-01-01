@@ -1639,6 +1639,184 @@ footer {
     transform: none;
   }
 }
+
+
+  
+/* SCHOOL CODING - MODERN CARDS */
+
+.school-section {
+  padding: 75px 0;
+}
+
+.school-card {
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(245,199,106,0.20);
+  border-radius: 22px;
+  padding: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .35s ease,
+              box-shadow .35s ease,
+              border-color .35s ease;
+  animation: schoolFloat 4s ease-in-out infinite;
+}
+
+.school-card:nth-child(even) {
+  animation-delay: 1s;
+}
+
+.school-card:hover {
+  transform: translateY(-10px) scale(1.015);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+  border-color: #f5c76a;
+}
+
+.school-card.active {
+  border: 2px solid #f5c76a;
+  box-shadow: 0 0 25px rgba(245,199,106,.30);
+}
+
+.school-img {
+  height: 155px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 17px;
+}
+
+.school-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.school-card:hover .school-img img {
+  transform: scale(1.10);
+}
+
+.grade-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #f5c76a;
+  color: #071426;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 30px;
+}
+
+.school-content {
+  padding: 15px 10px 10px;
+}
+
+.grade-label {
+  color: #c08b32;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.school-content h3 {
+  color: #071426;
+  font-size: 19px;
+  font-weight: 800;
+  margin: 7px 0;
+}
+
+.school-content p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+  margin-bottom: 12px;
+}
+
+.school-content ul {
+  padding-left: 18px;
+  margin-bottom: 16px;
+}
+
+.school-content li {
+  color: #334155;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.school-btn {
+  width: 100%;
+  padding: 10px;
+  background: #071426;
+  color: #f5c76a;
+  border: none;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all .3s ease;
+}
+
+.school-btn:hover {
+  background: #f5c76a;
+  color: #071426;
+  transform: translateY(-2px);
+}
+
+.school-btn i {
+  margin-left: 5px;
+  transition: transform .3s ease;
+}
+
+.school-btn:hover i {
+  transform: translateX(5px);
+}
+
+@keyframes schoolFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media(max-width:576px) {
+  .school-section {
+    padding: 45px 0;
+  }
+
+  .school-img {
+    height: 125px;
+  }
+
+  .school-content {
+    padding: 12px 7px 7px;
+  }
+
+  .school-content h3 {
+    font-size: 16px;
+  }
+
+  .school-content p {
+    font-size: 12px;
+    min-height: 55px;
+  }
+
+  .school-content li {
+    font-size: 11px;
+  }
+
+  .school-btn {
+    font-size: 12px;
+    padding: 9px 5px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .school-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+  
   </style>
    <!-- NAVIGATION -->
   <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
@@ -1672,7 +1850,7 @@ footer {
         </li>
 
         <li class="nav-item">
-            <a class="nav-link" href="#school">
+            <a class="nav-link" href="#school-courses">
                 <i class="bi bi-mortarboard-fill nav-icon"></i> School Courses
             </a>
         </li>
@@ -2213,45 +2391,122 @@ footer {
 </div>
 
 
-    <!-- SCHOOL CODING -->
-    <section class="school-section" id="school-courses">
-      <div class="container">
-        <div class="text-center mb-5 reveal"><span class="section-kicker">Coding for Young Minds</span>
-          <h2 class="section-title mt-3">School <span class="gradient-text">Coding Courses</span></h2>
-          <p class="section-description mx-auto">Start your coding journey early! Learn technology, develop logical thinking and build your own creative projects.</p>
-        </div>
-        <div class="row g-4">
-          <div class="col-lg-3 col-md-6 reveal"><article class="card grade-card">
-            <div class="grade-image-wrapper"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700" class="grade-image" alt="School students learning" loading="lazy"><span class="grade-badge">Beginner</span></div>
-            <div class="card-body p-4"><span class="grade-label">CLASS 07</span><h3 class="grade-title h5">7th Standard</h3><p class="grade-description">Develop computer knowledge and logical thinking through fun coding activities.</p>
-              <ul class="grade-features"><li>Computer Fundamentals</li><li>Introduction to Coding</li><li>Scratch Programming</li><li>Logic Building</li></ul>
-              <button class="btn grade-btn school-enquiry" type="button" data-course="7th Standard Coding">Enquire Now <i class="bi bi-arrow-right"></i></button>
-            </div>
-          </article></div>
-          <div class="col-lg-3 col-md-6 reveal"><article class="card grade-card">
-            <div class="grade-image-wrapper"><img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?w=700" class="grade-image" alt="Student learning with books" loading="lazy"><span class="grade-badge">Creative</span></div>
-            <div class="card-body p-4"><span class="grade-label">CLASS 08</span><h3 class="grade-title h5">8th Standard</h3><p class="grade-description">Explore creative coding and develop problem-solving skills through projects.</p>
-              <ul class="grade-features"><li>Advanced Scratch Coding</li><li>Animations & Games</li><li>Programming Logic</li><li>Mini Projects</li></ul>
-              <button class="btn grade-btn school-enquiry" type="button" data-course="8th Standard Coding">Enquire Now <i class="bi bi-arrow-right"></i></button>
-            </div>
-          </article></div>
-          <div class="col-lg-3 col-md-6 reveal"><article class="card grade-card">
-            <div class="grade-image-wrapper"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700" class="grade-image" alt="Student using computer" loading="lazy"><span class="grade-badge">Intermediate</span></div>
-            <div class="card-body p-4"><span class="grade-label">CLASS 09</span><h3 class="grade-title h5">9th Standard</h3><p class="grade-description">Learn real programming using Python and develop strong coding fundamentals.</p>
-              <ul class="grade-features"><li>Python Fundamentals</li><li>Variables & Operators</li><li>Loops & Conditions</li><li>Practical Programs</li></ul>
-              <button class="btn grade-btn school-enquiry" type="button" data-course="9th Standard Python Coding">Enquire Now <i class="bi bi-arrow-right"></i></button>
-            </div>
-          </article></div>
-          <div class="col-lg-3 col-md-6 reveal"><article class="card grade-card">
-            <div class="grade-image-wrapper"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700" class="grade-image" alt="Web development on laptop" loading="lazy"><span class="grade-badge">Advanced</span></div>
-            <div class="card-body p-4"><span class="grade-label">CLASS 10</span><h3 class="grade-title h5">10th Standard</h3><p class="grade-description">Take your coding skills further by creating responsive websites and projects.</p>
-              <ul class="grade-features"><li>HTML & CSS</li><li>JavaScript Basics</li><li>Web Development</li><li>Website Projects</li></ul>
-              <button class="btn grade-btn school-enquiry" type="button" data-course="10th Standard Web Development">Enquire Now <i class="bi bi-arrow-right"></i></button>
-            </div>
-          </article></div>
-        </div>
+   
+<!-- SCHOOL CODING SECTION -->
+<section class="school-section py-5" id="school-courses">
+  <div class="container">
+
+    <div class="text-center mb-5 reveal">
+      <span class="section-kicker">Coding for Young Minds</span>
+      <h2 class="section-title mt-3">
+        School <span class="gradient-text">Coding Courses</span>
+      </h2>
+      <p class="section-description mx-auto">
+        Learn coding, improve logical thinking and create exciting projects!
+      </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- CLASS 7 -->
+      <div class="col-xl-3 col-md-6 col-sm-6">
+        <article class="school-card" data-course="7th Standard Coding">
+          <div class="school-img">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700"
+                 alt="School students learning" loading="lazy">
+            <span class="grade-badge">Beginner</span>
+          </div>
+          <div class="school-content">
+            <span class="grade-label">CLASS 07</span>
+            <h3>7th Standard</h3>
+            <p>Explore computers and start your first coding journey.</p>
+            <ul>
+              <li>Computer Fundamentals</li>
+              <li>Scratch Programming</li>
+              <li>Logic Building</li>
+            </ul>
+            <button class="school-btn" type="button">
+              Enquire Now <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+        </article>
       </div>
-    </section>
+
+      <!-- CLASS 8 -->
+      <div class="col-xl-3 col-md-6 col-sm-6">
+        <article class="school-card" data-course="8th Standard Coding">
+          <div class="school-img">
+            <img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?w=700"
+                 alt="Student learning with books" loading="lazy">
+            <span class="grade-badge">Creative</span>
+          </div>
+          <div class="school-content">
+            <span class="grade-label">CLASS 08</span>
+            <h3>8th Standard</h3>
+            <p>Build creativity through coding, animations and games.</p>
+            <ul>
+              <li>Advanced Scratch</li>
+              <li>Animations & Games</li>
+              <li>Mini Projects</li>
+            </ul>
+            <button class="school-btn" type="button">
+              Enquire Now <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- CLASS 9 -->
+      <div class="col-xl-3 col-md-6 col-sm-6">
+        <article class="school-card" data-course="9th Standard Python Coding">
+          <div class="school-img">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+                 alt="Student using computer" loading="lazy">
+            <span class="grade-badge">Intermediate</span>
+          </div>
+          <div class="school-content">
+            <span class="grade-label">CLASS 09</span>
+            <h3>9th Standard</h3>
+            <p>Discover Python programming and develop coding skills.</p>
+            <ul>
+              <li>Python Fundamentals</li>
+              <li>Loops & Conditions</li>
+              <li>Practical Programs</li>
+            </ul>
+            <button class="school-btn" type="button">
+              Enquire Now <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- CLASS 10 -->
+      <div class="col-xl-3 col-md-6 col-sm-6">
+        <article class="school-card" data-course="10th Standard Web Development">
+          <div class="school-img">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
+                 alt="Web development on laptop" loading="lazy">
+            <span class="grade-badge">Advanced</span>
+          </div>
+          <div class="school-content">
+            <span class="grade-label">CLASS 10</span>
+            <h3>10th Standard</h3>
+            <p>Create your own websites and learn web development.</p>
+            <ul>
+              <li>HTML & CSS</li>
+              <li>JavaScript Basics</li>
+              <li>Website Projects</li>
+            </ul>
+            <button class="school-btn" type="button">
+              Enquire Now <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
 
     <!-- SERVICES -->
     <section class="about-section" id="services">
@@ -3707,6 +3962,75 @@ console.log("Website JavaScript initialized successfully.");
 /* =========================================================
    END OF KRIYASH TECHNOLOGIES JAVASCRIPT
 ========================================================= */
+
+  
+// SCHOOL COURSE CARD INTERACTION
+
+document.querySelectorAll(".school-card").forEach(card => {
+
+  card.addEventListener("click", function(event) {
+
+    // Avoid duplicate clicks from nested elements
+    document.querySelectorAll(".school-card").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    this.classList.add("active");
+
+    const course = this.dataset.course;
+
+    // Friendly student message
+    const message = document.createElement("div");
+
+    message.innerHTML = `
+      <div style="
+        position:fixed;
+        bottom:25px;
+        left:50%;
+        transform:translateX(-50%);
+        background:#071426;
+        color:#f5c76a;
+        padding:16px 25px;
+        border-radius:16px;
+        z-index:9999;
+        text-align:center;
+        box-shadow:0 10px 30px rgba(0,0,0,.25);
+        min-width:250px;
+      ">
+        <div style="font-size:25px;">😊 🎉</div>
+        <strong>Great Choice!</strong>
+        <div style="font-size:13px;margin-top:5px;">
+          Let's start your coding journey!
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(message);
+
+    setTimeout(() => message.remove(), 2200);
+
+    // WhatsApp enquiry after friendly message
+    setTimeout(() => {
+
+      const phone = "917350059415";
+
+      const text = encodeURIComponent(
+        "Hello KRIYASH TECHNOLOGIES! 😊\n" +
+        "I am interested in " + course +
+        ". Please share course details."
+      );
+
+      window.open(
+        "https://wa.me/" + phone + "?text=" + text,
+        "_blank"
+      );
+
+    }, 2300);
+
+  });
+
+});
+
 
 </script>
 </body>
