@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- KRIYASH TECHNOLOGIES | Single-page responsive website -->
+  <!-- KRIYASH TECHNOLOGIES | Single-page responsive website (2027 Edition) -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="KRIYASH Technologies offers practical IT training, programming courses, school coding classes and software development services. Learn, Code and Build your future.">
-  <meta name="keywords" content="KRIYASH Technologies, IT Training, Java Course, Python Course, C Programming, Web Development, Online Coding Classes">
+  <meta name="description" content="KRIYASH Technologies offers Live Online IT training with 100% personal attention, programming courses, school coding classes and custom web development services. Learn, Code and Build your future.">
+  <meta name="keywords" content="KRIYASH Technologies, Live Online IT Training, Java Course, Python Course, C Programming, Web Development, Online Coding Classes, 2027">
   <meta name="author" content="KRIYASH Technologies">
   <meta name="theme-color" content="#071426">
-  <title>KRIYASH TECHNOLOGIES | Learn • Code • Build</title>
+  <meta property="og:title" content="KRIYASH TECHNOLOGIES | IT Training, Coding Classes & Web Development (2027)">
+  <meta property="og:description" content="Live Online IT training with small batches and 100% personal attention. Learn C, Java, Python, Web Development and School Coding with Yashwant Ghole.">
+  <meta property="og:type" content="website">
+  <title>KRIYASH TECHNOLOGIES | IT Training, Coding Classes &amp; Web Development (2027)</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,53 +29,69 @@
 
   <style>
     /* =========================================================
-       KRIYASH TECHNOLOGIES
-       CLEAN & RESPONSIVE MASTER CSS
-       Bootstrap 5.3.3 | Navy Blue + Gold Theme
+       KRIYASH TECHNOLOGIES — EXECUTIVE DESIGN SYSTEM (2027)
+       Bootstrap 5.3.3 | Navy Blue #071426 • Gold #f5c76a • Cyan #38bdf8
        ========================================================= */
 
-    /* 1. ROOT VARIABLES */
+    /* 1. DESIGN TOKENS */
     :root {
       --navy: #071426;
-      --navy2: #091a30;
-      --panel: #102541;
-      --panel2: #142e50;
+      --navy2: #0a1b33;
+      --panel: #0f233f;
+      --panel2: #142c4d;
 
       --blue: #3b82f6;
       --cyan: #38bdf8;
       --gold: #f5c76a;
+      --gold-soft: rgba(245, 199, 106, 0.12);
+      --gold-border: rgba(245, 199, 106, 0.35);
 
       --white: #f8fafc;
-      --muted: #a9b8ca;
-      --border: rgba(255,255,255,.11);
+      --text-body: #cbd5e1;
+      --muted: #9eb0c6;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(245, 199, 106, 0.45);
+      --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
-      --shadow: 0 18px 50px rgba(0,0,0,.25);
-      --radius: 18px;
+      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.18);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.36);
 
-      --section-space: 72px;
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+
+      --section-space: 88px;
     }
 
-    /* 2. GLOBAL */
-    * {
+    /* 2. BASE & TYPOGRAPHY */
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 85px;
+      scroll-padding-top: 82px;
     }
 
     body {
       margin: 0;
       background: var(--navy);
       color: var(--white);
-      font-family: "DM Sans", sans-serif;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     h1, h2, h3, h4, h5, h6,
     .navbar-brand {
       font-family: "Outfit", sans-serif;
+      letter-spacing: -0.025em;
     }
 
     a {
@@ -96,170 +115,243 @@
       color: var(--muted) !important;
     }
 
-    .section-kicker {
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: .76rem;
-      font-weight: 700;
-    }
-
-    .section-title {
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-      font-weight: 800;
-      line-height: 1.15;
-      margin: 10px 0 14px;
-    }
-
-    .section-description {
-      max-width: 680px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
     .gradient-text {
-      background: linear-gradient(90deg, #fff, var(--cyan), var(--gold));
+      background: linear-gradient(95deg, #ffffff 0%, var(--cyan) 52%, var(--gold) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
+    /* Eyebrow / Kicker Badge */
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 199, 106, 0.22);
+      background: rgba(245, 199, 106, 0.06);
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 14px 0 14px;
+      color: #ffffff;
+    }
+
+    .section-description,
+    .section-subtitle {
+      max-width: 64ch;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.98rem;
+    }
+
+    .section-subtitle {
+      margin: 0 auto;
+    }
+
     /* 3. BUTTONS */
     .btn-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       background: linear-gradient(135deg, var(--blue), #2563eb);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 999px;
-      padding: 11px 21px;
-      font-weight: 700;
-      box-shadow: 0 10px 28px rgba(37,99,235,.25);
-      transition: .3s ease;
+      padding: 12px 24px;
+      font-family: "Outfit", sans-serif;
+      font-size: 0.93rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.24), var(--surface-highlight);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
 
     .btn-brand:hover {
-      color: #fff;
-      transform: translateY(-3px);
-      box-shadow: 0 15px 34px rgba(37,99,235,.38);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.34);
     }
 
     .btn-outline-brand {
-      color: #fff;
-      border: 1px solid rgba(255,255,255,.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.03);
       border-radius: 999px;
-      padding: 10px 20px;
-      font-weight: 700;
-      transition: .3s ease;
+      padding: 11px 23px;
+      font-family: "Outfit", sans-serif;
+      font-size: 0.93rem;
+      font-weight: 600;
+      transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
     }
 
     .btn-outline-brand:hover {
       color: var(--gold);
-      border-color: var(--gold);
-      background: rgba(245,199,106,.08);
+      border-color: var(--gold-border);
+      background: rgba(245, 199, 106, 0.07);
       transform: translateY(-2px);
     }
 
     .btn-gold {
-      background: var(--gold);
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #f7d07d, #e7b34c);
       color: var(--navy);
-      border: 1px solid var(--gold);
-      border-radius: 9px;
+      border: 1px solid rgba(245, 199, 106, 0.9);
+      border-radius: 10px;
+      font-family: "Outfit", sans-serif;
       font-weight: 700;
-      transition: .3s ease;
+      box-shadow: 0 6px 18px rgba(245, 199, 106, 0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
     }
 
     .btn-gold:hover {
-      background: #fff;
       color: var(--navy);
-      border-color: #fff;
       transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(245,199,106,.25);
+      filter: brightness(1.04);
+      box-shadow: 0 10px 24px rgba(245, 199, 106, 0.28);
+    }
+
+    .btn-gold:hover::after {
+      transform: translateX(120%);
     }
 
     /* 4. NAVBAR */
     .navbar {
-      background: rgba(7,20,38,.94);
-      backdrop-filter: blur(16px);
+      background: rgba(7, 20, 38, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
-      transition: .3s ease;
+      padding: 12px 0;
+      transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
     }
 
     .navbar.scrolled {
-      box-shadow: 0 10px 35px rgba(0,0,0,.25);
+      background: rgba(7, 20, 38, 0.95);
+      padding: 9px 0;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
     }
 
     .navbar-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      color: #fff !important;
+      gap: 11px;
+      color: #ffffff !important;
       font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.1;
     }
 
     .brand-logo,
     .brand-fallback {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      flex-shrink: 0;
     }
 
     .brand-logo {
       object-fit: contain;
-      background: rgba(255,255,255,.06);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 3px;
     }
 
     .brand-fallback {
       display: none;
       place-items: center;
-      background: linear-gradient(135deg,var(--blue),var(--gold));
+      background: linear-gradient(135deg, var(--blue), var(--gold));
       color: var(--navy);
       font-weight: 900;
     }
 
     .navbar-nav .nav-link {
       position: relative;
-      color: #c7d3e2;
-      font-size: .88rem;
+      color: #cbd5e1;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 10px 12px;
+      padding: 8px 11px;
       border-radius: 8px;
-      transition: .3s ease;
+      transition: color 0.25s ease, background 0.25s ease;
     }
 
     .navbar-nav .nav-icon {
       margin-right: 5px;
       color: var(--gold);
-      transition: .3s ease;
+      font-size: 0.84rem;
+      opacity: 0.9;
     }
 
     .navbar-nav .nav-link:hover,
     .navbar-nav .nav-link.active {
       color: var(--gold);
-      background: rgba(245,199,106,.08);
+      background: rgba(245, 199, 106, 0.07);
     }
 
-    .navbar-nav .nav-link:after {
+    .navbar-nav .nav-link::after {
       content: "";
       position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 3px;
+      left: 11px;
+      right: 11px;
+      bottom: 2px;
       height: 2px;
+      border-radius: 999px;
       background: var(--gold);
       transform: scaleX(0);
-      transition: .3s;
+      transform-origin: center;
+      transition: transform 0.25s ease;
     }
 
-    .navbar-nav .nav-link:hover:after,
-    .navbar-nav .nav-link.active:after {
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after {
       transform: scaleX(1);
     }
 
     .navbar-toggler {
-      border-color: var(--border);
+      border-color: rgba(255, 255, 255, 0.16);
+      padding: 6px 10px;
     }
 
     .navbar-toggler:focus {
-      box-shadow: 0 0 0 .2rem rgba(56,189,248,.2);
+      box-shadow: 0 0 0 0.2rem rgba(245, 199, 106, 0.2);
     }
 
     .navbar-toggler-icon {
@@ -268,58 +360,92 @@
 
     /* 5. HERO SECTION */
     .hero {
-      min-height: 92vh;
-      padding: 130px 0 65px;
+      min-height: 88vh;
+      padding: 138px 0 82px;
       display: flex;
       align-items: center;
       overflow: hidden;
       background:
-        radial-gradient(circle at 80% 25%,rgba(59,130,246,.2),transparent 32%),
-        radial-gradient(circle at 12% 80%,rgba(56,189,248,.1),transparent 30%),
-        linear-gradient(135deg,#071426,#0a1c34 60%,#08172a);
+        radial-gradient(circle at 82% 24%, rgba(59, 130, 246, 0.16), transparent 36%),
+        radial-gradient(circle at 12% 82%, rgba(56, 189, 248, 0.09), transparent 32%),
+        linear-gradient(160deg, #071426 0%, #0a1c34 55%, #071426 100%);
     }
 
-    .hero:before {
+    .hero::before {
       content: "";
       position: absolute;
-      width: 500px;
-      height: 500px;
-      right: -170px;
-      top: 100px;
-      border: 1px solid rgba(56,189,248,.13);
+      width: 520px;
+      height: 520px;
+      right: -180px;
+      top: 90px;
+      border: 1px solid rgba(56, 189, 248, 0.11);
       border-radius: 50%;
       box-shadow:
-        0 0 0 45px rgba(56,189,248,.025),
-        0 0 0 90px rgba(56,189,248,.02);
+        0 0 0 48px rgba(56, 189, 248, 0.02),
+        0 0 0 96px rgba(56, 189, 248, 0.015);
       pointer-events: none;
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border: 1px solid rgba(245,199,106,.28);
+      gap: 9px;
+      padding: 7px 15px;
+      border: 1px solid rgba(245, 199, 106, 0.28);
       border-radius: 999px;
       color: var(--gold);
-      background: rgba(245,199,106,.07);
-      font-size: .82rem;
+      background: rgba(245, 199, 106, 0.07);
+      font-size: 0.78rem;
       font-weight: 700;
+      letter-spacing: 0.02em;
     }
 
     .hero h1 {
-      font-size: clamp(2.5rem,5.5vw,4.8rem);
-      line-height: 1.04;
+      font-size: clamp(2.65rem, 5.4vw, 4.7rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
       font-weight: 800;
-      margin: 20px 0;
-      letter-spacing: -1.3px;
+      margin: 20px 0 18px;
     }
 
     .hero-copy {
-      max-width: 620px;
-      color: #b8c7d9;
-      font-size: 1rem;
-      line-height: 1.8;
+      max-width: 58ch;
+      color: var(--text-body);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat {
+      position: relative;
+      padding-right: 24px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-stat:last-child {
+      padding-right: 0;
+      border-right: none;
+    }
+
+    .hero-stat strong {
+      display: block;
+      color: #ffffff;
+      font: 700 1.25rem "Outfit", sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-stat span {
+      color: var(--muted);
+      font-size: 0.8rem;
     }
 
     .hero-visual {
@@ -330,105 +456,113 @@
     }
 
     .hero-orbit {
-      width: min(350px,80vw);
+      width: min(344px, 80vw);
       aspect-ratio: 1;
-      border: 1px solid rgba(56,189,248,.25);
+      border: 1px solid rgba(56, 189, 248, 0.22);
       border-radius: 50%;
       display: grid;
       place-items: center;
-      box-shadow: 0 0 70px rgba(59,130,246,.12);
+      box-shadow: 0 0 60px rgba(59, 130, 246, 0.09);
       animation: float 6s ease-in-out infinite;
     }
 
     .hero-core {
       width: 68%;
       aspect-ratio: 1;
-      border-radius: 32%;
+      border-radius: 30%;
       display: grid;
       place-items: center;
       text-align: center;
-      background: linear-gradient(145deg,rgba(59,130,246,.28),rgba(20,46,80,.9));
-      border: 1px solid rgba(255,255,255,.18);
-      box-shadow: 18px 22px 50px rgba(0,0,0,.35);
-      transform: rotate(-7deg);
+      background: linear-gradient(155deg, rgba(20, 44, 77, 0.96), rgba(9, 24, 46, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-lg), var(--surface-highlight);
+      transform: rotate(-6deg);
     }
 
     .hero-core-inner {
-      transform: rotate(7deg);
+      transform: rotate(6deg);
+      padding: 0 12px;
     }
 
     .hero-core i {
-      font-size: 4rem;
+      font-size: 3.4rem;
       color: var(--gold);
     }
 
     .hero-core strong {
       display: block;
-      font-size: 1.2rem;
-      margin-top: 10px;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.12rem;
+      margin-top: 8px;
+      color: #ffffff;
     }
 
     .floating-chip {
       position: absolute;
-      padding: 10px 14px;
-      border-radius: 13px;
-      background: rgba(16,37,65,.95);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(15, 35, 63, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: var(--shadow-sm), var(--surface-highlight);
       color: #e8f1fb;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 600;
       animation: float 5s ease-in-out infinite;
     }
 
     .chip-one { top: 12%; left: 0; }
-    .chip-two { right: -2%; top: 34%; animation-delay: 1s; }
-    .chip-three { left: 5%; bottom: 10%; animation-delay: 2s; }
+    .chip-two { right: 0; top: 34%; animation-delay: 1s; }
+    .chip-three { left: 4%; bottom: 10%; animation-delay: 2s; }
 
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 25px;
-      margin-top: 28px;
+    /* 6. 2027 ADMISSIONS ANNOUNCEMENT BANNER */
+    .admission-banner {
+      padding: 18px 0;
+      background: linear-gradient(90deg, rgba(15, 35, 63, 0.98), rgba(20, 44, 77, 0.96), rgba(15, 35, 63, 0.98));
+      border-top: 1px solid rgba(245, 199, 106, 0.28);
+      border-bottom: 1px solid rgba(245, 199, 106, 0.28);
     }
 
-    .hero-stat strong {
-      display: block;
-      color: #fff;
-      font: 800 1.4rem "Outfit";
+    .admission-banner-text {
+      color: #f1f5f9;
+      font-family: "Outfit", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
-    .hero-stat span {
-      color: var(--muted);
-      font-size: .82rem;
+    /* 7. ABOUT SECTION & 3D VISUAL */
+    .about-section,
+    .contact-section,
+    .section-alt {
+      background-color: var(--navy2);
     }
 
-    /* 6. ABOUT SECTION */
     .about-section {
-      position: relative;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 10% 50%,rgba(30,100,220,.10),transparent 45%),
-        radial-gradient(ellipse at 90% 10%,rgba(245,185,65,.07),transparent 35%),
-        linear-gradient(135deg,#071426,#0b1e38,#071426);
+        radial-gradient(ellipse at 12% 50%, rgba(30, 100, 220, 0.08), transparent 45%),
+        radial-gradient(ellipse at 88% 12%, rgba(245, 185, 65, 0.05), transparent 35%),
+        linear-gradient(160deg, #071426, #0a1d36, #071426);
     }
 
-    .about-section:before {
+    .about-section::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: .10;
+      opacity: 0.06;
       background-image:
-        linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
-      background-size: 55px 55px;
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 56px 56px;
     }
 
     .about-visual {
       position: relative;
       width: 100%;
-      max-width: 450px;
-      min-height: 400px;
+      max-width: 440px;
+      min-height: 390px;
       margin: auto;
       display: flex;
       align-items: center;
@@ -439,10 +573,10 @@
 
     .about-glow {
       position: absolute;
-      width: 270px;
-      height: 270px;
+      width: 260px;
+      height: 260px;
       border-radius: 50%;
-      background: rgba(30,110,255,.22);
+      background: rgba(30, 110, 255, 0.16);
       filter: blur(70px);
       animation: aboutGlow 5s ease-in-out infinite alternate;
       z-index: -2;
@@ -450,75 +584,119 @@
 
     .about-orbit {
       position: absolute;
-      border: 1px solid rgba(255,190,70,.23);
+      border: 1px solid rgba(245, 199, 106, 0.2);
       border-radius: 50%;
       pointer-events: none;
     }
 
     .orbit-one {
-      width: 350px;
-      height: 350px;
-      animation: orbitRotate 22s linear infinite;
+      width: 360px;
+      height: 360px;
+      border-style: dashed;
+      border-color: rgba(245, 199, 106, 0.22);
+      animation: orbitRotate 28s linear infinite;
     }
 
     .orbit-two {
-      width: 300px;
-      height: 300px;
-      border-color: rgba(65,140,255,.28);
-      animation: orbitRotate 17s linear infinite reverse;
+      width: 306px;
+      height: 306px;
+      border-color: rgba(59, 130, 246, 0.28);
+      animation: orbitRotate 18s linear infinite reverse;
+    }
+
+    .orbit-three {
+      width: 408px;
+      height: 408px;
+      border-color: rgba(56, 189, 248, 0.1);
+      animation: orbitRotate 36s linear infinite;
+    }
+
+    .orbit-dot {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(245, 199, 106, 0.7);
+    }
+
+    .orbit-dot--blue {
+      top: auto;
+      bottom: -4px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
     }
 
     .about-logo-card {
       position: relative;
-      width: 270px;
-      height: 270px;
-      border-radius: 30px;
+      width: 264px;
+      height: 264px;
+      border-radius: 32px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 14px;
       overflow: hidden;
-      background: linear-gradient(145deg,rgba(25,42,75,.96),rgba(9,17,34,.98));
-      border: 1px solid rgba(255,255,255,.13);
-      box-shadow: 0 30px 70px rgba(0,0,0,.4);
+      background:
+        radial-gradient(circle at 50% 24%, rgba(59, 130, 246, 0.14), transparent 60%),
+        linear-gradient(160deg, rgba(20, 39, 70, 0.96), rgba(7, 17, 34, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-lg), var(--surface-highlight);
       transform-style: preserve-3d;
-      animation: logoFloat 5s ease-in-out infinite;
-      transition: transform .5s ease,box-shadow .5s ease;
+      animation: logoFloat 5.5s ease-in-out infinite;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
       z-index: 2;
     }
 
     .about-logo-card:hover {
-      transform: translateY(-8px) rotateY(-7deg) rotateX(5deg);
-      box-shadow: 0 35px 75px rgba(40,110,255,.22);
+      border-color: var(--border-hover);
     }
 
-    .about-logo-img {
+    .about-chip-emblem {
       position: relative;
-      width: 78%;
-      height: 78%;
-      object-fit: contain;
       z-index: 2;
-      filter: drop-shadow(0 12px 18px rgba(0,0,0,.35));
-      transition: .5s ease;
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: rgba(245, 199, 106, 0.08);
+      border: 1px solid rgba(245, 199, 106, 0.24);
+      color: var(--gold);
+      font-size: 2.3rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      animation: chipPulse 3.6s ease-in-out infinite;
     }
 
-    .about-logo-card:hover .about-logo-img {
-      transform: scale(1.06);
+    .about-brand-wordmark {
+      position: relative;
+      z-index: 2;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ffffff;
     }
 
     .logo-inner-glow {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle,rgba(255,255,255,.09),transparent 65%);
+      background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.08), transparent 65%);
       pointer-events: none;
     }
 
     .logo-bottom-line {
       position: absolute;
       bottom: 0;
-      left: 15%;
-      width: 70%;
+      left: 14%;
+      width: 72%;
       height: 3px;
-      background: linear-gradient(90deg,transparent,#e9b95a,#438bff,transparent);
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--gold) 35%, var(--blue) 75%, transparent);
     }
 
     .floating-icon {
@@ -527,53 +705,52 @@
       height: 48px;
       display: grid;
       place-items: center;
-      border-radius: 15px;
-      font-size: 21px;
-      color: #fff;
-      background: rgba(22,40,70,.9);
-      border: 1px solid rgba(255,255,255,.15);
-      box-shadow: 0 12px 30px rgba(0,0,0,.3);
+      border-radius: 14px;
+      font-size: 20px;
+      background: rgba(16, 35, 63, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-sm), var(--surface-highlight);
       z-index: 3;
     }
 
     .icon-code {
-      top: 50px;
-      left: 15px;
-      color: #62a5ff;
-      animation: floatingOne 4s ease-in-out infinite;
+      top: 40px;
+      left: 12px;
+      color: #60a5fa;
+      animation: floatingOne 4.4s ease-in-out infinite;
     }
 
     .icon-laptop {
-      top: 65px;
-      right: 15px;
+      top: 52px;
+      right: 10px;
       color: var(--gold);
-      animation: floatingTwo 5s ease-in-out infinite;
+      animation: floatingTwo 5.2s ease-in-out infinite;
     }
 
     .icon-light {
-      bottom: 65px;
-      right: 20px;
-      color: #ffc85b;
-      animation: floatingOne 4.5s ease-in-out infinite reverse;
+      bottom: 72px;
+      right: 12px;
+      color: var(--gold);
+      animation: floatingOne 4.8s ease-in-out infinite reverse;
     }
 
     .logo-badge {
       position: absolute;
-      bottom: 20px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       align-items: center;
       gap: 9px;
       white-space: nowrap;
-      padding: 10px 18px;
-      border-radius: 50px;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      background: rgba(15,29,52,.95);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      padding: 10px 20px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(12, 25, 46, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-sm);
       z-index: 4;
     }
 
@@ -582,25 +759,37 @@
       color: var(--gold);
     }
 
-    .about-mini-card {
-      position: absolute;
-      bottom: 85px;
-      left: -5px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      background: rgba(17,32,57,.96);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      box-shadow: var(--shadow);
-      z-index: 4;
-      animation: floatingTwo 5s ease-in-out infinite;
+    .badge-dot {
+      animation: dotPulse 2.2s ease-in-out infinite;
     }
 
-    .about-mini-card > i {
+    .about-mini-card {
+      position: absolute;
+      bottom: 84px;
+      left: -12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      background: rgba(15, 30, 54, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      transform: rotate(-4deg);
+      z-index: 4;
+      animation: skillBadgeFloat 5.2s ease-in-out infinite;
+    }
+
+    .skill-badge-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--gold-soft);
       color: var(--gold);
-      font-size: 23px;
+      font-size: 17px;
+      flex-shrink: 0;
     }
 
     .about-mini-card strong,
@@ -609,13 +798,16 @@
     }
 
     .about-mini-card strong {
-      color: #fff;
-      font-size: 12px;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
     }
 
     .about-mini-card small {
       color: var(--muted);
-      font-size: 10px;
+      font-size: 11px;
+      margin-top: 2px;
     }
 
     .about-content {
@@ -623,60 +815,29 @@
       z-index: 1;
     }
 
-    .about-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      margin-bottom: 15px;
-    }
-
-    .kicker-line {
-      width: 30px;
-      height: 2px;
-      background: var(--gold);
-    }
-
-    .about-title {
-      font-size: clamp(28px,3.5vw,43px);
-      line-height: 1.2;
-      font-weight: 800;
-      margin-bottom: 18px;
-    }
-
-    .about-description {
-      max-width: 650px;
-      color: #aebbd0;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
     .about-features {
       display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 12px;
-      margin-top: 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 26px;
     }
 
     .about-feature {
       display: flex;
       align-items: center;
-      gap: 12px;
-      min-height: 78px;
-      padding: 13px;
-      border-radius: 14px;
-      background: rgba(255,255,255,.035);
-      border: 1px solid rgba(255,255,255,.09);
-      transition: .3s ease;
+      gap: 13px;
+      padding: 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      box-shadow: var(--surface-highlight);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
 
     .about-feature:hover {
-      transform: translateY(-4px);
-      background: rgba(37,90,160,.13);
-      border-color: rgba(90,155,255,.4);
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-hover);
     }
 
     .feature-icon {
@@ -685,24 +846,25 @@
       height: 42px;
       display: grid;
       place-items: center;
-      border-radius: 12px;
+      border-radius: 11px;
       color: var(--gold);
-      font-size: 19px;
-      background: rgba(60,120,220,.15);
+      font-size: 18px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 199, 106, 0.2);
     }
 
     .about-feature h6 {
-      color: #fff;
-      font-size: 12px;
+      color: #ffffff;
+      font-size: 0.9rem;
       font-weight: 700;
-      margin: 0 0 4px;
+      margin: 0 0 3px;
     }
 
     .about-feature p {
       color: var(--muted);
-      font-size: 10px;
+      font-size: 0.8rem;
       margin: 0;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .about-actions {
@@ -710,121 +872,93 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 18px;
-      margin-top: 25px;
-    }
-
-    .about-cta {
-      padding: 11px 23px;
-      font-weight: 700;
-      border-radius: 9px;
-      transition: .3s ease;
-    }
-
-    .about-cta:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(40,110,230,.3);
+      margin-top: 28px;
     }
 
     .about-tagline {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
 
-    /* 7. COMMON CARDS */
-    .about-section,
-    .contact-section {
-      background-color: var(--navy2);
-    }
-
+    /* 8. COMMON ELEVATED SURFACES */
     .surface-card {
       height: 100%;
-      background: linear-gradient(145deg,rgba(20,46,80,.94),rgba(12,29,53,.98));
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(155deg, rgba(16, 36, 65, 0.92), rgba(10, 25, 46, 0.96));
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 10px 35px rgba(0,0,0,.12);
-      transition: .3s ease;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm), var(--surface-highlight);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
       overflow: hidden;
     }
 
     .surface-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(56,189,248,.45);
-      box-shadow: 0 20px 45px rgba(0,0,0,.25);
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .surface-card > a,
+    .surface-card > .card-footer-link {
+      margin-top: auto;
     }
 
     .glass-card {
-      background: rgba(255,255,255,.04);
+      background: rgba(255, 255, 255, 0.035);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--surface-highlight);
     }
 
     .icon-box {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       display: grid;
       place-items: center;
-      border-radius: 15px;
-      background: rgba(59,130,246,.15);
-      border: 1px solid rgba(56,189,248,.22);
+      border-radius: 13px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.2);
       color: var(--cyan);
-      font-size: 1.4rem;
+      font-size: 1.3rem;
+      flex-shrink: 0;
     }
 
-    .soft-tag {
-      display: inline-block;
-      color: var(--gold);
-      background: rgba(245,199,106,.08);
-      border: 1px solid rgba(245,199,106,.2);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: .75rem;
-      font-weight: 700;
-    }
-
-    .check-line {
-      display: flex;
-      gap: 11px;
-      margin: 12px 0;
-      color: #d9e5f2;
-    }
-
-    .check-line i {
-      color: var(--gold);
-      font-size: 1.1rem;
-    }
-
-    /* 8. TRAINER SECTION */
+    /* 9. TRAINER SECTION */
     .trainer-profile-card {
       position: relative;
-      max-width: 320px;
+      max-width: 316px;
       margin: auto;
-      padding: 11px;
-      border-radius: 21px;
-      border: 1px solid rgba(245,199,106,.4);
-      background: linear-gradient(145deg,#10243d,#071426);
-      box-shadow: var(--shadow);
-      animation: profileFloat 5s ease-in-out infinite;
-      transition: .4s ease;
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(245, 199, 106, 0.3);
+      background: linear-gradient(160deg, #10243f, #071426);
+      box-shadow: var(--shadow-md), var(--surface-highlight);
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
     .trainer-profile-card:hover {
-      border-color: var(--gold);
-      box-shadow: 0 15px 40px rgba(245,199,106,.2);
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
     }
 
     .trainer-brand-logo {
-      width: 68px;
-      height: 68px;
+      width: 62px;
+      height: 62px;
       object-fit: contain;
-      padding: 7px;
-      background: #fff;
+      padding: 6px;
+      background: #ffffff;
       border-radius: 50%;
       position: absolute;
-      top: -19px;
-      right: -13px;
+      top: -18px;
+      right: -12px;
       z-index: 3;
-      border: 3px solid var(--gold);
-      animation: logoPulse 2.5s infinite;
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow-sm);
     }
 
     .trainer-profile-card .trainer-photo {
@@ -834,13 +968,6 @@
       object-position: center top;
       border-radius: 14px;
       display: block;
-      border: none;
-      box-shadow: none;
-      transition: .4s ease;
-    }
-
-    .trainer-profile-card:hover .trainer-photo {
-      transform: scale(.985);
     }
 
     .trainer-profile-card .trainer-placeholder {
@@ -848,7 +975,7 @@
       height: 330px;
       display: grid;
       place-items: center;
-      font-size: 75px;
+      font-size: 72px;
       color: var(--gold);
       background: var(--panel);
       border-radius: 14px;
@@ -857,11 +984,13 @@
     .profile-status {
       position: absolute;
       bottom: 22px;
-      left: 23px;
-      right: 23px;
-      padding: 9px;
+      left: 24px;
+      right: 24px;
+      padding: 9px 12px;
       border-radius: 10px;
-      background: rgba(7,20,38,.92);
+      background: rgba(7, 20, 38, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(245, 199, 106, 0.25);
       color: var(--gold);
       font-size: 12px;
       font-weight: 600;
@@ -869,17 +998,17 @@
     }
 
     .trainer-stat-card {
-      height: 100%;
-      padding: 15px;
-      border: 1px solid rgba(245,199,106,.15);
-      border-radius: 13px;
-      background: rgba(255,255,255,.035);
-      transition: .3s ease;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--surface-highlight);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .trainer-stat-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
     }
 
     .trainer-skills {
@@ -889,14 +1018,14 @@
     }
 
     .trainer-skills span {
-      padding: 6px 12px;
-      border: 1px solid rgba(245,199,106,.35);
-      background: rgba(245,199,106,.08);
+      padding: 6px 13px;
+      border: 1px solid rgba(245, 199, 106, 0.28);
+      background: rgba(245, 199, 106, 0.07);
       color: var(--gold);
-      border-radius: 20px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      transition: .3s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .trainer-skills span:hover {
@@ -904,43 +1033,392 @@
       color: var(--navy);
     }
 
-    /* 9. SERVICES */
+    /* 10. LIVE ONLINE TRAINING MODE SECTION */
+    .live-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
+      animation: livePulse 2s infinite;
+      margin-right: 6px;
+    }
+
+    .mode-card {
+      padding: 24px;
+    }
+
+    .mode-card h5 {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .mode-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    /* 11. IT COURSES */
+    .course-filter-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .course-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--text-body);
+      font-family: "Outfit", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .course-filter-btn:hover {
+      border-color: var(--border-hover);
+      color: #ffffff;
+    }
+
+    .course-filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+      box-shadow: 0 6px 18px rgba(245, 199, 106, 0.2);
+    }
+
+    .course-item.filter-hidden {
+      display: none !important;
+    }
+
+    .course-item.course-animate {
+      animation: courseFadeUp 0.45s ease both;
+    }
+
+    .course-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, rgba(16, 36, 65, 0.94), rgba(10, 25, 46, 0.98));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm), var(--surface-highlight);
+      overflow: hidden;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .course-image-wrapper {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background: #0b1c32;
+    }
+
+    .course-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .course-card:hover .course-image-wrapper img {
+      transform: scale(1.04);
+    }
+
+    .course-category {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(7, 20, 38, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(245, 199, 106, 0.35);
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .course-card .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+    }
+
+    .course-card h5 {
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .course-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .course-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .course-highlights span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      color: #dbeafe;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .course-highlights i {
+      color: var(--gold);
+    }
+
+    .course-enquire-btn {
+      margin-top: auto;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 199, 106, 0.35);
+      background: rgba(245, 199, 106, 0.08);
+      color: var(--gold);
+      font-family: "Outfit", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .course-enquire-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    /* 12. SCHOOL CODING SECTION */
+    .school-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, rgba(16, 36, 65, 0.94), rgba(10, 25, 46, 0.98));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm), var(--surface-highlight);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .school-card:hover,
+    .school-card.active {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .school-img {
+      position: relative;
+      height: 160px;
+      overflow: hidden;
+    }
+
+    .school-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .school-card:hover .school-img img {
+      transform: scale(1.05);
+    }
+
+    .grade-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 20, 38, 0.88);
+      border: 1px solid rgba(245, 199, 106, 0.35);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .school-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+    }
+
+    .grade-label {
+      color: var(--cyan);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 4px;
+    }
+
+    .school-content h3 {
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .school-content p {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .school-content ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+    }
+
+    .school-content li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--text-body);
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+
+    .school-content li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .school-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 199, 106, 0.32);
+      background: rgba(245, 199, 106, 0.08);
+      color: var(--gold);
+      font-family: "Outfit", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .school-card:hover .school-btn {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* 13. SERVICES & PROCESS */
     .service-card {
-      padding: 23px;
+      padding: 28px;
+    }
+
+    .service-card h3 {
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
     .service-card p {
       color: var(--muted);
-      line-height: 1.7;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
     }
 
-    /* 10. PROCESS */
+    .service-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--cyan);
+      font-family: "Outfit", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.25s ease, gap 0.25s ease;
+    }
+
+    .service-link:hover {
+      color: var(--gold);
+      gap: 10px;
+    }
+
     .step-number {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       display: grid;
       place-items: center;
-      border-radius: 50%;
-      background: var(--gold);
-      color: var(--navy);
-      font-weight: 900;
-      margin-bottom: 15px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 199, 106, 0.32);
+      color: var(--gold);
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
     }
 
-    /* 11. FAQ ACCORDION */
+    /* 14. FAQ ACCORDION */
     .accordion-item {
       background: var(--panel);
       border: 1px solid var(--border);
-      color: #fff;
-      border-radius: 13px !important;
+      color: #ffffff;
+      border-radius: var(--radius-sm) !important;
       overflow: hidden;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      box-shadow: var(--surface-highlight);
     }
 
     .accordion-button {
       background: var(--panel);
-      color: #fff;
-      font-weight: 700;
+      color: #ffffff;
+      font-family: "Outfit", sans-serif;
+      font-weight: 600;
+      font-size: 0.98rem;
+      padding: 18px 20px;
       box-shadow: none !important;
     }
 
@@ -949,147 +1427,449 @@
       color: var(--gold);
     }
 
-    .accordion-button:after {
+    .accordion-button::after {
       filter: invert(1);
     }
 
     .accordion-body {
-      color: var(--muted);
-      line-height: 1.7;
+      color: var(--text-body);
+      font-size: 0.93rem;
+      line-height: 1.65;
+      padding: 18px 20px;
     }
 
-    /* 12. CONTACT */
+    /* 15. CONTACT & NETLIFY FORM */
     .contact-panel {
-      background: linear-gradient(145deg,#102b4c,#0c1d35);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: clamp(20px,4vw,38px);
+      background: linear-gradient(155deg, rgba(16, 38, 69, 0.96), rgba(10, 24, 44, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 40px);
+      box-shadow: var(--shadow-md), var(--surface-highlight);
     }
 
     .contact-link {
       display: flex;
-      gap: 13px;
+      gap: 14px;
       align-items: center;
       color: #e6eef8;
-      margin: 16px 0;
+      margin: 14px 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .contact-link:hover {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.035);
+      border-color: var(--border);
+      transform: translateX(3px);
     }
 
     .contact-link i {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 199, 106, 0.25);
       color: var(--gold);
-      font-size: 1.2rem;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .form-label {
+      color: #dbeafe;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
     }
 
     .form-control,
     .form-select {
-      background: rgba(3,13,27,.55);
-      border: 1px solid rgba(255,255,255,.16);
-      color: #fff;
-      border-radius: 11px;
-      padding: 11px 13px;
+      background: rgba(4, 14, 29, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .form-control:focus,
     .form-select:focus {
-      background: rgba(3,13,27,.75);
-      color: #fff;
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 .2rem rgba(56,189,248,.12);
+      background: rgba(4, 14, 29, 0.85);
+      color: #ffffff;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 199, 106, 0.14);
     }
 
     .form-control::placeholder {
-      color: #8fa2b9;
+      color: #8295ac;
     }
 
     .form-select option {
       background: var(--panel);
-      color: #fff;
+      color: #ffffff;
     }
 
     .form-check-input {
       background-color: var(--panel);
-      border-color: #8293a8;
+      border-color: #6f849d;
     }
 
     .form-check-input:checked {
-      background-color: var(--blue);
-      border-color: var(--blue);
+      background-color: var(--gold);
+      border-color: var(--gold);
     }
 
     .form-status {
-      font-size: .85rem;
+      font-size: 0.86rem;
       min-height: 22px;
     }
 
-    /* 13. FOOTER */
+    /* 16. FOOTER */
     footer {
-      padding: 28px 0;
-      background: #061120;
-      border-top: 1px solid var(--border);
+      position: relative;
+      padding: 68px 0 28px;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(59, 130, 246, 0.06), transparent 34%),
+        radial-gradient(circle at 88% 85%, rgba(245, 199, 106, 0.05), transparent 30%),
+        #050f1d;
+      border-top: 1px solid rgba(245, 199, 106, 0.18);
       color: var(--muted);
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), transparent);
+      opacity: 0.6;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #ffffff;
+      margin-bottom: 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .footer-brand:hover {
+      transform: translateY(-2px);
+    }
+
+    .footer-brand-logo,
+    .footer-brand-fallback {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .footer-brand-logo {
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(245, 199, 106, 0.26);
+      padding: 4px;
+    }
+
+    .footer-brand-fallback {
+      display: none;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--gold));
+      color: var(--navy);
+      font-family: "Outfit", sans-serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+
+    .footer-brand-name {
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .footer-tagline {
+      display: block;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 3px;
+    }
+
+    .footer-desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+      max-width: 340px;
+      margin-bottom: 20px;
+    }
+
+    .footer-heading {
+      position: relative;
+      display: inline-block;
+      color: #ffffff;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      cursor: pointer;
+      transition: color 0.25s ease;
+    }
+
+    .footer-heading::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 34px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      transition: width 0.3s ease;
+    }
+
+    .footer-col:hover .footer-heading,
+    .footer-col:focus-within .footer-heading,
+    .footer-heading:hover,
+    .footer-heading:active,
+    .footer-heading:focus-visible {
+      color: var(--gold);
+      outline: none;
+    }
+
+    .footer-col:hover .footer-heading::after,
+    .footer-col:focus-within .footer-heading::after,
+    .footer-heading:hover::after,
+    .footer-heading:active::after,
+    .footer-heading:focus-visible::after {
+      width: 100%;
+    }
+
+    .footer-links,
+    .footer-contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 5px;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 8px;
+      margin-left: -8px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      transition: color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .footer-links a i {
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:active,
+    .footer-links a:focus-visible {
+      color: var(--gold);
+      background: rgba(245, 199, 106, 0.08);
+      transform: translateX(4px);
+      outline: none;
+    }
+
+    .footer-contact-item {
+      margin-bottom: 10px;
+    }
+
+    .footer-contact-link {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 6px 8px;
+      margin-left: -8px;
+      border-radius: 10px;
+      color: #cbd5e1;
+      font-size: 0.89rem;
+      line-height: 1.45;
+      transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+
+    .footer-contact-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 199, 106, 0.24);
+      color: var(--gold);
+      font-size: 0.95rem;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .footer-contact-link:hover,
+    .footer-contact-link:active,
+    .footer-contact-link:focus-visible {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.04);
+      transform: translateX(3px);
+      outline: none;
+    }
+
+    .footer-contact-link:hover .footer-contact-icon,
+    .footer-contact-link:active .footer-contact-icon {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
     }
 
     .social-link {
-      width: 38px;
-      height: 38px;
-      display: inline-grid;
-      place-items: center;
-      color: #fff;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      margin-left: 6px;
-      transition: .3s ease;
-    }
-
-    .social-link:hover {
-      color: var(--gold);
-      border-color: var(--gold);
-      transform: translateY(-3px);
-    }
-
-    /* 14. FLOATING BUTTONS */
-    .whatsapp-float {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 1030;
-      width: 53px;
-      height: 53px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: #25d366;
-      color: #fff;
-      font-size: 1.7rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,.3);
-      transition: .3s ease;
-    }
-
-    .whatsapp-float:hover {
-      color: #fff;
-      transform: scale(1.08);
-    }
-
-    .back-to-top {
-      position: fixed;
-      right: 25px;
-      bottom: 84px;
-      z-index: 1029;
-      display: none;
       width: 40px;
       height: 40px;
-      border: 0;
-      border-radius: 50%;
-      color: var(--navy);
-      background: var(--gold);
-      box-shadow: var(--shadow);
+      display: inline-grid;
       place-items: center;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      font-size: 1rem;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
 
-    /* 15. REVEAL ANIMATION */
+    .social-link:hover,
+    .social-link:active,
+    .social-link:focus-visible {
+      color: var(--navy);
+      background: var(--gold);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    .social-link.social-whatsapp:hover,
+    .social-link.social-whatsapp:active,
+    .social-link.social-whatsapp:focus-visible {
+      background: #25d366;
+      border-color: #25d366;
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      color: var(--gold);
+      font-size: 0.83rem;
+      font-weight: 700;
+      background: rgba(245, 199, 106, 0.08);
+      border: 1px solid rgba(245, 199, 106, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .footer-top-link:hover {
+      background: var(--gold);
+      color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    /* 17. STICKY MOBILE QUICK-ACTION BAR */
+    .mobile-quick-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1030;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: rgba(7, 20, 38, 0.96);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(245, 199, 106, 0.24);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .mobile-quick-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-family: "Outfit", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .mobile-quick-btn--wa {
+      background: rgba(37, 211, 102, 0.14);
+      border-color: rgba(37, 211, 102, 0.4);
+      color: #4ade80;
+    }
+
+    .mobile-quick-btn--enq {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    /* 18. MODAL */
+    .modal-content {
+      background: linear-gradient(160deg, #10243f, #09182e);
+      border: 1px solid rgba(245, 199, 106, 0.28);
+      border-radius: var(--radius-md);
+      color: #ffffff;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-footer {
+      border-top: 1px solid var(--border);
+    }
+
+    /* 19. REVEAL & KEYFRAMES */
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity .7s ease,transform .7s ease;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
     .reveal.visible {
@@ -1097,45 +1877,14 @@
       transform: translateY(0);
     }
 
-    /* 16. MODAL */
-    .modal-content {
-      color: #fff;
-      background: #0c2039;
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .modal-header,
-    .modal-footer {
-      border-color: var(--border);
-    }
-
-    .btn-close {
-      filter: invert(1);
-    }
-
-    .gate-step {
-      display: flex;
-      gap: 10px;
-      color: var(--muted);
-      font-size: .88rem;
-      margin: 9px 0;
-    }
-
-    .gate-step i {
-      color: var(--gold);
-    }
-
-    /* 17. ANIMATION KEYFRAMES */
     @keyframes float {
-      0%,100% { transform: translateY(0); }
-      50% { transform: translateY(-11px); }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
     }
 
-    @keyframes aboutGlow {
-      from { transform: scale(.85); opacity: .5; }
-      to { transform: scale(1.15); opacity: 1; }
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
     }
 
     @keyframes orbitRotate {
@@ -1143,469 +1892,55 @@
       to { transform: rotate(360deg); }
     }
 
-    @keyframes logoFloat {
-      0%,100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+    @keyframes aboutGlow {
+      from { opacity: 0.6; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1.06); }
+    }
+
+    @keyframes chipPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
     }
 
     @keyframes floatingOne {
-      0%,100% { transform: translateY(0) rotate(-5deg); }
-      50% { transform: translateY(-12px) rotate(5deg); }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
     }
 
     @keyframes floatingTwo {
-      0%,100% { transform: translateY(0) rotate(5deg); }
-      50% { transform: translateY(11px) rotate(-5deg); }
-    }
-
-    @keyframes profileFloat {
-      0%,100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
-    @keyframes logoPulse {
-      0%,100% { box-shadow: 0 0 0 0 rgba(245,199,106,.3); }
-      50% { box-shadow: 0 0 0 8px rgba(245,199,106,0); }
-    }
-
-    /* SCHOOL CODING - MODERN CARDS */
-    .school-section {
-      padding: 75px 0;
-      background: linear-gradient(180deg,#071426,#0a1b31);
-    }
-
-    .school-card {
-      height: 100%;
-      background: #ffffff;
-      border: 1px solid rgba(245,199,106,0.20);
-      border-radius: 22px;
-      padding: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform .35s ease,
-                  box-shadow .35s ease,
-                  border-color .35s ease;
-      animation: schoolFloat 4s ease-in-out infinite;
-    }
-
-    .school-card:nth-child(even) {
-      animation-delay: 1s;
-    }
-
-    .school-card:hover {
-      transform: translateY(-10px) scale(1.015);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.15);
-      border-color: #f5c76a;
-    }
-
-    .school-card.active {
-      border: 2px solid #f5c76a;
-      box-shadow: 0 0 25px rgba(245,199,106,.30);
-    }
-
-    .school-img {
-      height: 155px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 17px;
-    }
-
-    .school-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .6s ease;
-    }
-
-    .school-card:hover .school-img img {
-      transform: scale(1.10);
-    }
-
-    .grade-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: #f5c76a;
-      color: #071426;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 30px;
-    }
-
-    .school-content {
-      padding: 15px 10px 10px;
-    }
-
-    .grade-label {
-      color: #c08b32;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-    }
-
-    .school-content h3 {
-      color: #071426;
-      font-size: 19px;
-      font-weight: 800;
-      margin: 7px 0;
-    }
-
-    .school-content p {
-      color: #64748b;
-      font-size: 13px;
-      line-height: 1.6;
-      min-height: 42px;
-      margin-bottom: 12px;
-    }
-
-    .school-content ul {
-      padding-left: 18px;
-      margin-bottom: 16px;
-    }
-
-    .school-content li {
-      color: #334155;
-      font-size: 12px;
-      margin-bottom: 7px;
-    }
-
-    .school-btn {
-      width: 100%;
-      padding: 10px;
-      background: #071426;
-      color: #f5c76a;
-      border: none;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: all .3s ease;
-    }
-
-    .school-btn:hover {
-      background: #f5c76a;
-      color: #071426;
-      transform: translateY(-2px);
-    }
-
-    .school-btn i {
-      margin-left: 5px;
-      transition: transform .3s ease;
-    }
-
-    .school-btn:hover i {
-      transform: translateX(5px);
-    }
-
-    @keyframes schoolFloat {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
+      50% { transform: translateY(9px); }
     }
 
-    /* PREMIUM IT COURSE SECTION */
-    #courses {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 10% 10%, rgba(245,199,106,.07), transparent 30%),
-        radial-gradient(circle at 90% 80%, rgba(35,100,180,.10), transparent 30%);
+    @keyframes skillBadgeFloat {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(-4deg) translateY(-7px); }
     }
 
-    #courses .section-kicker {
-      color: var(--gold, #f5c76a);
-      font-weight: 700;
-      letter-spacing: 2px;
-      font-size: 12px;
-      text-transform: uppercase;
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
     }
 
-    #courses .section-title {
-      font-size: clamp(30px, 4vw, 43px);
-      font-weight: 800;
-      color: #fff;
-    }
-
-    #courses .section-subtitle {
-      color: #aebbd0;
-      max-width: 650px;
-      margin: auto;
-      line-height: 1.8;
-    }
-
-    .course-filter-wrapper {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 35px 0;
-    }
-
-    .course-filter-btn {
-      border: 1px solid rgba(245,199,106,.3);
-      background: rgba(255,255,255,.04);
-      color: #dce5f2;
-      padding: 10px 22px;
-      border-radius: 50px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: .3s ease;
-    }
-
-    .course-filter-btn:hover,
-    .course-filter-btn.active {
-      background: var(--gold, #f5c76a);
-      color: #071426;
-      border-color: var(--gold, #f5c76a);
-      transform: translateY(-3px);
-      box-shadow: 0 7px 20px rgba(245,199,106,.2);
-    }
-
-    .course-item {
-      transition: opacity .35s ease, transform .35s ease;
-    }
-
-    .course-item.filter-hidden {
-      display: none !important;
-    }
-
-    .course-card {
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(145deg, #10233d, #09172a);
-      border: 1px solid rgba(255,255,255,.09);
-      border-radius: 20px;
-      transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .course-card:hover {
-      transform: translateY(-10px);
-      border-color: rgba(245,199,106,.65);
-      box-shadow: 0 20px 45px rgba(0,0,0,.35);
-    }
-
-    .course-image-wrapper {
-      height: 220px;
-      width: 100%;
-      overflow: hidden;
-      position: relative;
-      border-radius: 16px 16px 0 0;
-      background: #142a45;
-    }
-
-    .course-image-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.5s ease;
-    }
-
-    .course-card:hover .course-image-wrapper img {
-      transform: scale(1.08);
-    }
-
-    .course-image-wrapper::after {
-      content: "";
-      position: absolute;
-      inset: 45% 0 0;
-      background: linear-gradient(transparent, rgba(7,20,38,.9));
-      pointer-events: none;
-    }
-
-    .course-category {
-      position: absolute;
-      top: 15px;
-      left: 15px;
-      z-index: 2;
-      padding: 7px 13px;
-      background: rgba(7,20,38,.88);
-      border: 1px solid rgba(245,199,106,.45);
-      color: var(--gold, #f5c76a);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      border-radius: 30px;
-    }
-
-    .course-card .card-body {
-      padding: 23px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .course-card h5 {
-      font-size: 21px;
-      color: #fff;
-      font-weight: 750;
-      margin-bottom: 12px;
-    }
-
-    .course-card p {
-      color: #aebbd0;
-      font-size: 13px;
-      line-height: 1.8;
-      min-height: 72px;
-    }
-
-    .course-highlights {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0 20px;
-    }
-
-    .course-highlights span {
-      font-size: 11px;
-      color: #dce5f2;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.08);
-      padding: 6px 9px;
-      border-radius: 6px;
-    }
-
-    .course-highlights i {
-      color: var(--gold, #f5c76a);
-      margin-right: 4px;
-    }
-
-    .course-enquire-btn {
-      margin-top: auto;
-      width: 100%;
-      padding: 12px 15px;
-      background: linear-gradient(110deg, #f5c76a, #e9ad42);
-      color: #071426;
-      border: none;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 13px;
-      transition: .3s ease;
-    }
-
-    .course-enquire-btn:hover {
-      background: #fff;
-      color: #071426;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(245,199,106,.2);
-    }
-
-    .course-enquire-btn i {
-      margin-left: 5px;
-      transition: transform .3s ease;
-    }
-
-    .course-enquire-btn:hover i {
-      transform: translateX(5px);
-    }
-
-    /* COURSE MODAL */
-    #syllabusGateModal .modal-content {
-      background: #0d2038;
-      border: 1px solid rgba(245,199,106,.3);
-      border-radius: 20px;
-      color: #fff;
-      overflow: hidden;
-    }
-
-    #syllabusGateModal .modal-header {
-      border-bottom: 1px solid rgba(255,255,255,.1);
-      padding: 20px 24px;
-    }
-
-    #syllabusGateModal .modal-title {
-      font-weight: 800;
-      color: var(--gold, #f5c76a);
-    }
-
-    #syllabusGateModal .modal-body {
-      padding: 25px;
-    }
-
-    #syllabusGateModal .form-control {
-      background: #152c48;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,.15);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    #syllabusGateModal .form-control::placeholder {
-      color: #9cacc0;
-    }
-
-    #syllabusGateModal .form-control:focus {
-      border-color: #f5c76a;
-      box-shadow: 0 0 0 3px rgba(245,199,106,.12);
-    }
-
-    #syllabusGateModal .btn-close {
-      filter: invert(1);
-    }
-
-    #syllabusGateModal .form-check-label {
-      color: #dce5f2;
-      font-size: 13px;
-    }
-
-    #syllabusGateModal .modal-footer {
-      border-top: 1px solid rgba(255,255,255,.1);
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
     }
 
     @keyframes courseFadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(25px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .course-item.course-animate {
-      animation: courseFadeUp .5s ease both;
-    }
-
-    /* TOAST */
-    .course-toast {
-      position: fixed;
-      z-index: 99999;
-      bottom: 25px;
-      left: 50%;
-      width: max-content;
-      max-width: calc(100% - 30px);
-      padding: 14px 20px;
-      border-radius: 14px;
-      border: 1px solid #f5c76a;
-      background: #071426;
-      color: #fff;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 12px 35px rgba(0,0,0,.25);
-      opacity: 0;
-      visibility: hidden;
-      transform: translate(-50%, 20px);
-      transition: all .3s ease;
-    }
-
-    .course-toast.show {
-      opacity: 1;
-      visibility: visible;
-      transform: translate(-50%, 0);
-    }
-
-    /* RESPONSIVE */
+    /* 20. RESPONSIVE BREAKPOINTS */
     @media (max-width: 991px) {
       :root {
-        --section-space: 58px;
+        --section-space: 64px;
       }
 
       .navbar-collapse {
-        background: #0b1c32;
+        background: #0a1b33;
         border: 1px solid var(--border);
         border-radius: 14px;
         padding: 12px;
@@ -1613,271 +1948,90 @@
       }
 
       .navbar-nav {
-        padding-top: 8px;
         align-items: stretch !important;
-      }
-
-      .navbar-nav .nav-link {
-        padding: 11px 13px;
-      }
-
-      .navbar-nav .nav-item {
-        margin-bottom: 4px;
       }
 
       .navbar-nav .btn-gold {
         width: 100%;
-        padding: 10px;
         margin-top: 8px;
+        padding: 10px;
       }
 
       .hero {
         min-height: auto;
-        padding-top: 120px;
+        padding: 120px 0 60px;
       }
 
       .hero-visual {
         min-height: 330px;
-        margin-top: 10px;
-      }
-
-      .chip-two {
-        right: 0;
-      }
-
-      .about-visual {
-        min-height: 370px;
-      }
-
-      .about-content {
-        max-width: 720px;
-        margin: auto;
-      }
-
-      .trainer-profile-card {
-        max-width: 290px;
       }
     }
 
     @media (max-width: 767px) {
       :root {
-        --section-space: 48px;
+        --section-space: 52px;
       }
 
-      .section-title {
-        font-size: 1.8rem;
+      body {
+        padding-bottom: 68px;
       }
 
       .hero {
-        padding: 110px 0 45px;
+        padding: 108px 0 48px;
       }
 
-      .hero h1 {
-        font-size: 2.5rem;
-      }
-
-      .hero-copy {
-        font-size: .93rem;
-      }
-
-      .hero-stats {
-        gap: 17px;
-      }
-
-      .hero-visual {
-        min-height: 290px;
-      }
-
-      .hero-core i {
-        font-size: 3rem;
-      }
-
-      .floating-chip {
-        font-size: .72rem;
-        padding: 8px 10px;
+      .hero-stat {
+        padding-right: 16px;
       }
 
       .about-visual {
-        min-height: 335px;
+        min-height: 325px;
       }
 
       .about-logo-card {
-        width: 235px;
-        height: 235px;
+        width: 228px;
+        height: 228px;
       }
 
-      .orbit-one {
-        width: 300px;
-        height: 300px;
-      }
-
-      .orbit-two {
-        width: 265px;
-        height: 265px;
-      }
+      .orbit-one { width: 300px; height: 300px; }
+      .orbit-two { width: 256px; height: 256px; }
+      .orbit-three { width: 340px; height: 340px; }
 
       .about-mini-card {
         left: 0;
-        bottom: 70px;
+        bottom: 72px;
       }
 
-      .logo-badge {
-        bottom: 12px;
-        font-size: 10px;
-        padding: 9px 14px;
+      footer {
+        padding: 48px 0 28px;
       }
 
+      .footer-bottom {
+        margin-top: 32px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
       .about-features {
-        gap: 9px;
-      }
-
-      .about-feature {
-        min-height: 85px;
-        padding: 10px;
-        gap: 8px;
-      }
-
-      .about-feature h6 {
-        font-size: 11px;
-      }
-
-      .about-feature p {
-        font-size: 9px;
-      }
-
-      .feature-icon {
-        width: 35px;
-        height: 35px;
-        font-size: 16px;
-      }
-
-      .about-actions {
-        gap: 12px;
-      }
-
-      .trainer-profile-card {
-        max-width: 260px;
-      }
-
-      .trainer-profile-card .trainer-photo,
-      .trainer-profile-card .trainer-placeholder {
-        height: 285px;
-      }
-
-      .trainer-brand-logo {
-        width: 60px;
-        height: 60px;
-      }
-
-      .contact-panel {
-        padding: 20px;
-      }
-    }
-
-    @media (max-width: 576px) {
-      .school-section {
-        padding: 45px 0;
-      }
-
-      .school-img {
-        height: 125px;
-      }
-
-      .school-content {
-        padding: 12px 7px 7px;
-      }
-
-      .school-content h3 {
-        font-size: 16px;
-      }
-
-      .school-content p {
-        font-size: 12px;
-        min-height: 55px;
-      }
-
-      .school-content li {
-        font-size: 11px;
-      }
-
-      .school-btn {
-        font-size: 12px;
-        padding: 9px 5px;
-      }
-
-      .course-filter-wrapper {
-        gap: 7px;
-      }
-
-      .course-filter-btn {
-        padding: 9px 15px;
-        font-size: 11px;
-      }
-
-      .course-image-wrapper {
-        height: 190px;
-      }
-
-      .course-card .card-body {
-        padding: 19px;
-      }
-    }
-
-    @media (max-width: 400px) {
-      :root {
-        --section-space: 40px;
-      }
-
-      .hero h1 {
-        font-size: 2.15rem;
-      }
-
-      .section-title {
-        font-size: 1.6rem;
-      }
-
-      .hero-visual {
-        min-height: 255px;
-      }
-
-      .hero-orbit {
-        width: 245px;
-      }
-
-      .about-visual {
-        min-height: 290px;
-      }
-
-      .about-logo-card {
-        width: 205px;
-        height: 205px;
-      }
-
-      .orbit-one {
-        width: 260px;
-        height: 260px;
-      }
-
-      .orbit-two {
-        width: 230px;
-        height: 230px;
+        grid-template-columns: 1fr;
       }
 
       .about-mini-card {
         display: none;
       }
 
-      .about-features {
-        grid-template-columns: 1fr;
+      .orbit-three {
+        display: none;
       }
 
-      .trainer-profile-card {
-        max-width: 235px;
+      .hero-stats {
+        gap: 14px;
       }
 
-      .trainer-profile-card .trainer-photo,
-      .trainer-profile-card .trainer-placeholder {
-        height: 260px;
+      .hero-stat {
+        border-right: none;
+        padding-right: 0;
       }
     }
 
@@ -1889,31 +2043,14 @@
       *,
       *::before,
       *::after {
-        animation-duration: .01ms !important;
+        animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
+        transition-duration: 0.01ms !important;
       }
 
       .reveal {
         opacity: 1;
         transform: none;
-      }
-
-      .school-card {
-        animation: none;
-        transition: none;
-      }
-
-      .course-card,
-      .course-item,
-      .course-image-wrapper img,
-      .course-filter-btn,
-      .course-toast {
-        transition: none !important;
-      }
-
-      .course-item.course-animate {
-        animation: none !important;
       }
     }
   </style>
@@ -1926,48 +2063,36 @@
       <a class="navbar-brand" href="#home" aria-label="KRIYASH Technologies home">
         <img class="brand-logo" src="kriyash_assets/kriyash-logo.webp" alt="KRIYASH logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
         <span class="brand-fallback" style="display:none">K</span>
-        <span>KRIYASH <span class="text-gold">TECHNOLOGIES</span><small class="d-block text-muted-custom" style="font:500 .62rem 'DM Sans';letter-spacing:2px">LEARN • CODE • BUILD</small></span>
+        <span>KRIYASH <span class="text-gold">TECHNOLOGIES</span><small class="d-block text-muted-custom" style="font:500 .6rem 'DM Sans';letter-spacing:0.18em;margin-top:2px">LEARN • CODE • BUILD</small></span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
           <li class="nav-item">
-            <a class="nav-link" href="#about">
-              <i class="bi bi-info-circle-fill nav-icon"></i> About
-            </a>
+            <a class="nav-link" href="#about"><i class="bi bi-info-circle-fill nav-icon"></i>About</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#trainer">
-              <i class="bi bi-person-badge-fill nav-icon"></i> Trainer
-            </a>
+            <a class="nav-link" href="#trainer"><i class="bi bi-person-badge-fill nav-icon"></i>Trainer</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#courses">
-              <i class="bi bi-laptop-fill nav-icon"></i> IT Courses
-            </a>
+            <a class="nav-link" href="#courses"><i class="bi bi-laptop-fill nav-icon"></i>IT Courses</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#school-courses">
-              <i class="bi bi-mortarboard-fill nav-icon"></i> School Courses
-            </a>
+            <a class="nav-link" href="#school-courses"><i class="bi bi-mortarboard-fill nav-icon"></i>School Courses</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#services">
-              <i class="bi bi-code-slash nav-icon"></i> Services
-            </a>
+            <a class="nav-link" href="#services"><i class="bi bi-code-slash nav-icon"></i>Services</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#process">
-              <i class="bi bi-diagram-3-fill nav-icon"></i> Process
-            </a>
+            <a class="nav-link" href="#process"><i class="bi bi-diagram-3-fill nav-icon"></i>Process</a>
           </li>
           <li class="nav-item ms-lg-2">
-            <a class="btn btn-gold btn-sm px-3" href="#contact">
-              <i class="bi bi-chat-dots-fill me-1"></i>
+            <a class="btn btn-gold btn-sm px-3 py-2" href="#contact">
+              <i class="bi bi-chat-dots-fill"></i>
               Enquire Now
-              <i class="bi bi-arrow-right ms-1"></i>
+              <i class="bi bi-arrow-right"></i>
             </a>
           </li>
         </ul>
@@ -1981,26 +2106,31 @@
       <div class="container position-relative">
         <div class="row align-items-center g-5">
           <div class="col-lg-7 reveal">
-            <span class="hero-badge"><i class="bi bi-stars"></i> Practical Learning • Real-World Skills</span>
+            <span class="hero-badge"><span class="live-dot" aria-hidden="true"></span> Live Online Training • 100% Personal Attention</span>
             <h1>Learn Skills.<br><span class="gradient-text">Build Your Future.</span></h1>
             <p class="hero-copy">Learn programming, develop real projects and build confidence with practical IT training. KRIYASH Technologies helps students turn knowledge into skills through guided learning and hands-on practice.</p>
             <div class="d-flex flex-wrap gap-3 mt-4">
-              <a href="#courses" class="btn btn-brand">Explore IT Courses <i class="bi bi-arrow-right ms-1"></i></a>
-              <a href="#contact" class="btn btn-outline-brand">Talk to a Trainer</a>
+              <a href="#courses" class="btn btn-brand">Explore IT Courses <i class="bi bi-arrow-right"></i></a>
+              <a href="#contact" class="btn btn-outline-brand">Book Free Demo</a>
             </div>
             <div class="hero-stats">
-              <div class="hero-stat"><strong>5+ Years</strong><span>Teaching Experience</span></div>
-              <div class="hero-stat"><strong>100+</strong><span>Students Trained</span></div>
-              <div class="hero-stat"><strong>Projects</strong><span>Focused Learning</span></div>
+              <div class="hero-stat"><strong>Live Online</strong><span>Interactive Batches</span></div>
+              <div class="hero-stat"><strong>Small Batches</strong><span>Personal Attention</span></div>
+              <div class="hero-stat"><strong>1-on-1 Support</strong><span>Doubt Solving</span></div>
             </div>
           </div>
           <div class="col-lg-5 reveal">
             <div class="hero-visual">
-              <div class="hero-orbit"><div class="hero-core"><div class="hero-core-inner">
-                <i class="bi bi-code-slash"></i><strong>Learn • Code • Build</strong>
-                <span class="text-muted-custom small">Your learning journey starts here</span>
-              </div></div></div>
-              <div class="floating-chip chip-one"><i class="bi bi-laptop me-2 text-info"></i>IT Training</div>
+              <div class="hero-orbit">
+                <div class="hero-core">
+                  <div class="hero-core-inner">
+                    <i class="bi bi-code-slash"></i>
+                    <strong>Learn • Code • Build</strong>
+                    <span class="text-muted-custom small">Your learning journey starts here</span>
+                  </div>
+                </div>
+              </div>
+              <div class="floating-chip chip-one"><i class="bi bi-camera-video me-2 text-info"></i>Live Online</div>
               <div class="floating-chip chip-two"><i class="bi bi-braces me-2 text-warning"></i>Programming</div>
               <div class="floating-chip chip-three"><i class="bi bi-rocket-takeoff me-2 text-info"></i>Real Projects</div>
             </div>
@@ -2009,53 +2139,71 @@
       </div>
     </section>
 
+    <!-- 2027 ADMISSIONS BANNER -->
+    <div class="admission-banner" aria-label="2027 Admissions Announcement">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 text-center text-md-start">
+          <div class="admission-banner-text">
+            <span class="live-dot" aria-hidden="true"></span>
+            2027 Live Online Batches Open — <span class="text-gold">Small Batch Personal Attention &amp; Free Demo Session</span>
+          </div>
+          <a href="#contact" class="btn btn-gold btn-sm px-4 py-2 text-nowrap">
+            Reserve Seat <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
     <!-- ABOUT -->
     <section class="about-section" id="about">
       <div class="container">
         <div class="row align-items-center g-5">
 
-          <!-- LEFT: ANIMATED 3D LOGO -->
+          <!-- LEFT: ANIMATED 3D VISUAL -->
           <div class="col-lg-5 reveal">
-            <div class="about-visual">
+            <div class="about-visual" id="aboutVisual">
               <div class="about-glow"></div>
-              <div class="about-orbit orbit-one"></div>
-              <div class="about-orbit orbit-two"></div>
-
-              <div class="floating-icon icon-code">
-                <i class="bi bi-code-slash"></i>
+              <div class="about-orbit orbit-three"></div>
+              <div class="about-orbit orbit-one">
+                <span class="orbit-dot" aria-hidden="true"></span>
+              </div>
+              <div class="about-orbit orbit-two">
+                <span class="orbit-dot orbit-dot--blue" aria-hidden="true"></span>
               </div>
 
-              <div class="floating-icon icon-laptop">
+              <div class="floating-icon icon-code" aria-hidden="true">
+                <i class="bi bi-code"></i>
+              </div>
+
+              <div class="floating-icon icon-laptop" aria-hidden="true">
                 <i class="bi bi-laptop"></i>
               </div>
 
-              <div class="floating-icon icon-light">
+              <div class="floating-icon icon-light" aria-hidden="true">
                 <i class="bi bi-lightbulb"></i>
               </div>
 
-              <div class="about-logo-card">
+              <div class="about-logo-card" id="aboutLogoCard">
                 <div class="logo-inner-glow"></div>
-                <img
-                  src="kriyash_assets/kriyash-logo.webp"
-                  alt="KRIYASH Technologies Logo"
-                  class="about-logo-img"
-                  loading="lazy"
-                >
+                <div class="about-chip-emblem" aria-hidden="true">
+                  <i class="bi bi-cpu"></i>
+                </div>
+                <div class="about-brand-wordmark">KRIYASH</div>
                 <div class="logo-bottom-line"></div>
               </div>
 
               <div class="logo-badge">
-                <span class="badge-icon">
-                  <i class="bi bi-stars"></i>
-                </span>
+                <span class="badge-icon"><i class="bi bi-award-fill"></i></span>
                 <span>Learn <span class="badge-dot">•</span> Code <span class="badge-dot">•</span> Build</span>
               </div>
 
               <div class="about-mini-card">
-                <i class="bi bi-mortarboard-fill"></i>
+                <div class="skill-badge-icon" aria-hidden="true">
+                  <i class="bi bi-patch-check-fill"></i>
+                </div>
                 <div>
-                  <strong>Learn With Purpose</strong>
-                  <small>Build Real-World Skills</small>
+                  <strong>Skill-First</strong>
+                  <small>Project-based learning</small>
                 </div>
               </div>
             </div>
@@ -2064,27 +2212,19 @@
           <!-- RIGHT: ABOUT CONTENT -->
           <div class="col-lg-7 reveal">
             <div class="about-content">
-              <span class="section-kicker about-kicker">
-                <span class="kicker-line"></span>
-                ABOUT KRIYASH TECHNOLOGIES
-              </span>
+              <span class="section-kicker">About KRIYASH Technologies</span>
 
-              <h2 class="section-title about-title">
+              <h2 class="section-title">
                 Knowledge becomes powerful when you <span class="gradient-text">apply it.</span>
               </h2>
 
-              <p class="section-description about-description">
-                KRIYASH Technologies is focused on practical IT education
-                and software development. Our goal is to make technology
-                easier to understand through clear concepts, coding practice,
-                assignments and real-world projects.
+              <p class="section-description">
+                KRIYASH Technologies is focused on practical IT education and software development. Our goal is to make technology easier to understand through clear concepts, coding practice, assignments and real-world projects.
               </p>
 
               <div class="about-features">
                 <div class="about-feature">
-                  <div class="feature-icon">
-                    <i class="bi bi-book-half"></i>
-                  </div>
+                  <div class="feature-icon"><i class="bi bi-book-half"></i></div>
                   <div>
                     <h6>Concept-Based Teaching</h6>
                     <p>Understand concepts with clarity.</p>
@@ -2092,9 +2232,7 @@
                 </div>
 
                 <div class="about-feature">
-                  <div class="feature-icon">
-                    <i class="bi bi-code-square"></i>
-                  </div>
+                  <div class="feature-icon"><i class="bi bi-code-square"></i></div>
                   <div>
                     <h6>Hands-on Coding</h6>
                     <p>Learn by writing real code.</p>
@@ -2102,9 +2240,7 @@
                 </div>
 
                 <div class="about-feature">
-                  <div class="feature-icon">
-                    <i class="bi bi-journal-check"></i>
-                  </div>
+                  <div class="feature-icon"><i class="bi bi-journal-check"></i></div>
                   <div>
                     <h6>Practical Assignments</h6>
                     <p>Improve skills through practice.</p>
@@ -2112,9 +2248,7 @@
                 </div>
 
                 <div class="about-feature">
-                  <div class="feature-icon">
-                    <i class="bi bi-rocket-takeoff"></i>
-                  </div>
+                  <div class="feature-icon"><i class="bi bi-rocket-takeoff"></i></div>
                   <div>
                     <h6>Real-World Projects</h6>
                     <p>Turn your knowledge into solutions.</p>
@@ -2123,12 +2257,11 @@
               </div>
 
               <div class="about-actions">
-                <a href="#contact" class="btn btn-brand about-cta">
-                  Start Learning
-                  <i class="bi bi-arrow-up-right ms-2"></i>
+                <a href="#contact" class="btn btn-brand">
+                  Start Learning <i class="bi bi-arrow-up-right"></i>
                 </a>
                 <span class="about-tagline">
-                  <i class="bi bi-check-circle-fill"></i>
+                  <i class="bi bi-check-circle-fill text-gold"></i>
                   Learn Today. Build Tomorrow.
                 </span>
               </div>
@@ -2140,11 +2273,11 @@
     </section>
 
     <!-- TRAINER SECTION -->
-    <section class="section section-alt" id="trainer">
+    <section class="section-alt" id="trainer">
       <div class="container">
-        <div class="row align-items-center g-4">
+        <div class="row align-items-center g-5">
 
-          <!-- Animated Trainer Profile -->
+          <!-- Trainer Profile Card -->
           <div class="col-lg-4 text-center reveal">
             <div class="trainer-profile-card">
               <img src="kriyash_assets/kriyash-logo.webp"
@@ -2162,45 +2295,40 @@
               </div>
 
               <div class="profile-status">
-                <i class="bi bi-patch-check-fill"></i> Your Learning Guide
+                <i class="bi bi-patch-check-fill me-1"></i> Your Learning Guide
               </div>
             </div>
           </div>
 
           <!-- Trainer Details -->
           <div class="col-lg-8 reveal">
-            <span class="section-kicker">
-              <i class="bi bi-person-badge-fill"></i> YOUR TRAINER
-            </span>
+            <span class="section-kicker">Your Trainer</span>
 
             <h2 class="section-title mb-2">
               Learn with <span class="text-gold">Yashwant Ghole</span>
             </h2>
 
-            <h6 class="text-gold mb-3">
-              Full Stack Software Trainer & Developer
+            <h6 class="text-gold fw-semibold mb-3">
+              Full Stack Software Trainer &amp; Developer
             </h6>
 
-            <p class="text-muted-custom mb-3">
-              Helping students become confident programmers through practical
-              IT training, logical thinking and real-world projects.
+            <p class="section-description mb-4">
+              Helping students become confident programmers through practical IT training, logical thinking and real-world projects.
             </p>
 
-            <div class="d-flex flex-wrap gap-3 mb-3">
-              <div class="glass-card px-3 py-2">
-                <strong class="text-gold">5+ Years</strong>
-                <small class="text-muted-custom d-block">Experience</small>
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <div class="trainer-stat-card">
+                <strong class="text-gold d-block fs-5">5+ Years</strong>
+                <small class="text-muted-custom">Teaching Experience</small>
               </div>
-
-              <div class="glass-card px-3 py-2">
-                <strong class="text-gold">100+ Students</strong>
-                <small class="text-muted-custom d-block">Trained</small>
+              <div class="trainer-stat-card">
+                <strong class="text-gold d-block fs-5">100+ Students</strong>
+                <small class="text-muted-custom">Trained &amp; Mentored</small>
               </div>
             </div>
 
-            <p class="fw-bold mb-2">Technologies</p>
-
-            <div class="trainer-skills mb-3">
+            <p class="fw-bold small text-uppercase text-muted-custom mb-2" style="letter-spacing:0.1em">Technologies</p>
+            <div class="trainer-skills mb-4">
               <span>Java</span>
               <span>Spring Boot</span>
               <span>Python</span>
@@ -2209,25 +2337,23 @@
               <span>Bootstrap</span>
             </div>
 
-            <p class="text-muted-custom mb-3">
+            <p class="text-muted-custom mb-2">
               <i class="bi bi-lightbulb-fill text-gold me-2"></i>
-              Learn practical skills, build real applications and gain confidence.
-              Our focus is on knowledge, not just certificates.
+              Learn practical skills, build real applications and gain confidence. Our focus is on knowledge, not just certificates.
             </p>
 
-            <h6 class="text-gold fw-semibold mb-3">
+            <h6 class="text-gold fw-semibold mb-4">
               Beginner Today. Skilled Developer Tomorrow!
             </h6>
 
-            <div class="d-flex flex-wrap gap-2">
-              <a href="#courses" class="btn btn-gold px-4">
-                Explore Courses <i class="bi bi-arrow-right ms-1"></i>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#courses" class="btn btn-gold px-4 py-2">
+                Explore Courses <i class="bi bi-arrow-right"></i>
               </a>
-
               <a href="https://wa.me/917350059415?text=Hello%2C%20I%20want%20to%20join%20KRIYASH%20Technologies."
                  target="_blank" rel="noopener noreferrer"
-                 class="btn btn-outline-light px-4">
-                <i class="bi bi-whatsapp me-1"></i> Join Now
+                 class="btn btn-outline-brand px-4 py-2">
+                <i class="bi bi-whatsapp"></i> Join Now
               </a>
             </div>
           </div>
@@ -2236,21 +2362,63 @@
       </div>
     </section>
 
+    <!-- LIVE ONLINE TRAINING MODE -->
+    <section id="training-mode">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-kicker">Training Mode</span>
+          <h2 class="section-title">
+            Live Online Classes with <span class="gradient-text">Personal Attention</span>
+          </h2>
+          <p class="section-subtitle">
+            Every student gets direct trainer guidance, live code walkthroughs, and dedicated doubt-solving so no one is left behind.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="surface-card mode-card">
+              <div class="icon-box mb-3"><i class="bi bi-camera-video-fill"></i></div>
+              <h5>Live Interactive Sessions</h5>
+              <p>Real-time teaching with live screen-sharing, step-by-step coding, and active Q&amp;A.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="surface-card mode-card">
+              <div class="icon-box mb-3"><i class="bi bi-people-fill"></i></div>
+              <h5>Small Batch Size</h5>
+              <p>Limited students per batch so every learner receives focused individual attention.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="surface-card mode-card">
+              <div class="icon-box mb-3"><i class="bi bi-journal-code"></i></div>
+              <h5>Notes &amp; Assignments</h5>
+              <p>Structured practice exercises, coding tasks, and clear notes after each session.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="surface-card mode-card">
+              <div class="icon-box mb-3"><i class="bi bi-chat-square-heart-fill"></i></div>
+              <h5>1-on-1 Doubt Solving</h5>
+              <p>Dedicated debugging help and concept revision whenever you get stuck in code.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- IT COURSES -->
-    <section class="section-space" id="courses">
+    <section class="section-alt" id="courses">
       <div class="container">
 
         <div class="text-center mb-4 reveal">
-          <div class="section-kicker">
-            <i class="bi bi-stars"></i>
-            Build Your Tech Skills
-          </div>
-          <h2 class="section-title mt-2">
+          <span class="section-kicker">Build Your Tech Skills</span>
+          <h2 class="section-title">
             Explore <span class="text-gold">IT Courses</span>
           </h2>
           <p class="section-subtitle">
-            Learn programming step by step with practical sessions,
-            coding exercises, real-world assignments and project-based learning.
+            Learn programming step by step with practical sessions, coding exercises, real-world assignments and project-based learning.
           </p>
         </div>
 
@@ -2284,21 +2452,16 @@
               </div>
               <div class="card-body">
                 <h5>C Programming</h5>
-                <p>
-                  Develop strong programming logic through
-                  variables, operators, conditions, loops,
-                  arrays, functions and practical programs.
-                </p>
+                <p>Develop strong programming logic through variables, operators, conditions, loops, arrays, functions and practical programs.</p>
                 <div class="course-highlights">
-                  <span><i class="bi bi-check-circle"></i> Basics</span>
-                  <span><i class="bi bi-check-circle"></i> Logic Building</span>
-                  <span><i class="bi bi-check-circle"></i> Practical</span>
+                  <span><i class="bi bi-check-circle-fill"></i> Basics</span>
+                  <span><i class="bi bi-check-circle-fill"></i> Logic Building</span>
+                  <span><i class="bi bi-check-circle-fill"></i> Practical</span>
                 </div>
                 <button class="course-enquire-btn syllabus-btn" type="button"
                         data-course="C Programming"
                         data-syllabus="c-syllabus.html">
-                  Enquire & View Syllabus
-                  <i class="bi bi-arrow-right"></i>
+                  Enquire &amp; View Syllabus <i class="bi bi-arrow-right"></i>
                 </button>
               </div>
             </div>
@@ -2315,21 +2478,16 @@
               </div>
               <div class="card-body">
                 <h5>Core Java</h5>
-                <p>
-                  Master Java programming, OOP concepts,
-                  classes, objects, inheritance, polymorphism,
-                  abstraction, exceptions and collections.
-                </p>
+                <p>Master Java programming, OOP concepts, classes, objects, inheritance, polymorphism, abstraction, exceptions and collections.</p>
                 <div class="course-highlights">
-                  <span><i class="bi bi-check-circle"></i> OOP</span>
-                  <span><i class="bi bi-check-circle"></i> Collections</span>
-                  <span><i class="bi bi-check-circle"></i> Programs</span>
+                  <span><i class="bi bi-check-circle-fill"></i> OOP</span>
+                  <span><i class="bi bi-check-circle-fill"></i> Collections</span>
+                  <span><i class="bi bi-check-circle-fill"></i> Programs</span>
                 </div>
                 <button class="course-enquire-btn syllabus-btn" type="button"
                         data-course="Core Java"
                         data-syllabus="core-java-syllabus.html">
-                  Enquire & View Syllabus
-                  <i class="bi bi-arrow-right"></i>
+                  Enquire &amp; View Syllabus <i class="bi bi-arrow-right"></i>
                 </button>
               </div>
             </div>
@@ -2345,22 +2503,17 @@
                 <span class="course-category">ADVANCED JAVA</span>
               </div>
               <div class="card-body">
-                <h5>Advanced Java & JDBC</h5>
-                <p>
-                  Learn JDBC connectivity, Servlets,
-                  RequestDispatcher, session management,
-                  MySQL integration and complete CRUD projects.
-                </p>
+                <h5>Advanced Java &amp; JDBC</h5>
+                <p>Learn JDBC connectivity, Servlets, RequestDispatcher, session management, MySQL integration and complete CRUD projects.</p>
                 <div class="course-highlights">
-                  <span><i class="bi bi-check-circle"></i> JDBC</span>
-                  <span><i class="bi bi-check-circle"></i> Servlet</span>
-                  <span><i class="bi bi-check-circle"></i> CRUD</span>
+                  <span><i class="bi bi-check-circle-fill"></i> JDBC</span>
+                  <span><i class="bi bi-check-circle-fill"></i> Servlet</span>
+                  <span><i class="bi bi-check-circle-fill"></i> CRUD</span>
                 </div>
                 <button class="course-enquire-btn syllabus-btn" type="button"
                         data-course="Advanced Java & JDBC"
                         data-syllabus="java-syllabus.html">
-                  Enquire & View Syllabus
-                  <i class="bi bi-arrow-right"></i>
+                  Enquire &amp; View Syllabus <i class="bi bi-arrow-right"></i>
                 </button>
               </div>
             </div>
@@ -2377,21 +2530,16 @@
               </div>
               <div class="card-body">
                 <h5>Web Development</h5>
-                <p>
-                  Build responsive and modern websites
-                  using HTML, CSS, JavaScript, Bootstrap
-                  and practical website development projects.
-                </p>
+                <p>Build responsive and modern websites using HTML, CSS, JavaScript, Bootstrap and practical website development projects.</p>
                 <div class="course-highlights">
-                  <span><i class="bi bi-check-circle"></i> HTML & CSS</span>
-                  <span><i class="bi bi-check-circle"></i> JavaScript</span>
-                  <span><i class="bi bi-check-circle"></i> Bootstrap</span>
+                  <span><i class="bi bi-check-circle-fill"></i> HTML &amp; CSS</span>
+                  <span><i class="bi bi-check-circle-fill"></i> JavaScript</span>
+                  <span><i class="bi bi-check-circle-fill"></i> Bootstrap</span>
                 </div>
                 <button class="course-enquire-btn syllabus-btn" type="button"
                         data-course="Web Development"
                         data-syllabus="web-development-syllabus.html">
-                  Enquire & View Syllabus
-                  <i class="bi bi-arrow-right"></i>
+                  Enquire &amp; View Syllabus <i class="bi bi-arrow-right"></i>
                 </button>
               </div>
             </div>
@@ -2408,21 +2556,16 @@
               </div>
               <div class="card-body">
                 <h5>Python Programming</h5>
-                <p>
-                  Start learning Python from fundamentals
-                  to data structures, functions, OOP,
-                  problem-solving and real-world projects.
-                </p>
+                <p>Start learning Python from fundamentals to data structures, functions, OOP, problem-solving and real-world projects.</p>
                 <div class="course-highlights">
-                  <span><i class="bi bi-check-circle"></i> Python Basics</span>
-                  <span><i class="bi bi-check-circle"></i> OOP</span>
-                  <span><i class="bi bi-check-circle"></i> Projects</span>
+                  <span><i class="bi bi-check-circle-fill"></i> Python Basics</span>
+                  <span><i class="bi bi-check-circle-fill"></i> OOP</span>
+                  <span><i class="bi bi-check-circle-fill"></i> Projects</span>
                 </div>
                 <button class="course-enquire-btn syllabus-btn" type="button"
                         data-course="Python Programming"
                         data-syllabus="python-syllabus.html">
-                  Enquire & View Syllabus
-                  <i class="bi bi-arrow-right"></i>
+                  Enquire &amp; View Syllabus <i class="bi bi-arrow-right"></i>
                 </button>
               </div>
             </div>
@@ -2439,21 +2582,16 @@
               </div>
               <div class="card-body">
                 <h5>Java Full Stack Development</h5>
-                <p>
-                  Follow a practical development path covering
-                  frontend technologies, Java backend,
-                  database connectivity and project development.
-                </p>
+                <p>Follow a practical development path covering frontend technologies, Java backend, database connectivity and project development.</p>
                 <div class="course-highlights">
-                  <span><i class="bi bi-check-circle"></i> Frontend</span>
-                  <span><i class="bi bi-check-circle"></i> Backend</span>
-                  <span><i class="bi bi-check-circle"></i> Database</span>
+                  <span><i class="bi bi-check-circle-fill"></i> Frontend</span>
+                  <span><i class="bi bi-check-circle-fill"></i> Backend</span>
+                  <span><i class="bi bi-check-circle-fill"></i> Database</span>
                 </div>
                 <button class="course-enquire-btn syllabus-btn" type="button"
                         data-course="Java Full Stack Development"
                         data-syllabus="java-syllabus.html">
-                  Enquire & View Syllabus
-                  <i class="bi bi-arrow-right"></i>
+                  Enquire &amp; View Syllabus <i class="bi bi-arrow-right"></i>
                 </button>
               </div>
             </div>
@@ -2464,15 +2602,15 @@
     </section>
 
     <!-- SCHOOL CODING SECTION -->
-    <section class="school-section py-5" id="school-courses">
+    <section id="school-courses">
       <div class="container">
 
         <div class="text-center mb-5 reveal">
           <span class="section-kicker">Coding for Young Minds</span>
-          <h2 class="section-title mt-3">
+          <h2 class="section-title">
             School <span class="gradient-text">Coding Courses</span>
           </h2>
-          <p class="section-description mx-auto">
+          <p class="section-subtitle">
             Learn coding, improve logical thinking and create exciting projects!
           </p>
         </div>
@@ -2480,8 +2618,8 @@
         <div class="row g-4 justify-content-center">
 
           <!-- CLASS 7 -->
-          <div class="col-xl-3 col-md-6 col-sm-6">
-            <article class="school-card" data-course="7th Standard Coding">
+          <div class="col-xl-3 col-md-6 reveal">
+            <article class="school-card" data-course="School Coding - 7th Standard">
               <div class="school-img">
                 <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700"
                      alt="School students learning" loading="lazy">
@@ -2497,15 +2635,15 @@
                   <li>Logic Building</li>
                 </ul>
                 <button class="school-btn" type="button">
-                  Enquire Now <i class="bi bi-arrow-right"></i>
+                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
                 </button>
               </div>
             </article>
           </div>
 
           <!-- CLASS 8 -->
-          <div class="col-xl-3 col-md-6 col-sm-6">
-            <article class="school-card" data-course="8th Standard Coding">
+          <div class="col-xl-3 col-md-6 reveal">
+            <article class="school-card" data-course="School Coding - 8th Standard">
               <div class="school-img">
                 <img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?w=700"
                      alt="Student learning with books" loading="lazy">
@@ -2517,19 +2655,19 @@
                 <p>Build creativity through coding, animations and games.</p>
                 <ul>
                   <li>Advanced Scratch</li>
-                  <li>Animations & Games</li>
+                  <li>Animations &amp; Games</li>
                   <li>Mini Projects</li>
                 </ul>
                 <button class="school-btn" type="button">
-                  Enquire Now <i class="bi bi-arrow-right"></i>
+                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
                 </button>
               </div>
             </article>
           </div>
 
           <!-- CLASS 9 -->
-          <div class="col-xl-3 col-md-6 col-sm-6">
-            <article class="school-card" data-course="9th Standard Python Coding">
+          <div class="col-xl-3 col-md-6 reveal">
+            <article class="school-card" data-course="School Coding - 9th Standard">
               <div class="school-img">
                 <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
                      alt="Student using computer" loading="lazy">
@@ -2541,19 +2679,19 @@
                 <p>Discover Python programming and develop coding skills.</p>
                 <ul>
                   <li>Python Fundamentals</li>
-                  <li>Loops & Conditions</li>
+                  <li>Loops &amp; Conditions</li>
                   <li>Practical Programs</li>
                 </ul>
                 <button class="school-btn" type="button">
-                  Enquire Now <i class="bi bi-arrow-right"></i>
+                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
                 </button>
               </div>
             </article>
           </div>
 
           <!-- CLASS 10 -->
-          <div class="col-xl-3 col-md-6 col-sm-6">
-            <article class="school-card" data-course="10th Standard Web Development">
+          <div class="col-xl-3 col-md-6 reveal">
+            <article class="school-card" data-course="School Coding - 10th Standard">
               <div class="school-img">
                 <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
                      alt="Web development on laptop" loading="lazy">
@@ -2564,12 +2702,12 @@
                 <h3>10th Standard</h3>
                 <p>Create your own websites and learn web development.</p>
                 <ul>
-                  <li>HTML & CSS</li>
+                  <li>HTML &amp; CSS</li>
                   <li>JavaScript Basics</li>
                   <li>Website Projects</li>
                 </ul>
                 <button class="school-btn" type="button">
-                  Enquire Now <i class="bi bi-arrow-right"></i>
+                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
                 </button>
               </div>
             </article>
@@ -2580,17 +2718,38 @@
     </section>
 
     <!-- SERVICES -->
-    <section class="about-section" id="services">
+    <section class="section-alt" id="services">
       <div class="container">
         <div class="text-center mb-5 reveal">
           <span class="section-kicker">What We Do</span>
           <h2 class="section-title">Technology <span class="gradient-text">Services</span></h2>
-          <p class="section-description mx-auto">From learning technology to building digital solutions, turn your ideas into working products.</p>
+          <p class="section-subtitle">From learning technology to building digital solutions, turn your ideas into working products.</p>
         </div>
         <div class="row g-4">
-          <div class="col-md-4 reveal"><div class="surface-card service-card"><div class="icon-box mb-4"><i class="bi bi-globe2"></i></div><h3 class="h4">Business Websites</h3><p>Professional, responsive websites to present your business, services and contact information online.</p><a href="#contact" class="text-info fw-bold">Discuss your website <i class="bi bi-arrow-up-right"></i></a></div></div>
-          <div class="col-md-4 reveal"><div class="surface-card service-card"><div class="icon-box mb-4"><i class="bi bi-person-badge"></i></div><h3 class="h4">Portfolio Websites</h3><p>Personal portfolios to showcase your skills, projects, achievements and professional profile.</p><a href="#contact" class="text-info fw-bold">Build your portfolio <i class="bi bi-arrow-up-right"></i></a></div></div>
-          <div class="col-md-4 reveal"><div class="surface-card service-card"><div class="icon-box mb-4"><i class="bi bi-window-stack"></i></div><h3 class="h4">Custom Web Applications</h3><p>Purpose-built web applications and database-driven solutions based on your requirements.</p><a href="#contact" class="text-info fw-bold">Plan an application <i class="bi bi-arrow-up-right"></i></a></div></div>
+          <div class="col-md-4 reveal">
+            <div class="surface-card service-card">
+              <div class="icon-box mb-4"><i class="bi bi-globe2"></i></div>
+              <h3 class="h4">Business Websites</h3>
+              <p>Professional, responsive websites to present your business, services and contact information online.</p>
+              <a href="#contact" class="service-link">Discuss your website <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-4 reveal">
+            <div class="surface-card service-card">
+              <div class="icon-box mb-4"><i class="bi bi-person-badge"></i></div>
+              <h3 class="h4">Portfolio Websites</h3>
+              <p>Personal portfolios to showcase your skills, projects, achievements and professional profile.</p>
+              <a href="#contact" class="service-link">Build your portfolio <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-4 reveal">
+            <div class="surface-card service-card">
+              <div class="icon-box mb-4"><i class="bi bi-window-stack"></i></div>
+              <h3 class="h4">Custom Web Applications</h3>
+              <p>Purpose-built web applications and database-driven solutions based on your requirements.</p>
+              <a href="#contact" class="service-link">Plan an application <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2601,342 +2760,581 @@
         <div class="text-center mb-5 reveal">
           <span class="section-kicker">Simple Learning Journey</span>
           <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
-          <p class="section-description mx-auto">A clear process from your first enquiry to practical learning.</p>
+          <p class="section-subtitle">A clear process from your first enquiry to practical learning.</p>
         </div>
         <div class="row g-4">
-          <div class="col-md-3 reveal"><div class="surface-card p-4"><div class="step-number">01</div><h3 class="h5">Make an Enquiry</h3><p class="text-muted-custom small mb-0">Tell us which course or service interests you.</p></div></div>
-          <div class="col-md-3 reveal"><div class="surface-card p-4"><div class="step-number">02</div><h3 class="h5">Discuss Your Goal</h3><p class="text-muted-custom small mb-0">Understand the course, learning plan and requirements.</p></div></div>
-          <div class="col-md-3 reveal"><div class="surface-card p-4"><div class="step-number">03</div><h3 class="h5">Start Learning</h3><p class="text-muted-custom small mb-0">Learn concepts and practise with guided exercises.</p></div></div>
-          <div class="col-md-3 reveal"><div class="surface-card p-4"><div class="step-number">04</div><h3 class="h5">Build Projects</h3><p class="text-muted-custom small mb-0">Apply your skills through practical projects.</p></div></div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="surface-card p-4">
+              <div class="step-number">01</div>
+              <h3 class="h5 text-white">Make an Enquiry</h3>
+              <p class="text-muted-custom small mb-0">Tell us which course or service interests you.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="surface-card p-4">
+              <div class="step-number">02</div>
+              <h3 class="h5 text-white">Discuss Your Goal</h3>
+              <p class="text-muted-custom small mb-0">Understand the course, learning plan and requirements.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="surface-card p-4">
+              <div class="step-number">03</div>
+              <h3 class="h5 text-white">Start Learning</h3>
+              <p class="text-muted-custom small mb-0">Learn concepts and practise with guided live exercises.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal">
+            <div class="surface-card p-4">
+              <div class="step-number">04</div>
+              <h3 class="h5 text-white">Build Projects</h3>
+              <p class="text-muted-custom small mb-0">Apply your skills through practical projects.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="about-section" id="faq">
+    <section class="section-alt" id="faq">
       <div class="container">
         <div class="text-center mb-5 reveal">
           <span class="section-kicker">Need Help?</span>
           <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
         </div>
-        <div class="row justify-content-center"><div class="col-lg-9 reveal"><div class="accordion" id="faqAccordion">
-          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true">Are the courses practical?</button></h3><div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">The training approach focuses on concepts, coding practice, assignments and practical project work.</div></div></div>
-          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false">Are online classes available?</button></h3><div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Online training can be discussed during your enquiry. Contact us to confirm the available batch and schedule.</div></div></div>
-          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false">How can I view a course syllabus?</button></h3><div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Choose a course, complete the enquiry form and continue to WhatsApp. The syllabus is made available after you confirm that you sent the enquiry. This confirmation is visitor-reported and is not automatically verified by WhatsApp.</div></div></div>
-          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false">Can I enquire about website development?</button></h3><div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes. Share your project idea, required features and contact details through the enquiry form.</div></div></div>
-        </div></div></div>
+        <div class="row justify-content-center">
+          <div class="col-lg-9 reveal">
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true">Are the courses practical?</button></h3>
+                <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">The training approach focuses on concepts, coding practice, assignments and practical project work.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false">How do Live Online classes work?</button></h3>
+                <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">All batches are conducted Live Online with small group sizes to guarantee 100% personal attention, live screen-sharing, interactive coding, and 1-on-1 doubt solving. Contact us to book a free demo session.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false">How can I view a course syllabus?</button></h3>
+                <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Choose a course, complete the enquiry form and continue to WhatsApp. The syllabus is made available after you confirm that you sent the enquiry. This confirmation is visitor-reported and is not automatically verified by WhatsApp.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false">Can I enquire about website development?</button></h3>
+                <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Yes. Share your project idea, required features and contact details through the enquiry form.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="contact-section" id="contact">
-      <div class="container"><div class="row g-5 align-items-center">
-        <div class="col-lg-5 reveal">
-          <span class="section-kicker">Let's Connect</span>
-          <h2 class="section-title">Ready to start your <span class="gradient-text">journey?</span></h2>
-          <p class="section-description">Tell us about your learning goal or project. We will be happy to discuss the next steps.</p>
-          <a class="contact-link" href="tel:+917350059415"><i class="bi bi-telephone-fill"></i><span>7350059415</span></a>
-          <a class="contact-link" href="tel:+917208921898"><i class="bi bi-telephone-fill"></i><span>7208921898</span></a>
-          <a class="contact-link" href="mailto:kriyashtechnologies@gmail.com"><i class="bi bi-envelope-fill"></i><span>kriyashtechnologies@gmail.com</span></a>
-          <a class="contact-link" href="https://wa.me/917350059415" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i><span>Chat on WhatsApp</span></a>
-        </div>
-        <div class="col-lg-7 reveal"><div class="contact-panel">
-          <h3 class="h4 mb-4">Send an Enquiry</h3>
-          <form id="contactForm" novalidate>
-            <div class="row g-3">
-              <div class="col-md-6"><label for="contactName" class="form-label">Your Name *</label><input type="text" class="form-control" id="contactName" name="name" placeholder="Enter your name" minlength="2" maxlength="60" autocomplete="name" required><div class="invalid-feedback">Please enter a name (at least 2 characters).</div></div>
-              <div class="col-md-6"><label for="contactPhone" class="form-label">Mobile Number *</label><input type="tel" class="form-control" id="contactPhone" name="phone" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel" maxlength="15" required><div class="invalid-feedback">Enter a valid 10-digit Indian mobile number.</div></div>
-              <div class="col-12"><label for="contactEmail" class="form-label">Email (Optional)</label><input type="email" class="form-control" id="contactEmail" name="email" placeholder="Enter Email" maxlength="100" autocomplete="email"><div class="invalid-feedback">Please enter a valid email address.</div></div>
-              <div class="col-12"><label for="contactCourse" class="form-label">Interested In *</label><select class="form-select" id="contactCourse" name="course" required><option value="">Select course or service</option><option>C Programming</option><option>Core Java</option><option>Advanced Java & JDBC</option><option>Web Development</option><option>Python Programming</option><option>Java Full Stack Development</option><option>School Coding - 7th Standard</option><option>School Coding - 8th Standard</option><option>School Coding - 9th Standard</option><option>School Coding - 10th Standard</option><option>Website Development</option><option>Custom Web Application</option><option>Other</option></select><div class="invalid-feedback">Please select a course or service.</div></div>
-              <div class="col-12"><label for="contactMessage" class="form-label">Your Message</label><textarea class="form-control" id="contactMessage" name="message" rows="4" maxlength="1000" placeholder="Tell us what you want to learn or build..."></textarea></div>
-              <div class="col-12">
-                <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="saveDraftConsent"><label class="form-check-label small text-muted-custom" for="saveDraftConsent">Save my unfinished enquiry draft on this device for convenience.</label></div>
-                <button class="btn btn-brand w-100" type="submit">Continue to WhatsApp <i class="bi bi-whatsapp ms-1"></i></button>
-                <small class="text-muted-custom d-block mt-3">WhatsApp will open with your enquiry message. Review and send it there. Your enquiry is not submitted until you press Send in WhatsApp.</small>
-                <div class="form-status mt-2" id="contactFormStatus" role="status" aria-live="polite"></div>
-              </div>
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5 reveal">
+            <span class="section-kicker">Let's Connect</span>
+            <h2 class="section-title">Ready to start your <span class="gradient-text">journey?</span></h2>
+            <p class="section-description mb-4">Tell us about your learning goal or project. We will be happy to discuss the next steps and schedule a free demo session.</p>
+            <a class="contact-link" href="tel:+917350059415"><i class="bi bi-telephone-fill"></i><span><strong class="d-block text-white small">Primary Phone</strong>7350059415</span></a>
+            <a class="contact-link" href="tel:+917208921898"><i class="bi bi-phone-fill"></i><span><strong class="d-block text-white small">Alternate Phone</strong>7208921898</span></a>
+            <a class="contact-link" href="mailto:kriyashtechnologies@gmail.com"><i class="bi bi-envelope-fill"></i><span class="text-break"><strong class="d-block text-white small">Email</strong>kriyashtechnologies@gmail.com</span></a>
+            <a class="contact-link" href="https://wa.me/917350059415" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i><span><strong class="d-block text-white small">WhatsApp</strong>Chat directly with Trainer</span></a>
+          </div>
+          <div class="col-lg-7 reveal">
+            <div class="contact-panel">
+              <h3 class="h4 text-white mb-4">Send an Enquiry</h3>
+              <!-- Zero-Backend Netlify Forms + WhatsApp Handoff -->
+              <form id="contactForm" name="kriyash-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+                <input type="hidden" name="form-name" value="kriyash-enquiry">
+                <p class="d-none">
+                  <label>Don’t fill this out if you’re human: <input name="bot-field"></label>
+                </p>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contactName" class="form-label">Your Name *</label>
+                    <input type="text" class="form-control" id="contactName" name="name" placeholder="Enter your name" minlength="2" maxlength="60" autocomplete="name" required>
+                    <div class="invalid-feedback">Please enter a name (at least 2 characters).</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contactPhone" class="form-label">Mobile Number *</label>
+                    <input type="tel" class="form-control" id="contactPhone" name="phone" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel" maxlength="15" required>
+                    <div class="invalid-feedback">Enter a valid 10-digit Indian mobile number.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactEmail" class="form-label">Email (Optional)</label>
+                    <input type="email" class="form-control" id="contactEmail" name="email" placeholder="Enter Email" maxlength="100" autocomplete="email">
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactCourse" class="form-label">Interested In *</label>
+                    <select class="form-select" id="contactCourse" name="course" required>
+                      <option value="">Select course or service</option>
+                      <option>C Programming</option>
+                      <option>Core Java</option>
+                      <option>Advanced Java &amp; JDBC</option>
+                      <option>Web Development</option>
+                      <option>Python Programming</option>
+                      <option>Java Full Stack Development</option>
+                      <option>School Coding - 7th Standard</option>
+                      <option>School Coding - 8th Standard</option>
+                      <option>School Coding - 9th Standard</option>
+                      <option>School Coding - 10th Standard</option>
+                      <option>Website Development</option>
+                      <option>Custom Web Application</option>
+                      <option>Other</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a course or service.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactMessage" class="form-label">Your Message</label>
+                    <textarea class="form-control" id="contactMessage" name="message" rows="4" maxlength="1000" placeholder="Tell us what you want to learn or build..."></textarea>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check mb-3">
+                      <input class="form-check-input" type="checkbox" id="saveDraftConsent">
+                      <label class="form-check-label small text-muted-custom" for="saveDraftConsent">Save my unfinished enquiry draft on this device for convenience.</label>
+                    </div>
+                    <button class="btn btn-brand w-100 py-3" type="submit">
+                      Submit &amp; Continue to WhatsApp <i class="bi bi-whatsapp"></i>
+                    </button>
+                    <small class="text-muted-custom d-block mt-3">Your enquiry is saved securely via Netlify Forms and WhatsApp opens with your pre-filled message for instant reply.</small>
+                    <div class="form-status mt-2" id="contactFormStatus" role="status" aria-live="polite"></div>
+                  </div>
+                </div>
+              </form>
             </div>
-          </form>
-        </div></div>
-      </div></div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <!-- FOOTER -->
-  <footer><div class="container"><div class="row align-items-center gy-3">
-    <div class="col-md-7"><div class="fw-bold text-white">KRIYASH TECHNOLOGIES</div><small>Learn • Code • Build — Practical Knowledge. Real-World Skills.</small><div class="small mt-2">© <span id="currentYear"></span> KRIYASH Technologies. All rights reserved.</div></div>
-    <div class="col-md-5 text-md-end">
-      <a class="social-link" href="https://github.com/DeveloperYashwant/TechLearn" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-      <a class="social-link" href="https://wa.me/917350059415" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-    </div>
-  </div></div></footer>
+  <footer id="footer">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
 
-  <!-- Floating actions -->
-  <a href="https://wa.me/917350059415?text=Hello%20KRIYASH%20Technologies%2C%20I%20want%20more%20information." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat with KRIYASH Technologies on WhatsApp"><i class="bi bi-whatsapp"></i></a>
-  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
-
-  <!-- SYLLABUS ENQUIRY MODAL -->
-  <div class="modal fade" id="syllabusGateModal" tabindex="-1" aria-labelledby="gateModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-      <div class="modal-header"><div><span class="section-kicker">Course Enquiry</span><h2 class="modal-title h4 mt-1" id="gateModalTitle">Unlock Course Syllabus</h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
-      <div class="modal-body p-4">
-        <div id="gateFormPanel">
-          <p class="text-muted-custom">Complete the short enquiry form to continue to the syllabus for <strong id="gateCourseName" class="text-white"></strong>.</p>
-          <form id="gateEnquiryForm" novalidate>
-            <div class="mb-3"><label for="gateName" class="form-label">Your Name *</label><input type="text" class="form-control" id="gateName" minlength="2" maxlength="60" autocomplete="name" required><div class="invalid-feedback">Enter your name (at least 2 characters).</div></div>
-            <div class="mb-3"><label for="gatePhone" class="form-label">Mobile Number *</label><input type="tel" class="form-control" id="gatePhone" inputmode="numeric" maxlength="15" autocomplete="tel" required><div class="invalid-feedback">Enter a valid 10-digit Indian mobile number.</div></div>
-            <div class="mb-3"><label for="gateEmail" class="form-label">Email (Optional)</label><input type="email" class="form-control" id="gateEmail" maxlength="100"><div class="invalid-feedback">Enter a valid email address.</div></div>
-            <div class="gate-step"><i class="bi bi-1-circle-fill"></i><span>Submit your course enquiry details.</span></div>
-            <div class="gate-step"><i class="bi bi-2-circle-fill"></i><span>Send the prepared message in WhatsApp.</span></div>
-            <button class="btn btn-brand w-100 mt-3" type="submit">Continue to WhatsApp <i class="bi bi-whatsapp ms-1"></i></button>
-          </form>
+        <!-- 1. Brand Column -->
+        <div class="col-lg-4 col-md-6 footer-col">
+          <a href="#home" class="footer-brand" aria-label="KRIYASH Technologies home">
+            <img class="footer-brand-logo" src="kriyash_assets/kriyash-logo.webp" alt="KRIYASH Technologies logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+            <span class="footer-brand-fallback">K</span>
+            <span>
+              <span class="footer-brand-name">KRIYASH <span class="text-gold">TECHNOLOGIES</span></span>
+              <span class="footer-tagline">Learn • Code • Build</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            Practical IT training, programming courses, school coding classes, and custom software development focused on real-world skills and project-based learning.
+          </p>
+          <div class="social-row" aria-label="Social and contact links">
+            <a class="social-link" href="https://github.com/DeveloperYashwant/TechLearn" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="bi bi-github"></i></a>
+            <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a class="social-link social-whatsapp" href="https://wa.me/917350059415?text=Hello%20KRIYASH%20Technologies%2C%20I%20want%20more%20information." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a class="social-link" href="mailto:kriyashtechnologies@gmail.com" aria-label="Email KRIYASH Technologies" title="Email Us"><i class="bi bi-envelope-fill"></i></a>
+            <a class="social-link" href="tel:+917350059415" aria-label="Call KRIYASH Technologies" title="Call Us"><i class="bi bi-telephone-fill"></i></a>
+          </div>
         </div>
-        <div id="gateConfirmPanel" class="d-none">
-          <div class="text-center py-2"><div class="icon-box mx-auto mb-3"><i class="bi bi-whatsapp"></i></div><h3 class="h5">WhatsApp opened</h3><p class="text-muted-custom">Send the prepared enquiry message in WhatsApp. Then return to this browser tab and confirm below.</p></div>
-          <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="sentConfirmation"><label class="form-check-label text-muted-custom" for="sentConfirmation">I have sent my enquiry message on WhatsApp.</label></div>
-          <button type="button" class="btn btn-brand w-100" id="unlockSyllabusBtn" disabled>I Have Sent My Enquiry — Open Syllabus <i class="bi bi-unlock ms-1"></i></button>
-          <button type="button" class="btn btn-outline-brand w-100 mt-2" id="resendWhatsAppBtn">Open WhatsApp Again</button>
-          <p class="small text-muted-custom mt-3 mb-0">This is visitor confirmation only. The website cannot automatically verify WhatsApp message delivery.</p>
+
+        <!-- 2. Quick Links Column -->
+        <div class="col-lg-2 col-md-6 col-6 footer-col">
+          <h3 class="footer-heading" tabindex="0">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#home"><i class="bi bi-house-door-fill"></i> Home</a></li>
+            <li><a href="#about"><i class="bi bi-info-circle-fill"></i> About</a></li>
+            <li><a href="#trainer"><i class="bi bi-person-badge-fill"></i> Trainer</a></li>
+            <li><a href="#courses"><i class="bi bi-laptop-fill"></i> IT Courses</a></li>
+            <li><a href="#school-courses"><i class="bi bi-mortarboard-fill"></i> School Courses</a></li>
+            <li><a href="#services"><i class="bi bi-code-slash"></i> Services</a></li>
+            <li><a href="#process"><i class="bi bi-diagram-3-fill"></i> Process</a></li>
+            <li><a href="#faq"><i class="bi bi-question-circle-fill"></i> FAQ</a></li>
+            <li><a href="#contact"><i class="bi bi-chat-dots-fill"></i> Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- 3. Popular Courses Column -->
+        <div class="col-lg-3 col-md-6 col-6 footer-col">
+          <h3 class="footer-heading" tabindex="0">Popular Courses</h3>
+          <ul class="footer-links">
+            <li><a href="#courses"><i class="bi bi-terminal-fill"></i> C Programming</a></li>
+            <li><a href="#courses"><i class="bi bi-cup-hot-fill"></i> Core Java</a></li>
+            <li><a href="#courses"><i class="bi bi-database-fill"></i> Advanced Java &amp; JDBC</a></li>
+            <li><a href="#courses"><i class="bi bi-globe2"></i> Web Development</a></li>
+            <li><a href="#courses"><i class="bi bi-braces"></i> Python Programming</a></li>
+            <li><a href="#courses"><i class="bi bi-layers-fill"></i> Java Full Stack</a></li>
+          </ul>
+        </div>
+
+        <!-- 4. Contact & Connect Column -->
+        <div class="col-lg-3 col-md-6 footer-col">
+          <h3 class="footer-heading" tabindex="0">Contact &amp; Connect</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+              <a class="footer-contact-link" href="tel:+917350059415">
+                <span class="footer-contact-icon" aria-hidden="true"><i class="bi bi-telephone-fill"></i></span>
+                <span><strong class="text-white d-block small">Call Primary</strong>7350059415</span>
+              </a>
+            </li>
+            <li class="footer-contact-item">
+              <a class="footer-contact-link" href="tel:+917208921898">
+                <span class="footer-contact-icon" aria-hidden="true"><i class="bi bi-phone-fill"></i></span>
+                <span><strong class="text-white d-block small">Call Alternate</strong>7208921898</span>
+              </a>
+            </li>
+            <li class="footer-contact-item">
+              <a class="footer-contact-link" href="mailto:kriyashtechnologies@gmail.com">
+                <span class="footer-contact-icon" aria-hidden="true"><i class="bi bi-envelope-fill"></i></span>
+                <span class="text-break"><strong class="text-white d-block small">Email</strong>kriyashtechnologies@gmail.com</span>
+              </a>
+            </li>
+            <li class="footer-contact-item">
+              <a class="footer-contact-link" href="https://wa.me/917350059415?text=Hello%20KRIYASH%20Technologies%2C%20I%20want%20more%20information." target="_blank" rel="noopener noreferrer">
+                <span class="footer-contact-icon" aria-hidden="true"><i class="bi bi-whatsapp"></i></span>
+                <span><strong class="text-white d-block small">WhatsApp Chat</strong>Quick enquiry &amp; support</span>
+              </a>
+            </li>
+            <li class="footer-contact-item">
+              <div class="footer-contact-link">
+                <span class="footer-contact-icon" aria-hidden="true"><i class="bi bi-camera-video-fill"></i></span>
+                <span><strong class="text-white d-block small">Training Mode</strong>Live Online Batches</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <div class="row align-items-center gy-3">
+          <div class="col-md-8">
+            <div class="small text-white-50">
+              © <span id="currentYear">2027</span> <strong class="text-white">KRIYASH Technologies</strong>. All rights reserved.
+              <span class="mx-2 d-none d-sm-inline text-gold">•</span>
+              <span class="d-block d-sm-inline mt-1 mt-sm-0">Learn • Code • Build</span>
+            </div>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <a href="#home" class="footer-top-link" aria-label="Back to top">
+              <i class="bi bi-arrow-up-circle-fill"></i> Back to Top
+            </a>
+          </div>
         </div>
       </div>
-    </div></div>
+    </div>
+  </footer>
+
+  <!-- STICKY MOBILE QUICK-ACTION BAR -->
+  <div class="mobile-quick-bar d-md-none" aria-label="Quick Contact Actions">
+    <a href="tel:+917350059415" class="mobile-quick-btn"><i class="bi bi-telephone-fill"></i> Call</a>
+    <a href="https://wa.me/917350059415?text=Hello%20KRIYASH%20Technologies%2C%20I%20want%20details%20about%202027%20Live%20Online%20batches." target="_blank" rel="noopener noreferrer" class="mobile-quick-btn mobile-quick-btn--wa"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+    <a href="#contact" class="mobile-quick-btn mobile-quick-btn--enq"><i class="bi bi-chat-dots-fill"></i> Enquire</a>
   </div>
 
-  <!-- BOOTSTRAP JAVASCRIPT -->
+  <!-- SYLLABUS GATE MODAL -->
+  <div class="modal fade" id="syllabusGateModal" tabindex="-1" aria-labelledby="syllabusGateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title fw-bold" id="syllabusGateModalLabel">View Course Syllabus</h5>
+            <small class="text-gold" id="gateCourseName">Course Name</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Step 1: Enquiry Form -->
+          <div id="gateFormPanel">
+            <p class="small text-muted-custom mb-3">Enter your details to send an enquiry on WhatsApp and unlock the syllabus.</p>
+            <form id="gateEnquiryForm" novalidate>
+              <div class="mb-3">
+                <label for="gateName" class="form-label">Student Name *</label>
+                <input type="text" class="form-control" id="gateName" placeholder="Enter your name" minlength="2" maxlength="60" required>
+                <div class="invalid-feedback">Please enter a valid name.</div>
+              </div>
+              <div class="mb-3">
+                <label for="gatePhone" class="form-label">Mobile Number *</label>
+                <input type="tel" class="form-control" id="gatePhone" placeholder="10-digit mobile number" inputmode="numeric" maxlength="15" required>
+                <div class="invalid-feedback">Enter a valid 10-digit Indian mobile number.</div>
+              </div>
+              <div class="mb-3">
+                <label for="gateEmail" class="form-label">Email (Optional)</label>
+                <input type="email" class="form-control" id="gateEmail" placeholder="Enter email" maxlength="100">
+                <div class="invalid-feedback">Enter a valid email address.</div>
+              </div>
+              <button type="submit" class="btn btn-brand w-100">
+                Continue to WhatsApp <i class="bi bi-whatsapp"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Step 2: Confirmation Panel -->
+          <div id="gateConfirmPanel" class="d-none">
+            <div class="text-center py-2">
+              <i class="bi bi-check-circle-fill text-gold fs-1 mb-2 d-block"></i>
+              <h6 class="fw-bold text-white">WhatsApp Opened!</h6>
+              <p class="small text-muted-custom">Please send the enquiry message in WhatsApp, then confirm below to open the syllabus.</p>
+            </div>
+            <div class="form-check my-3">
+              <input class="form-check-input" type="checkbox" id="sentConfirmation">
+              <label class="form-check-label small text-light" for="sentConfirmation">I have sent the enquiry message on WhatsApp.</label>
+            </div>
+            <div class="d-flex flex-column gap-2">
+              <button type="button" class="btn btn-gold w-100 py-2" id="unlockSyllabusBtn" disabled>
+                Open Syllabus <i class="bi bi-box-arrow-up-right"></i>
+              </button>
+              <button type="button" class="btn btn-outline-brand btn-sm w-100" id="resendWhatsAppBtn">
+                <i class="bi bi-whatsapp"></i> Open WhatsApp Again
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-    "use strict";
-
-    /* 1. CONFIGURATION */
+    /* =========================================================
+       KRIYASH TECHNOLOGIES — MAIN APPLICATION SCRIPT (2027)
+       Zero-backend Netlify Forms + WhatsApp Handoff
+       ========================================================= */
     const WHATSAPP_NUMBER = "917350059415";
     const DRAFT_STORAGE_KEY = "kriyash_enquiry_draft_v1";
 
-    /* 2. HELPER FUNCTIONS */
+    const ALLOWED_SYLLABUS_PATHS = new Set([
+      "c-syllabus.html",
+      "core-java-syllabus.html",
+      "java-syllabus.html",
+      "web-development-syllabus.html",
+      "python-syllabus.html"
+    ]);
+
+    function isSafeSyllabusPath(path) {
+      return typeof path === "string" && ALLOWED_SYLLABUS_PATHS.has(path);
+    }
+
+    function isValidName(name) {
+      return typeof name === "string" && name.trim().length >= 2;
+    }
+
+    function isValidIndianMobile(phone) {
+      const digits = (phone || "").replace(/\D/g, "");
+      return /^[6-9]\d{9}$/.test(digits) || /^91[6-9]\d{9}$/.test(digits);
+    }
+
+    function isValidEmail(email) {
+      if (!email) return true;
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
     function createWhatsAppUrl(message) {
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     }
 
-    function isValidIndianMobile(value) {
-      const digits = value.replace(/\D/g, "");
-      return /^[6-9]\d{9}$/.test(digits);
-    }
-
-    function isValidName(value) {
-      return value.trim().length >= 2 && value.trim().length <= 60;
-    }
-
-    function isValidEmail(value) {
-      if (!value.trim()) return true;
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
-    }
-
-    function isSafeSyllabusPath(path) {
-      return typeof path === "string" && /^[a-zA-Z0-9_-]+\.html$/.test(path);
-    }
-
     function openWhatsApp(message) {
       const url = createWhatsAppUrl(message);
-      const whatsappWindow = window.open("about:blank", "_blank");
-      if (whatsappWindow) {
-        whatsappWindow.opener = null;
-        whatsappWindow.location.href = url;
-      } else {
-        window.location.href = url;
-      }
-      return url;
+      const tab = window.open(url, "_blank", "noopener,noreferrer");
+      if (!tab) window.location.href = url;
     }
 
-    /* 3. NAVBAR SCROLL EFFECT & BACK TO TOP */
-    const navbar = document.getElementById("mainNavbar");
-    const backToTop = document.getElementById("backToTop");
+    document.addEventListener("DOMContentLoaded", () => {
+      /* 1. NAVBAR SCROLL STATE */
+      const navbar = document.getElementById("mainNavbar");
+      const updateNavbar = () => {
+        if (!navbar) return;
+        navbar.classList.toggle("scrolled", window.scrollY > 24);
+      };
+      updateNavbar();
+      window.addEventListener("scroll", updateNavbar, { passive: true });
 
-    window.addEventListener("scroll", () => {
-      const scrolled = window.scrollY > 40;
-      if (navbar) navbar.classList.toggle("scrolled", scrolled);
-      if (backToTop) backToTop.style.display = window.scrollY > 450 ? "grid" : "none";
-    }, { passive: true });
+      /* 2. SCROLLSPY ACTIVE NAV LINK */
+      const sections = document.querySelectorAll("main section[id]");
+      const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
 
-    if (backToTop) {
-      backToTop.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }
-
-    /* 4. ACTIVE NAVIGATION HIGHLIGHT */
-    const navLinks = document.querySelectorAll(".navbar .nav-link");
-    const pageSections = document.querySelectorAll("main section[id]");
-
-    if ("IntersectionObserver" in window) {
-      const sectionObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
+      if ("IntersectionObserver" in window && sections.length) {
+        const spyObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute("id");
             navLinks.forEach(link => {
-              link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+              link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
             });
-          }
-        });
-      }, { rootMargin: "-35% 0px -55% 0px" });
+          });
+        }, { rootMargin: "-35% 0px -55% 0px" });
 
-      pageSections.forEach(section => sectionObserver.observe(section));
-    }
+        sections.forEach(sec => spyObserver.observe(sec));
+      }
 
-    /* 5. SCROLL REVEAL ANIMATION */
-    const revealElements = document.querySelectorAll(".reveal");
+      /* 3. REVEAL ON SCROLL */
+      const revealElements = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
 
-    if ("IntersectionObserver" in window) {
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
+        revealElements.forEach(el => revealObserver.observe(el));
+      } else {
+        revealElements.forEach(el => el.classList.add("visible"));
+      }
 
-      revealElements.forEach(el => revealObserver.observe(el));
-    } else {
-      revealElements.forEach(el => el.classList.add("visible"));
-    }
-
-    /* 6. MOBILE NAVBAR AUTO CLOSE (FIXED: #mainNav) */
-    navLinks.forEach(link => {
-      link.addEventListener("click", () => {
-        const menu = document.getElementById("mainNav");
-        if (!menu || !menu.classList.contains("show")) return;
-        const collapse = bootstrap.Collapse.getInstance(menu);
-        if (collapse) collapse.hide();
-      });
-    });
-
-    /* 7. IT COURSE FILTER */
-    const filterButtons = document.querySelectorAll(".course-filter-btn");
-    const courseItems = document.querySelectorAll(".course-item");
-
-    filterButtons.forEach(button => {
-      button.addEventListener("click", function () {
-        const selectedFilter = this.dataset.filter;
-
-        filterButtons.forEach(btn => btn.classList.remove("active"));
-        this.classList.add("active");
-
-        courseItems.forEach(course => {
-          const categories = (course.dataset.category || "").split(" ");
-          const shouldShow = selectedFilter === "all" || categories.includes(selectedFilter);
-
-          if (shouldShow) {
-            course.classList.remove("filter-hidden");
-            course.classList.remove("course-animate");
-            void course.offsetWidth;
-            course.classList.add("course-animate");
-          } else {
-            course.classList.add("filter-hidden");
-            course.classList.remove("course-animate");
-          }
+      /* 4. MOBILE NAVBAR AUTO CLOSE */
+      navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+          const menu = document.getElementById("mainNav");
+          if (!menu || !menu.classList.contains("show")) return;
+          const collapse = bootstrap.Collapse.getInstance(menu);
+          if (collapse) collapse.hide();
         });
       });
-    });
 
-    /* 8. CONTACT FORM & LOCALSTORAGE DRAFT */
-    const contactForm = document.getElementById("contactForm");
-    const draftConsent = document.getElementById("saveDraftConsent");
-    const contactStatus = document.getElementById("contactFormStatus");
-    const contactFields = ["contactName", "contactPhone", "contactEmail", "contactCourse", "contactMessage"];
+      /* 5. IT COURSE FILTER */
+      const filterButtons = document.querySelectorAll(".course-filter-btn");
+      const courseItems = document.querySelectorAll(".course-item");
 
-    function readContactDraft() {
-      if (!contactForm || !draftConsent) return;
-      try {
-        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
-        if (!raw) return;
-        const draft = JSON.parse(raw);
+      filterButtons.forEach(button => {
+        button.addEventListener("click", function () {
+          const selectedFilter = this.dataset.filter;
+          filterButtons.forEach(btn => btn.classList.remove("active"));
+          this.classList.add("active");
 
-        contactFields.forEach(id => {
-          const field = document.getElementById(id);
-          if (field && typeof draft[id] === "string") field.value = draft[id];
+          courseItems.forEach(course => {
+            const categories = (course.dataset.category || "").split(" ");
+            const shouldShow = selectedFilter === "all" || categories.includes(selectedFilter);
+
+            if (shouldShow) {
+              course.classList.remove("filter-hidden");
+              course.classList.remove("course-animate");
+              void course.offsetWidth;
+              course.classList.add("course-animate");
+            } else {
+              course.classList.add("filter-hidden");
+              course.classList.remove("course-animate");
+            }
+          });
         });
+      });
 
-        if (draft.saveDraft === true) {
-          draftConsent.checked = true;
-          if (contactStatus) contactStatus.textContent = "Your saved enquiry draft was restored.";
+      /* 6. CONTACT FORM — NETLIFY FORMS + WHATSAPP + DRAFT */
+      const contactForm = document.getElementById("contactForm");
+      const draftConsent = document.getElementById("saveDraftConsent");
+      const contactStatus = document.getElementById("contactFormStatus");
+      const contactFields = ["contactName", "contactPhone", "contactEmail", "contactCourse", "contactMessage"];
+
+      function readContactDraft() {
+        if (!contactForm || !draftConsent) return;
+        try {
+          const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+          if (!raw) return;
+          const draft = JSON.parse(raw);
+
+          contactFields.forEach(id => {
+            const field = document.getElementById(id);
+            if (field && typeof draft[id] === "string") field.value = draft[id];
+          });
+
+          if (draft.saveDraft === true) {
+            draftConsent.checked = true;
+            if (contactStatus) contactStatus.textContent = "Your saved enquiry draft was restored.";
+          }
+        } catch (error) {
+          console.warn("Draft restoration error:", error);
         }
-      } catch (error) {
-        console.warn("Draft restoration error:", error);
-      }
-    }
-
-    function saveContactDraft() {
-      if (!contactForm || !draftConsent) return;
-      if (!draftConsent.checked) {
-        try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) { console.warn(e); }
-        return;
       }
 
-      const draft = { saveDraft: true, updatedAt: new Date().toISOString() };
-      contactFields.forEach(id => {
-        const field = document.getElementById(id);
-        if (field) draft[id] = field.value;
-      });
-
-      try {
-        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
-        if (contactStatus) contactStatus.textContent = "Enquiry draft saved on this device.";
-      } catch (error) {
-        if (contactStatus) contactStatus.textContent = "Unable to save draft. You can still continue to WhatsApp.";
-        console.warn("LocalStorage error:", error);
-      }
-    }
-
-    if (contactForm && draftConsent) {
-      readContactDraft();
-
-      contactFields.forEach(id => {
-        const field = document.getElementById(id);
-        if (!field) return;
-        field.addEventListener("input", saveContactDraft);
-        field.addEventListener("change", saveContactDraft);
-      });
-
-      draftConsent.addEventListener("change", () => {
-        if (draftConsent.checked) {
-          saveContactDraft();
-        } else {
+      function saveContactDraft() {
+        if (!contactForm || !draftConsent) return;
+        if (!draftConsent.checked) {
           try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) { console.warn(e); }
-          if (contactStatus) contactStatus.textContent = "Saved enquiry draft removed from this device.";
-        }
-      });
-
-      contactForm.addEventListener("submit", event => {
-        event.preventDefault();
-
-        const nameField = document.getElementById("contactName");
-        const phoneField = document.getElementById("contactPhone");
-        const emailField = document.getElementById("contactEmail");
-        const courseField = document.getElementById("contactCourse");
-        const messageField = document.getElementById("contactMessage");
-
-        const name = nameField.value.trim();
-        const phone = phoneField.value.trim();
-        const email = emailField.value.trim();
-        const course = courseField.value;
-        const messageText = messageField.value.trim();
-
-        nameField.setCustomValidity(isValidName(name) ? "" : "Please enter a valid name.");
-        phoneField.setCustomValidity(isValidIndianMobile(phone) ? "" : "Enter a valid 10-digit Indian mobile number.");
-        emailField.setCustomValidity(isValidEmail(email) ? "" : "Enter a valid email address.");
-        courseField.setCustomValidity(course ? "" : "Please select a course.");
-
-        if (!contactForm.checkValidity()) {
-          contactForm.classList.add("was-validated");
-          contactForm.reportValidity();
-          if (contactStatus) contactStatus.textContent = "Please correct the highlighted fields.";
           return;
         }
 
-        const whatsappMessage =
+        const draft = { saveDraft: true, updatedAt: new Date().toISOString() };
+        contactFields.forEach(id => {
+          const field = document.getElementById(id);
+          if (field) draft[id] = field.value;
+        });
+
+        try {
+          localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+          if (contactStatus) contactStatus.textContent = "Enquiry draft saved on this device.";
+        } catch (error) {
+          if (contactStatus) contactStatus.textContent = "Unable to save draft. You can still continue to WhatsApp.";
+        }
+      }
+
+      if (contactForm && draftConsent) {
+        readContactDraft();
+
+        contactFields.forEach(id => {
+          const field = document.getElementById(id);
+          if (!field) return;
+          field.addEventListener("input", saveContactDraft);
+          field.addEventListener("change", saveContactDraft);
+        });
+
+        draftConsent.addEventListener("change", () => {
+          if (draftConsent.checked) {
+            saveContactDraft();
+          } else {
+            try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) { console.warn(e); }
+            if (contactStatus) contactStatus.textContent = "Saved enquiry draft removed from this device.";
+          }
+        });
+
+        contactForm.addEventListener("submit", async event => {
+          event.preventDefault();
+
+          const nameField = document.getElementById("contactName");
+          const phoneField = document.getElementById("contactPhone");
+          const emailField = document.getElementById("contactEmail");
+          const courseField = document.getElementById("contactCourse");
+          const messageField = document.getElementById("contactMessage");
+
+          const name = nameField.value.trim();
+          const phone = phoneField.value.trim();
+          const email = emailField.value.trim();
+          const course = courseField.value;
+          const messageText = messageField.value.trim();
+
+          nameField.setCustomValidity(isValidName(name) ? "" : "Please enter a valid name.");
+          phoneField.setCustomValidity(isValidIndianMobile(phone) ? "" : "Enter a valid 10-digit Indian mobile number.");
+          emailField.setCustomValidity(isValidEmail(email) ? "" : "Enter a valid email address.");
+          courseField.setCustomValidity(course ? "" : "Please select a course.");
+
+          if (!contactForm.checkValidity()) {
+            contactForm.classList.add("was-validated");
+            contactForm.reportValidity();
+            if (contactStatus) {
+              contactStatus.className = "form-status mt-2 text-warning";
+              contactStatus.textContent = "Please correct the highlighted fields.";
+            }
+            return;
+          }
+
+          /* Async Netlify Forms submission (gracefully skipped locally) */
+          try {
+            const formData = new FormData(contactForm);
+            await fetch("/", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: new URLSearchParams(formData).toString()
+            });
+          } catch (err) {
+            console.warn("Netlify form submission skipped in local preview:", err);
+          }
+
+          const whatsappMessage =
 `Hello KRIYASH TECHNOLOGIES,
 
-New Website Enquiry
+New Website Enquiry (2027)
 
 Name: ${name}
 Mobile: ${phone}
@@ -2947,85 +3345,88 @@ Message: ${messageText || "No additional message"}
 
 Thank you.`;
 
-        openWhatsApp(whatsappMessage);
+          openWhatsApp(whatsappMessage);
 
-        if (contactStatus) contactStatus.textContent = "WhatsApp opened. Review your enquiry and press Send.";
-        if (draftConsent.checked) {
-          try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) { console.warn(e); }
-        }
-      });
-    }
+          if (contactStatus) {
+            contactStatus.className = "form-status mt-2 text-success fw-semibold";
+            contactStatus.textContent = "Enquiry saved! WhatsApp opened — please press Send.";
+          }
 
-    /* 9. SYLLABUS ENQUIRY GATE MODAL (SINGLE CLEAN HANDLER) */
-    const gateModalElement = document.getElementById("syllabusGateModal");
-    const gateModal = gateModalElement ? bootstrap.Modal.getOrCreateInstance(gateModalElement) : null;
-    const gateCourseName = document.getElementById("gateCourseName");
-    const gateFormPanel = document.getElementById("gateFormPanel");
-    const gateConfirmPanel = document.getElementById("gateConfirmPanel");
-    const gateEnquiryForm = document.getElementById("gateEnquiryForm");
-    const sentConfirmation = document.getElementById("sentConfirmation");
-    const unlockSyllabusBtn = document.getElementById("unlockSyllabusBtn");
-    const resendWhatsAppBtn = document.getElementById("resendWhatsAppBtn");
-
-    let pendingCourse = "";
-    let pendingSyllabus = "";
-    let lastGateWhatsAppUrl = "";
-
-    document.querySelectorAll(".syllabus-btn").forEach(button => {
-      button.addEventListener("click", () => {
-        const course = button.dataset.course || "";
-        const syllabus = button.dataset.syllabus || "";
-
-        if (!course || !isSafeSyllabusPath(syllabus)) return;
-
-        pendingCourse = course;
-        pendingSyllabus = syllabus;
-
-        if (gateCourseName) gateCourseName.textContent = pendingCourse;
-        if (gateEnquiryForm) {
-          gateEnquiryForm.reset();
-          gateEnquiryForm.classList.remove("was-validated");
-        }
-
-        ["gateName", "gatePhone", "gateEmail"].forEach(id => {
-          const field = document.getElementById(id);
-          if (field) field.setCustomValidity("");
+          if (draftConsent.checked) {
+            try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) { console.warn(e); }
+          }
         });
+      }
 
-        if (sentConfirmation) sentConfirmation.checked = false;
-        if (unlockSyllabusBtn) unlockSyllabusBtn.disabled = true;
-        if (gateFormPanel) gateFormPanel.classList.remove("d-none");
-        if (gateConfirmPanel) gateConfirmPanel.classList.add("d-none");
-        lastGateWhatsAppUrl = "";
+      /* 7. SYLLABUS ENQUIRY GATE MODAL */
+      const gateModalElement = document.getElementById("syllabusGateModal");
+      const gateModal = gateModalElement ? bootstrap.Modal.getOrCreateInstance(gateModalElement) : null;
+      const gateCourseName = document.getElementById("gateCourseName");
+      const gateFormPanel = document.getElementById("gateFormPanel");
+      const gateConfirmPanel = document.getElementById("gateConfirmPanel");
+      const gateEnquiryForm = document.getElementById("gateEnquiryForm");
+      const sentConfirmation = document.getElementById("sentConfirmation");
+      const unlockSyllabusBtn = document.getElementById("unlockSyllabusBtn");
+      const resendWhatsAppBtn = document.getElementById("resendWhatsAppBtn");
 
-        if (gateModal) gateModal.show();
+      let pendingCourse = "";
+      let pendingSyllabus = "";
+      let lastGateWhatsAppUrl = "";
+
+      document.querySelectorAll(".syllabus-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          const course = button.dataset.course || "";
+          const syllabus = button.dataset.syllabus || "";
+          if (!course || !isSafeSyllabusPath(syllabus)) return;
+
+          pendingCourse = course;
+          pendingSyllabus = syllabus;
+
+          if (gateCourseName) gateCourseName.textContent = pendingCourse;
+          if (gateEnquiryForm) {
+            gateEnquiryForm.reset();
+            gateEnquiryForm.classList.remove("was-validated");
+          }
+
+          ["gateName", "gatePhone", "gateEmail"].forEach(id => {
+            const field = document.getElementById(id);
+            if (field) field.setCustomValidity("");
+          });
+
+          if (sentConfirmation) sentConfirmation.checked = false;
+          if (unlockSyllabusBtn) unlockSyllabusBtn.disabled = true;
+          if (gateFormPanel) gateFormPanel.classList.remove("d-none");
+          if (gateConfirmPanel) gateConfirmPanel.classList.add("d-none");
+          lastGateWhatsAppUrl = "";
+
+          if (gateModal) gateModal.show();
+        });
       });
-    });
 
-    if (gateEnquiryForm) {
-      gateEnquiryForm.addEventListener("submit", event => {
-        event.preventDefault();
-        if (!pendingCourse || !isSafeSyllabusPath(pendingSyllabus)) return;
+      if (gateEnquiryForm) {
+        gateEnquiryForm.addEventListener("submit", event => {
+          event.preventDefault();
+          if (!pendingCourse || !isSafeSyllabusPath(pendingSyllabus)) return;
 
-        const nameField = document.getElementById("gateName");
-        const phoneField = document.getElementById("gatePhone");
-        const emailField = document.getElementById("gateEmail");
+          const nameField = document.getElementById("gateName");
+          const phoneField = document.getElementById("gatePhone");
+          const emailField = document.getElementById("gateEmail");
 
-        const name = nameField.value.trim();
-        const phone = phoneField.value.trim();
-        const email = emailField.value.trim();
+          const name = nameField.value.trim();
+          const phone = phoneField.value.trim();
+          const email = emailField.value.trim();
 
-        nameField.setCustomValidity(isValidName(name) ? "" : "Please enter a valid name.");
-        phoneField.setCustomValidity(isValidIndianMobile(phone) ? "" : "Enter a valid 10-digit Indian mobile number.");
-        emailField.setCustomValidity(isValidEmail(email) ? "" : "Enter a valid email address.");
+          nameField.setCustomValidity(isValidName(name) ? "" : "Please enter a valid name.");
+          phoneField.setCustomValidity(isValidIndianMobile(phone) ? "" : "Enter a valid 10-digit Indian mobile number.");
+          emailField.setCustomValidity(isValidEmail(email) ? "" : "Enter a valid email address.");
 
-        if (!gateEnquiryForm.checkValidity()) {
-          gateEnquiryForm.classList.add("was-validated");
-          gateEnquiryForm.reportValidity();
-          return;
-        }
+          if (!gateEnquiryForm.checkValidity()) {
+            gateEnquiryForm.classList.add("was-validated");
+            gateEnquiryForm.reportValidity();
+            return;
+          }
 
-        const message =
+          const message =
 `Hello KRIYASH TECHNOLOGIES,
 
 I am interested in your IT course.
@@ -3042,124 +3443,131 @@ Please share course details and admission information.
 
 Thank you.`;
 
-        lastGateWhatsAppUrl = createWhatsAppUrl(message);
+          lastGateWhatsAppUrl = createWhatsAppUrl(message);
+          const whatsappTab = window.open(lastGateWhatsAppUrl, "_blank", "noopener,noreferrer");
+          if (!whatsappTab) window.location.href = lastGateWhatsAppUrl;
 
-        const whatsappTab = window.open("about:blank", "_blank");
-        if (whatsappTab) {
-          whatsappTab.opener = null;
-          whatsappTab.location.href = lastGateWhatsAppUrl;
-        }
+          if (gateFormPanel) gateFormPanel.classList.add("d-none");
+          if (gateConfirmPanel) gateConfirmPanel.classList.remove("d-none");
+          if (sentConfirmation) sentConfirmation.checked = false;
+          if (unlockSyllabusBtn) unlockSyllabusBtn.disabled = true;
+        });
+      }
 
-        if (gateFormPanel) gateFormPanel.classList.add("d-none");
-        if (gateConfirmPanel) gateConfirmPanel.classList.remove("d-none");
-        if (sentConfirmation) sentConfirmation.checked = false;
-        if (unlockSyllabusBtn) unlockSyllabusBtn.disabled = true;
-      });
-    }
+      if (sentConfirmation && unlockSyllabusBtn) {
+        sentConfirmation.addEventListener("change", () => {
+          unlockSyllabusBtn.disabled = !sentConfirmation.checked;
+        });
+      }
 
-    if (sentConfirmation && unlockSyllabusBtn) {
-      sentConfirmation.addEventListener("change", () => {
-        unlockSyllabusBtn.disabled = !sentConfirmation.checked;
-      });
-    }
+      if (resendWhatsAppBtn) {
+        resendWhatsAppBtn.addEventListener("click", () => {
+          if (!lastGateWhatsAppUrl) return;
+          const whatsappTab = window.open(lastGateWhatsAppUrl, "_blank", "noopener,noreferrer");
+          if (!whatsappTab) window.location.href = lastGateWhatsAppUrl;
+        });
+      }
 
-    if (resendWhatsAppBtn) {
-      resendWhatsAppBtn.addEventListener("click", () => {
-        if (!lastGateWhatsAppUrl) return;
-        const whatsappTab = window.open(lastGateWhatsAppUrl, "_blank");
-        if (whatsappTab) {
-          whatsappTab.opener = null;
-        } else {
-          window.location.href = lastGateWhatsAppUrl;
-        }
-      });
-    }
+      if (unlockSyllabusBtn) {
+        unlockSyllabusBtn.addEventListener("click", () => {
+          if (!sentConfirmation || !sentConfirmation.checked) return;
+          if (!isSafeSyllabusPath(pendingSyllabus)) return;
 
-    if (unlockSyllabusBtn) {
-      unlockSyllabusBtn.addEventListener("click", () => {
-        if (!sentConfirmation || !sentConfirmation.checked) return;
-        if (!isSafeSyllabusPath(pendingSyllabus)) return;
+          const syllabusTab = window.open(pendingSyllabus, "_blank", "noopener,noreferrer");
+          if (!syllabusTab) {
+            window.location.href = pendingSyllabus;
+            return;
+          }
+          if (gateModal) gateModal.hide();
+        });
+      }
 
-        const syllabusTab = window.open(pendingSyllabus, "_blank");
-        if (syllabusTab) {
-          syllabusTab.opener = null;
-        } else {
-          window.location.href = pendingSyllabus;
-          return;
-        }
+      if (gateModalElement) {
+        gateModalElement.addEventListener("hidden.bs.modal", () => {
+          pendingCourse = "";
+          pendingSyllabus = "";
+          lastGateWhatsAppUrl = "";
+          if (gateEnquiryForm) {
+            gateEnquiryForm.reset();
+            gateEnquiryForm.classList.remove("was-validated");
+          }
+          if (sentConfirmation) sentConfirmation.checked = false;
+          if (unlockSyllabusBtn) unlockSyllabusBtn.disabled = true;
+          if (gateFormPanel) gateFormPanel.classList.remove("d-none");
+          if (gateConfirmPanel) gateConfirmPanel.classList.add("d-none");
+        });
+      }
 
-        if (gateModal) gateModal.hide();
-      });
-    }
+      /* 8. SCHOOL COURSE CARD INTERACTION */
+      document.querySelectorAll(".school-card").forEach(card => {
+        card.addEventListener("click", function () {
+          document.querySelectorAll(".school-card").forEach(item => item.classList.remove("active"));
+          this.classList.add("active");
 
-    if (gateModalElement) {
-      gateModalElement.addEventListener("hidden.bs.modal", () => {
-        pendingCourse = "";
-        pendingSyllabus = "";
-        lastGateWhatsAppUrl = "";
-        if (gateEnquiryForm) {
-          gateEnquiryForm.reset();
-          gateEnquiryForm.classList.remove("was-validated");
-        }
-        if (sentConfirmation) sentConfirmation.checked = false;
-        if (unlockSyllabusBtn) unlockSyllabusBtn.disabled = true;
-        if (gateFormPanel) gateFormPanel.classList.remove("d-none");
-        if (gateConfirmPanel) gateConfirmPanel.classList.add("d-none");
-      });
-    }
+          const course = this.dataset.course || "School Coding";
 
-    /* 10. SCHOOL COURSE CARD INTERACTION */
-    document.querySelectorAll(".school-card").forEach(card => {
-      card.addEventListener("click", function () {
-        document.querySelectorAll(".school-card").forEach(item => item.classList.remove("active"));
-        this.classList.add("active");
-
-        const course = this.dataset.course || "School Coding";
-
-        const toastWrap = document.createElement("div");
-        toastWrap.innerHTML = `
-          <div style="
-            position:fixed;
-            bottom:25px;
-            left:50%;
-            transform:translateX(-50%);
-            background:#071426;
-            color:#f5c76a;
-            padding:16px 25px;
-            border-radius:16px;
-            border:1px solid #f5c76a;
-            z-index:9999;
-            text-align:center;
-            box-shadow:0 10px 30px rgba(0,0,0,.25);
-            min-width:250px;
-          ">
-            <div style="font-size:25px;">😊 🎉</div>
-            <strong>Great Choice!</strong>
-            <div style="font-size:13px;margin-top:5px;">
-              Let's start your coding journey!
+          const toastWrap = document.createElement("div");
+          toastWrap.innerHTML = `
+            <div style="
+              position:fixed;
+              bottom:82px;
+              left:50%;
+              transform:translateX(-50%);
+              background:#071426;
+              color:#f5c76a;
+              padding:14px 24px;
+              border-radius:14px;
+              border:1px solid #f5c76a;
+              z-index:9999;
+              text-align:center;
+              box-shadow:0 12px 32px rgba(0,0,0,.35);
+              min-width:250px;
+            ">
+              <strong>Great Choice!</strong>
+              <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">
+                Opening WhatsApp for ${course}...
+              </div>
             </div>
-          </div>
-        `;
-        document.body.appendChild(toastWrap);
-        setTimeout(() => toastWrap.remove(), 2200);
+          `;
+          document.body.appendChild(toastWrap);
+          setTimeout(() => toastWrap.remove(), 2200);
 
-        setTimeout(() => {
-          const text = encodeURIComponent(
-            "Hello KRIYASH TECHNOLOGIES! 😊\n" +
-            "I am interested in " + course +
-            ". Please share course details."
-          );
-          window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
-        }, 2300);
+          setTimeout(() => {
+            openWhatsApp(`Hello KRIYASH TECHNOLOGIES!\nI am interested in ${course}. Please share course details.`);
+          }, 1200);
+        });
       });
+
+      /* 9. DYNAMIC COPYRIGHT YEAR */
+      const currentYear = document.getElementById("currentYear");
+      if (currentYear) currentYear.textContent = new Date().getFullYear();
+
+      /* 10. SUBTLE 3D POINTER TILT FOR ABOUT CARD */
+      const aboutVisual = document.getElementById("aboutVisual");
+      const aboutLogoCard = document.getElementById("aboutLogoCard");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (aboutVisual && aboutLogoCard && !prefersReducedMotion) {
+        aboutVisual.addEventListener("pointermove", event => {
+          const rect = aboutVisual.getBoundingClientRect();
+          const xRatio = (event.clientX - rect.left) / rect.width - 0.5;
+          const yRatio = (event.clientY - rect.top) / rect.height - 0.5;
+          const rotateY = (xRatio * 12).toFixed(2);
+          const rotateX = (-yRatio * 10).toFixed(2);
+
+          aboutLogoCard.style.animation = "none";
+          aboutLogoCard.style.transform = `translateY(-4px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        aboutVisual.addEventListener("pointerleave", () => {
+          aboutLogoCard.style.transform = "";
+          aboutLogoCard.style.animation = "";
+        });
+      }
+
+      console.log("%cKRIYASH TECHNOLOGIES", "color:#f5c76a;font-size:20px;font-weight:bold;");
+      console.log("Learn • Code • Build — 2027 Executive Edition initialized.");
     });
-
-    /* 11. FOOTER DYNAMIC COPYRIGHT YEAR */
-    const currentYear = document.getElementById("currentYear");
-    if (currentYear) currentYear.textContent = new Date().getFullYear();
-
-    console.log("%cKRIYASH TECHNOLOGIES", "color:#d4af37;font-size:22px;font-weight:bold;");
-    console.log("Learn • Code • Build — Website initialized successfully.");
   </script>
 </body>
 </html>
