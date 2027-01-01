@@ -851,6 +851,8 @@
   }
 }
 
+    
+
 /* =========================================================
    ACCESSIBILITY: REDUCED MOTION
    ========================================================= */
@@ -940,6 +942,122 @@
         width: 100%;
         padding: 11px;
     }
+}
+
+
+    /* Trainer Profile Card */
+.trainer-profile-card {
+  position: relative;
+  max-width: 320px;
+  margin: auto;
+  padding: 12px;
+  border-radius: 22px;
+  border: 1px solid rgba(245,199,106,.4);
+  background: linear-gradient(145deg, #10243d, #071426);
+  box-shadow: 0 12px 35px rgba(0,0,0,.3);
+  transition: all .4s ease;
+  animation: profileFloat 4s ease-in-out infinite;
+}
+
+.trainer-profile-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: #f5c76a;
+  box-shadow: 0 15px 40px rgba(245,199,106,.2);
+}
+
+/* Brand Logo */
+.trainer-brand-logo {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  padding: 8px;
+  background: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  top: -25px;
+  right: -15px;
+  z-index: 2;
+  border: 3px solid #f5c76a;
+  animation: logoPulse 2.5s infinite;
+}
+
+/* Trainer Photo */
+.trainer-photo {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 15px;
+  display: block;
+  transition: .5s ease;
+}
+
+.trainer-profile-card:hover .trainer-photo {
+  transform: scale(.98);
+}
+
+.trainer-placeholder {
+  height: 340px;
+  place-items: center;
+  font-size: 80px;
+  color: #f5c76a;
+  background: #10243d;
+  border-radius: 15px;
+}
+
+/* Profile Badge */
+.profile-status {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  right: 25px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(7,20,38,.9);
+  color: #f5c76a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Animations */
+@keyframes profileFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes logoPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,199,106,.3); }
+  50% { box-shadow: 0 0 0 9px rgba(245,199,106,0); }
+}
+
+/* Mobile Responsive */
+@media(max-width:767px) {
+  .trainer-profile-card {
+    max-width: 260px;
+  }
+
+  .trainer-photo,
+  .trainer-placeholder {
+    height: 290px;
+  }
+
+  .trainer-brand-logo {
+    width: 65px;
+    height: 65px;
+  }
+}
+
+/* Accessibility */
+@media(prefers-reduced-motion: reduce) {
+  .trainer-profile-card,
+  .trainer-brand-logo {
+    animation: none;
+  }
+
+  .trainer-profile-card,
+  .trainer-photo {
+    transition: none;
+  }
 }
   </style>
 </head>
@@ -1200,32 +1318,22 @@
   </div>
 </section>
     
-   
-<!-- TRAINER SECTION -->
-<section class="section section-alt trainer-section" id="trainer">
+   <!-- TRAINER SECTION -->
+<section class="section section-alt" id="trainer">
   <div class="container">
+    <div class="row align-items-center g-4">
 
-    <!-- Section Heading -->
-    <div class="text-center mb-5 reveal">
-      <span class="section-kicker">
-        <i class="bi bi-person-workspace"></i> YOUR LEARNING PARTNER
-      </span>
-      <h2 class="section-title">
-        Learn From Experience. <span class="text-gold">Grow With Confidence.</span>
-      </h2>
-      <p class="text-muted-custom mx-auto" style="max-width:700px">
-        Every expert was once a beginner. With the right guidance,
-        practical learning and consistency, you can build your future in technology.
-      </p>
-    </div>
+      <!-- Animated Trainer Profile -->
+      <div class="col-lg-4 text-center reveal">
 
-    <div class="row align-items-center g-5">
+        <div class="trainer-profile-card">
 
-      <!-- Trainer Image -->
-      <div class="col-lg-5 text-center reveal">
-        <div class="trainer-image-wrapper">
+          <img src="kriyash_assets/kriyash-logo.webp"
+               alt="KRIYASH Technologies Logo"
+               class="trainer-brand-logo">
+
           <img src="about.jpg"
-               alt="Yashwant Ghole - Full Stack Software Trainer"
+               alt="Yashwant Ghole - IT Trainer"
                class="trainer-photo"
                onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
 
@@ -1233,119 +1341,76 @@
             <i class="bi bi-person-workspace"></i>
           </div>
 
-          <div class="trainer-image-badge">
-            <i class="bi bi-patch-check-fill"></i>
-            Learn With Practical Experience
+          <div class="profile-status">
+            <i class="bi bi-patch-check-fill"></i> Your Learning Guide
           </div>
+
         </div>
+
       </div>
 
-      <!-- Trainer Information -->
-      <div class="col-lg-7 reveal">
+      <!-- Trainer Details -->
+      <div class="col-lg-8 reveal">
 
         <span class="section-kicker">
-          <i class="bi bi-mortarboard-fill"></i> MEET YOUR TRAINER
+          <i class="bi bi-person-badge-fill"></i> YOUR TRAINER
         </span>
 
-        <h2 class="section-title">
-          Your Guide to a <span class="text-gold">Successful IT Journey</span>
+        <h2 class="section-title mb-2">
+          Learn with <span class="text-gold">Yashwant Ghole</span>
         </h2>
 
-        <h4 class="text-gold fw-bold mb-3">
-          Yashwant Ghole
-        </h4>
-
-        <h6 class="text-white mb-3">
-          Full Stack Software Trainer | Developer | Lifelong Learner
+        <h6 class="text-gold mb-3">
+          Full Stack Software Trainer & Developer
         </h6>
 
-        <p class="text-muted-custom">
-          Hello Students! Welcome to KRIYASH TECHNOLOGIES.
-          My goal is not just to teach you programming languages,
-          but to help you understand technology, develop logical thinking
-          and become confident in building real-world applications.
+        <p class="text-muted-custom mb-3">
+          Helping students become confident programmers through practical
+          IT training, logical thinking and real-world projects.
         </p>
 
-        <p class="text-muted-custom">
-          Whether you are a complete beginner or want to improve your
-          coding skills, your learning journey starts here.
-          We focus on understanding concepts, writing code,
-          solving problems and creating practical projects.
-        </p>
-
-        <!-- Experience Cards -->
-        <div class="row g-3 my-4">
-
-          <div class="col-sm-6">
-            <div class="glass-card trainer-stat-card">
-              <i class="bi bi-calendar-check text-gold fs-3"></i>
-              <h3 class="text-gold mt-2 mb-0">5+ Years</h3>
-              <small class="text-muted-custom">Teaching Experience</small>
-            </div>
+        <div class="d-flex flex-wrap gap-3 mb-3">
+          <div class="glass-card px-3 py-2">
+            <strong class="text-gold">5+ Years</strong>
+            <small class="text-muted-custom d-block">Experience</small>
           </div>
 
-          <div class="col-sm-6">
-            <div class="glass-card trainer-stat-card">
-              <i class="bi bi-people-fill text-gold fs-3"></i>
-              <h3 class="text-gold mt-2 mb-0">100+ Students</h3>
-              <small class="text-muted-custom">Students Trained</small>
-            </div>
+          <div class="glass-card px-3 py-2">
+            <strong class="text-gold">100+ Students</strong>
+            <small class="text-muted-custom d-block">Trained</small>
           </div>
-
         </div>
 
-        <!-- Learning Approach -->
-        <h5 class="text-white fw-bold mb-3">
+        <p class="fw-bold mb-2">Technologies</p>
+
+        <div class="trainer-skills mb-3">
+          <span>Java</span>
+          <span>Spring Boot</span>
+          <span>Python</span>
+          <span>MySQL</span>
+          <span>JavaScript</span>
+          <span>Bootstrap</span>
+        </div>
+
+        <p class="text-muted-custom mb-3">
           <i class="bi bi-lightbulb-fill text-gold me-2"></i>
-          What Will You Experience?
-        </h5>
+          Learn practical skills, build real applications and gain confidence.
+          Our focus is on knowledge, not just certificates.
+        </p>
 
-        <div class="trainer-learning-list">
-          <div><i class="bi bi-check-circle-fill"></i> Learn from Basic to Advanced Concepts</div>
-          <div><i class="bi bi-check-circle-fill"></i> Live Coding and Practical Sessions</div>
-          <div><i class="bi bi-check-circle-fill"></i> Improve Logic Building and Problem Solving</div>
-          <div><i class="bi bi-check-circle-fill"></i> Develop Real-World Projects</div>
-          <div><i class="bi bi-check-circle-fill"></i> Get Guidance for Interviews and Career Growth</div>
-        </div>
+        <h6 class="text-gold fw-semibold mb-3">
+          Beginner Today. Skilled Developer Tomorrow!
+        </h6>
 
-        <!-- Technologies -->
-        <h5 class="text-white fw-bold mt-4 mb-3">
-          Core Technologies
-        </h5>
-
-        <div class="trainer-skills">
-          <span><i class="bi bi-code-slash"></i> Java</span>
-          <span><i class="bi bi-gear-fill"></i> Spring Boot</span>
-          <span><i class="bi bi-database-fill"></i> MySQL</span>
-          <span><i class="bi bi-filetype-js"></i> JavaScript</span>
-          <span><i class="bi bi-bootstrap-fill"></i> Bootstrap</span>
-          <span><i class="bi bi-filetype-py"></i> Python</span>
-        </div>
-
-        <!-- Motivation -->
-        <div class="trainer-quote mt-4">
-          <i class="bi bi-quote"></i>
-          <p class="mb-2">
-            Don't worry if you are a beginner. Every professional
-            developer started with their first line of code.
-            Keep learning, keep practicing and never stop improving.
-          </p>
-          <strong>Inspired By Guru • Driven By Knowledge</strong>
-        </div>
-
-        <!-- CTA Buttons -->
-        <div class="d-flex flex-wrap gap-3 mt-4">
-          <a href="#courses" class="btn btn-gold px-4 py-2">
-            <i class="bi bi-book-half me-2"></i>
-            Explore Courses
+        <div class="d-flex flex-wrap gap-2">
+          <a href="#courses" class="btn btn-gold px-4">
+            Explore Courses <i class="bi bi-arrow-right ms-1"></i>
           </a>
 
-          <a href="https://wa.me/917350059415?text=Hello%20KRIYASH%20TECHNOLOGIES,%20I%20want%20to%20know%20about%20IT%20courses."
-             target="_blank"
-             rel="noopener"
-             class="btn btn-outline-light px-4 py-2">
-            <i class="bi bi-whatsapp me-2"></i>
-            Talk to Trainer
+          <a href="https://wa.me/917350059415?text=Hello%2C%20I%20want%20to%20join%20KRIYASH%20Technologies."
+             target="_blank" rel="noopener"
+             class="btn btn-outline-light px-4">
+            <i class="bi bi-whatsapp me-1"></i> Join Now
           </a>
         </div>
 
