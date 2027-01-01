@@ -4899,51 +4899,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Enquiry Button Click
-    enquiryButtons.forEach(function (button) {
-
-        button.addEventListener("click", function () {
-
-            const courseName = button.dataset.course;
-
-            // Highlight selected card
-            const selectedCard = button.closest(".course-card");
-
-            document.querySelectorAll(".course-card").forEach(function (card) {
-                card.classList.remove("course-selected");
-            });
-
-            selectedCard.classList.add("course-selected");
-
-            // Display happy message
-            showMessage(
-                "😊🎉 Great Choice! " + courseName +
-                " | Let's Learn, Code & Build!"
-            );
-
-            // WhatsApp Details
-            const phoneNumber = "917350059415";
-
-            const message =
-                "Hello KRIYASH TECHNOLOGIES! 😊\n\n" +
-                "I am interested in the " + courseName + " course.\n\n" +
-                "Please share the course details, fees and syllabus.\n\n" +
-                "Thank you!";
-
-            const whatsappURL =
-                "https://wa.me/" + phoneNumber +
-                "?text=" + encodeURIComponent(message);
-
-            // Open WhatsApp
-            window.open(whatsappURL, "_blank", "noopener,noreferrer");
-
-        });
-
-    });
-
-});
-
-
+    
 
 </script>
 </body>
