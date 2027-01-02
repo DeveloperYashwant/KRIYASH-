@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Full Stack Development Syllabus | KRIYASH Technologies</title>
+  <meta name="description" content="Complete Java Full Stack Development syllabus at KRIYASH Technologies covering Core Java, OOP, HTML, CSS, JavaScript, Bootstrap, JDBC, MySQL, Servlets, JSP, Spring, Spring Boot, REST APIs, Hibernate, Git and projects.">
+  <meta name="keywords" content="Java Full Stack Course, Java Training, Spring Boot Course, Java Developer, Hibernate, REST API, KRIYASH Technologies">
+  <meta name="theme-color" content="#07101f">
+  <link rel="canonical" href="https://kriyashtechnologies.netlify.app/java-full-stack-syllabus.html">
+  <link rel="icon" type="image/webp" href="/kriyash_assets/kriyash-logo.webp">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root{--bg:#050b18;--panel:#0b1730;--panel2:#10213d;--blue:#27b7ff;--gold:#f5bd4f;--muted:#aab8d0;--white:#f6f8ff}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{text-decoration:none}
+    .navbar{background:rgba(5,11,24,.95);backdrop-filter:blur(16px);border-bottom:1px solid #ffffff15}
+    .navbar-brand{display:inline-flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1.2px;color:#fff!important}
+    .navbar-logo{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff;padding:3px}
+    .brand-dot,.gold{color:var(--gold)}
+    .navbar-brand-text{display:flex;flex-direction:column;line-height:1.05}
+    .navbar-brand-text small{font-size:.58rem;letter-spacing:2px;color:var(--gold);font-weight:800;margin-top:4px}
+    .btn-gold{background:linear-gradient(120deg,#f7d17b,#e8a92e);color:#111827;border:0;font-weight:800;border-radius:999px;padding:12px 22px}
+    .btn-gold:hover{background:linear-gradient(120deg,#ffe09a,#f0b83f);color:#111827}
+    .hero{padding:145px 0 75px;background:radial-gradient(ellipse at 78% 35%,#0b3c6b77,transparent 45%),linear-gradient(135deg,#050b18,#07142a 65%,#06101f)}
+    .eyebrow,.section-kicker{color:var(--blue);text-transform:uppercase;letter-spacing:2.5px;font-size:.78rem;font-weight:800}
+    .hero h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.08;font-weight:900}
+    .gradient-text{background:linear-gradient(90deg,#fff,#f5c35c 55%,#54c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .muted{color:var(--muted)}
+    .info-card,.module-card{background:linear-gradient(145deg,#10203bdb,#091326ee);border:1px solid #ffffff20;border-radius:18px}
+    .info-stat{padding:18px 8px}
+    .info-stat strong{display:block;color:var(--gold);font-size:1.55rem}
+    .module-card{margin-bottom:16px;overflow:hidden}
+    .module-card summary{cursor:pointer;list-style:none;padding:21px 24px;font-weight:800;color:#fff;display:flex;align-items:center;gap:14px}
+    .module-card summary::-webkit-details-marker{display:none}
+    .module-card summary:after{content:"+";margin-left:auto;color:var(--gold);font-size:1.5rem}
+    .module-card[open] summary:after{content:"−"}
+    .module-card summary:hover,.module-card[open] summary{background:#102342;color:#8bdcff}
+    .module-number{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#27b7ff18;color:var(--gold)}
+    .module-content{padding:5px 28px 25px 80px}
+    .module-content li{color:#c4d1e5;padding:6px 0;line-height:1.55}
+    .module-content h3{font-size:1rem;color:var(--gold);font-weight:800;margin:15px 0 8px}
+    .project-note{border-left:3px solid var(--blue);background:#27b7ff12;padding:13px 16px;border-radius:8px;color:#d8eaff;margin-top:15px}
+    .tag{display:inline-block;border:1px solid #27b7ff55;background:#27b7ff12;color:#bdeaff;border-radius:30px;padding:7px 12px;margin:4px;font-size:.85rem}
+    .cta{background:radial-gradient(ellipse at 20% 0%,#124e7b88,transparent 55%),linear-gradient(120deg,#0c1b35,#101c33);border:1px solid #2aaeff55;border-radius:24px;padding:38px}
+    .site-footer{background:#030b18;padding:35px 0 20px;border-top:1px solid #00aeff4d;color:#aabbd0}
+    @media(max-width:767px){.hero{padding:120px 0 55px}.module-card summary{padding:17px 15px;font-size:.95rem}.module-content{padding:5px 18px 22px 24px}.cta{padding:25px}}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html" aria-label="KRIYASH Technologies home">
+      <img src="/kriyash_assets/kriyash-logo.webp" class="navbar-logo" alt="KRIYASH Technologies logo" onerror="this.style.display='none'">
+      <span class="navbar-brand-text"><strong>KRIYASH<span class="brand-dot">.</span></strong><small>TECHNOLOGIES</small></span>
+    </a>
+    <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="bi bi-arrow-left"></i> Back to Home</a>
+  </div>
+</nav>
+
+<header class="hero text-center">
+  <div class="container">
+    <div class="eyebrow mb-3"><i class="bi bi-stars"></i> Practical Full Stack Training</div>
+    <h1>Java Full Stack <span class="gradient-text">Development</span></h1>
+    <h4 class="gold mt-3">Core Java • HTML • CSS • JavaScript • JDBC • MySQL • Spring Boot</h4>
+    <p class="muted mx-auto mt-3" style="max-width:800px">Learn Java programming from fundamentals to professional web application development. Build responsive frontend interfaces, create secure backend services, connect databases and develop complete full stack projects.</p>
+    <a href="#syllabus" class="btn btn-gold mt-3">Explore Complete Syllabus <i class="bi bi-arrow-down"></i></a>
+  </div>
+</header>
+
+<main>
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4"><div class="section-kicker">Course Overview</div><h2 class="fw-bold mt-2">What You Will <span class="gold">Learn</span></h2></div>
+    <div class="info-card p-4 p-lg-5">
+      <p class="muted mb-4">This practical learning path covers Core Java, object-oriented programming, frontend development, SQL and JDBC, Java web technologies, Spring Boot, REST API development, ORM, testing and deployment. Students practise each concept through coding exercises, assignments and guided projects.</p>
+      <div class="row text-center g-2">
+        <div class="col-6 col-md-3 info-stat"><strong>12</strong><span class="muted small">Learning Modules</span></div>
+        <div class="col-6 col-md-3 info-stat"><strong>Full Stack</strong><span class="muted small">Frontend + Backend</span></div>
+        <div class="col-6 col-md-3 info-stat"><strong>CRUD</strong><span class="muted small">Database Practice</span></div>
+        <div class="col-6 col-md-3 info-stat"><strong>Projects</strong><span class="muted small">Practical Learning</span></div>
+      </div>
+      <div class="text-center mt-3">
+        <span class="tag">Beginner to Advanced</span><span class="tag">Live Coding</span><span class="tag">Assignments</span><span class="tag">Real-World Projects</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="syllabus" class="pt-3 pb-5">
+  <div class="container">
+    <div class="text-center mb-5"><div class="section-kicker">Step-by-Step Learning Path</div><h2 class="fw-bold mt-2">Complete Course <span class="gold">Syllabus</span></h2><p class="muted">Select a module to view its detailed topics and practical work.</p></div>
+
+    <details class="module-card" open>
+      <summary><span class="module-number">01</span><span>Java Introduction &amp; Programming Fundamentals</span></summary>
+      <div class="module-content">
+        <h3>Java Environment &amp; Basics</h3>
+        <ul>
+          <li>Introduction to Java, features, applications and Java platform</li><li>JDK, JRE and JVM; Java installation and environment setup</li>
+          <li>Compilation and execution of Java programs; bytecode and platform independence</li><li>First Java program, class structure, main() method and comments</li>
+          <li>Identifiers, keywords, variables, constants and data types</li><li>Primitive and non-primitive data types; type casting and type conversion</li>
+        </ul>
+        <h3>Operators &amp; Control Statements</h3>
+        <ul>
+          <li>Arithmetic, relational, logical, assignment, unary and bitwise operators</li><li>Operator precedence and type promotion</li>
+          <li>if, if-else, nested if, else-if ladder and switch</li><li>for, while, do-while loops; break and continue</li>
+          <li>Nested loops and pattern programming</li><li>Command-line arguments and user input using Scanner</li>
+        </ul>
+        <div class="project-note"><strong>Practical Programs:</strong> Calculator, even/odd, prime number, factorial, Fibonacci series, palindrome, Armstrong number, patterns and menu-driven applications.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">02</span><span>Object-Oriented Programming (OOP) in Java</span></summary>
+      <div class="module-content">
+        <h3>Classes, Objects &amp; Methods</h3>
+        <ul>
+          <li>OOP concepts and advantages</li><li>Class, object, fields, methods and object creation</li>
+          <li>Constructors: default, parameterized and constructor overloading</li><li>this keyword, static keyword and final keyword</li>
+          <li>Method overloading and passing objects to methods</li>
+        </ul>
+        <h3>Four Pillars of OOP</h3>
+        <ul>
+          <li>Encapsulation and data hiding</li><li>Inheritance: single, multilevel and hierarchical inheritance</li>
+          <li>super keyword and method overriding</li><li>Polymorphism: compile-time and runtime</li>
+          <li>Abstraction using abstract classes and interfaces</li><li>Packages, access modifiers and code reusability</li>
+        </ul>
+        <h3>Additional Concepts</h3>
+        <ul>
+          <li>Association, aggregation and composition (introduction)</li><li>Wrapper classes, autoboxing and unboxing</li>
+          <li>String, StringBuilder and StringBuffer</li><li>Arrays, multidimensional arrays and varargs</li>
+        </ul>
+        <div class="project-note"><strong>Practical Project:</strong> Create an ATM / Banking Management program demonstrating class, object, encapsulation, inheritance, polymorphism and abstraction.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">03</span><span>Core Java Advanced Concepts &amp; Collections</span></summary>
+      <div class="module-content">
+        <h3>Exception Handling</h3>
+        <ul>
+          <li>Errors and exceptions; checked and unchecked exceptions</li><li>try, catch, finally, throw and throws</li>
+          <li>Multiple catch blocks and nested try blocks</li><li>Creating user-defined exceptions</li>
+        </ul>
+        <h3>Collections Framework</h3>
+        <ul>
+          <li>Collection hierarchy and Generics</li><li>List: ArrayList and LinkedList</li>
+          <li>Set: HashSet, LinkedHashSet and TreeSet</li><li>Queue and PriorityQueue</li>
+          <li>Map: HashMap, LinkedHashMap and TreeMap</li><li>Iterator, ListIterator, Comparator and Comparable</li>
+        </ul>
+        <h3>Multithreading &amp; Java Utilities</h3>
+        <ul>
+          <li>Thread life cycle and creating threads using Thread and Runnable</li><li>Thread methods, synchronization and race-condition basics</li>
+          <li>File handling and Java I/O streams</li><li>Serialization and deserialization</li>
+          <li>Date and Time API; Lambda expressions and functional interfaces</li><li>Stream API: filter, map, sorted and collect</li>
+        </ul>
+        <div class="project-note"><strong>Practical Task:</strong> Build an employee record manager using Collections, file handling and exception handling.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">04</span><span>Frontend Development: HTML5, CSS3 &amp; Bootstrap</span></summary>
+      <div class="module-content">
+        <h3>HTML5</h3>
+        <ul>
+          <li>HTML document structure, elements, attributes and semantic tags</li><li>Headings, paragraphs, formatting, links and images</li>
+          <li>Ordered, unordered and description lists</li><li>Tables, forms, input types and form validation</li>
+          <li>Audio, video and iframe basics</li>
+        </ul>
+        <h3>CSS3 &amp; Responsive Design</h3>
+        <ul>
+          <li>CSS syntax, selectors, colors, backgrounds and typography</li><li>Box model, margin, padding, border and display properties</li>
+          <li>Positioning, Flexbox and CSS Grid</li><li>Pseudo-classes, transitions, transforms and animations</li>
+          <li>Media queries and responsive layouts</li>
+        </ul>
+        <h3>Bootstrap 5</h3>
+        <ul>
+          <li>Containers, grid system, breakpoints and utility classes</li><li>Navbar, buttons, cards, forms, tables and modals</li>
+          <li>Responsive page layouts and Bootstrap Icons</li>
+        </ul>
+        <div class="project-note"><strong>Practical Project:</strong> Design a responsive portfolio website with Home, About, Skills, Projects and Contact sections.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">05</span><span>JavaScript &amp; Frontend Interactivity</span></summary>
+      <div class="module-content">
+        <h3>JavaScript Fundamentals</h3>
+        <ul>
+          <li>JavaScript introduction and adding scripts to HTML</li><li>Variables: let, const and var; data types and operators</li>
+          <li>Conditions, loops, functions, arrays and objects</li><li>String and array methods, scope and arrow functions</li>
+        </ul>
+        <h3>DOM &amp; Browser Programming</h3>
+        <ul>
+          <li>DOM selection and manipulation</li><li>Events, event listeners and form validation</li>
+          <li>JSON, localStorage and sessionStorage</li><li>Promises, async/await and Fetch API</li>
+          <li>Calling backend REST APIs and displaying JSON responses</li>
+        </ul>
+        <div class="project-note"><strong>Practical Task:</strong> Create a responsive registration form with validation and a dashboard that consumes sample API data.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">06</span><span>Database Management: SQL &amp; MySQL</span></summary>
+      <div class="module-content">
+        <h3>Database Fundamentals</h3>
+        <ul>
+          <li>DBMS, RDBMS, database, tables, rows and columns</li><li>Installing MySQL and using MySQL Workbench / command line</li>
+          <li>Creating databases and tables; SQL data types and constraints</li><li>Primary key, foreign key, unique, not null and default constraints</li>
+        </ul>
+        <h3>SQL Queries</h3>
+        <ul>
+          <li>INSERT, SELECT, UPDATE and DELETE</li><li>WHERE, ORDER BY, GROUP BY and HAVING</li>
+          <li>Aggregate functions: COUNT, SUM, AVG, MIN and MAX</li><li>LIKE, IN, BETWEEN and DISTINCT</li>
+          <li>Joins: INNER, LEFT, RIGHT and self join (concept)</li><li>Subqueries, relationships and normalization basics</li>
+          <li>Indexes, views and transactions</li>
+        </ul>
+        <div class="project-note"><strong>Practical Task:</strong> Design a College Management database with Student, Course, Faculty and Fees tables and perform SQL CRUD operations.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">07</span><span>JDBC &amp; Java Database Connectivity</span></summary>
+      <div class="module-content">
+        <h3>JDBC Fundamentals</h3>
+        <ul>
+          <li>What is JDBC? JDBC architecture and driver types (overview)</li><li>JDBC workflow and MySQL Connector/J configuration</li>
+          <li>Driver loading, Connection, Statement and PreparedStatement</li><li>ResultSet and processing database records</li>
+          <li>Executing SQL queries and handling SQLException</li>
+        </ul>
+        <h3>Database CRUD &amp; Transactions</h3>
+        <ul>
+          <li>Insert, display, update and delete operations</li><li>PreparedStatement parameters and safe query practices</li>
+          <li>CallableStatement and stored procedure basics</li><li>Transaction management: commit, rollback and auto-commit</li>
+          <li>DAO pattern and separating database logic</li>
+        </ul>
+        <div class="project-note"><strong>Practical Project:</strong> Build an Employee Management System using Java, JDBC and MySQL with complete CRUD operations.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">08</span><span>Java Web Development: Servlets, JSP &amp; Tomcat</span></summary>
+      <div class="module-content">
+        <h3>Servlet Technology</h3>
+        <ul>
+          <li>Introduction to web applications and client-server architecture</li><li>Servlet architecture and lifecycle: init(), service() and destroy()</li>
+          <li>GenericServlet and HttpServlet</li><li>HTTP request and response; doGet() and doPost()</li>
+          <li>Request parameters, attributes and response handling</li><li>Servlet mapping using annotations and web.xml</li>
+          <li>RequestDispatcher: forward() and include(); sendRedirect()</li>
+          <li>ServletContext, ServletConfig and servlet collaboration</li>
+        </ul>
+        <h3>Session Management &amp; JSP</h3>
+        <ul>
+          <li>Cookies, HttpSession and URL rewriting</li><li>JSP introduction, architecture and lifecycle</li>
+          <li>JSP directives, declarations, scriptlets and expressions</li><li>JSP implicit objects and Expression Language (EL)</li>
+          <li>JSTL basics, include directive and action tags</li><li>JSP with Servlet and JDBC using MVC structure</li>
+          <li>Apache Tomcat setup, deployment and application troubleshooting</li>
+        </ul>
+        <div class="project-note"><strong>Practical Project:</strong> Develop a Login, Registration and Employee CRUD web application using Servlet, JSP, JDBC and MySQL.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">09</span><span>Spring Framework &amp; Spring Boot</span></summary>
+      <div class="module-content">
+        <h3>Spring Core</h3>
+        <ul>
+          <li>Introduction to Spring Framework and its features</li><li>Inversion of Control (IoC) and Dependency Injection (DI)</li>
+          <li>Spring beans, bean scopes and bean lifecycle (overview)</li><li>Configuration using annotations and Java-based configuration</li>
+          <li>Component scanning and stereotype annotations</li>
+        </ul>
+        <h3>Spring Boot Application Development</h3>
+        <ul>
+          <li>Spring Boot introduction, advantages and project setup using Spring Initializr</li><li>Project structure, Maven basics and pom.xml dependencies</li>
+          <li>application.properties / application.yml configuration</li><li>Creating REST controllers and request mappings</li>
+          <li>@RestController, @RequestMapping, @GetMapping, @PostMapping, @PutMapping and @DeleteMapping</li>
+          <li>Path variables, request parameters and request body</li><li>Service layer, repository layer and DTO introduction</li>
+          <li>Dependency injection using constructor injection</li><li>Exception handling and validation</li>
+        </ul>
+        <div class="project-note"><strong>Practical Project:</strong> Create a Spring Boot Employee REST API with layered architecture and complete CRUD endpoints.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">10</span><span>Hibernate, JPA &amp; Spring Data JPA</span></summary>
+      <div class="module-content">
+        <h3>ORM Fundamentals</h3>
+        <ul>
+          <li>What is ORM? JDBC vs ORM; Hibernate introduction</li><li>JPA concepts, entities and persistence context</li>
+          <li>Entity mapping and annotations: @Entity, @Table, @Id and @GeneratedValue</li>
+          <li>Column mapping and entity lifecycle overview</li>
+        </ul>
+        <h3>Relationships &amp; Repository Operations</h3>
+        <ul>
+          <li>One-to-One, One-to-Many, Many-to-One and Many-to-Many mapping</li><li>Spring Data JPA repositories and JpaRepository</li>
+          <li>Save, find, update and delete operations</li><li>Derived query methods and custom query basics</li>
+          <li>Pagination and sorting</li><li>Database configuration and MySQL integration</li>
+        </ul>
+        <div class="project-note"><strong>Practical Task:</strong> Connect a Spring Boot application to MySQL using Spring Data JPA and implement relational CRUD operations.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">11</span><span>REST API Security, Testing &amp; Developer Tools</span></summary>
+      <div class="module-content">
+        <h3>REST API Development</h3>
+        <ul>
+          <li>REST principles, HTTP methods, status codes and JSON</li><li>Request and response DTOs</li>
+          <li>Validation using Bean Validation annotations</li><li>Global exception handling with @ControllerAdvice</li>
+          <li>Pagination, sorting, filtering and API documentation overview</li>
+        </ul>
+        <h3>Security &amp; Testing</h3>
+        <ul>
+          <li>Authentication vs authorization</li><li>Spring Security fundamentals and password hashing</li>
+          <li>Role-based access control and endpoint protection</li><li>JWT authentication concepts and token-based request flow</li>
+          <li>Unit testing with JUnit and Mockito fundamentals</li><li>Testing REST APIs using Postman</li>
+        </ul>
+        <h3>Tools &amp; Workflow</h3>
+        <ul>
+          <li>Git and GitHub: init, add, commit, push, pull and clone</li><li>Maven build lifecycle and dependency management</li>
+          <li>Debugging, logging and application configuration</li><li>Environment variables and secrets management</li>
+        </ul>
+        <div class="project-note"><strong>Practical Task:</strong> Secure selected Employee API endpoints with role-based access and test success and failure cases using Postman.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">12</span><span>Full Stack Integration, Deployment &amp; Capstone Projects</span></summary>
+      <div class="module-content">
+        <h3>Frontend + Backend Integration</h3>
+        <ul>
+          <li>Connecting HTML, CSS, Bootstrap and JavaScript frontend with Spring Boot backend</li><li>Consuming REST APIs using Fetch API</li>
+          <li>Sending JSON requests and displaying API responses</li><li>Handling validation errors, loading states and API failures</li>
+          <li>Cross-Origin Resource Sharing (CORS) basics</li><li>Complete frontend, backend and database integration</li>
+        </ul>
+        <h3>Deployment Basics</h3>
+        <ul>
+          <li>Development vs production configuration</li><li>Building executable JAR files using Maven</li>
+          <li>Production database configuration and environment variables</li><li>Deploying backend and frontend to suitable hosting platforms</li>
+          <li>Application logs, troubleshooting and live testing</li>
+        </ul>
+        <h3>Suggested Capstone Projects</h3>
+        <ul>
+          <li>Student Management System</li><li>Employee Management &amp; Attendance System</li>
+          <li>Online Course / Learning Management System</li><li>Inventory and Billing Management System</li>
+          <li>Job Portal with Admin and Candidate Roles</li><li>Online Appointment Booking System</li>
+          <li>E-commerce Application with Product, Cart and Order Management</li>
+        </ul>
+        <h3>Interview &amp; Career Preparation</h3>
+        <ul>
+          <li>Core Java, OOP, Collections, SQL, JDBC and Spring Boot interview questions</li><li>Logical coding problems and practical coding tests</li>
+          <li>Project explanation, architecture and code walkthrough</li><li>GitHub profile, README and portfolio preparation</li>
+          <li>Resume guidance and mock technical interview</li>
+        </ul>
+        <div class="project-note"><strong>Final Outcome:</strong> Complete and present at least one end-to-end Java Full Stack application with frontend, Spring Boot backend, database, source code, documentation and a live demo where deployment is available.</div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="pb-5">
+  <div class="container">
+    <div class="info-card p-4 p-lg-5 mb-4">
+      <div class="section-kicker text-center">Technology Stack</div>
+      <h2 class="fw-bold text-center mt-2 mb-4">Tools &amp; <span class="gold">Technologies</span></h2>
+      <div class="text-center">
+        <span class="tag">Core Java</span><span class="tag">JDBC</span><span class="tag">Servlets</span><span class="tag">JSP</span>
+        <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Bootstrap 5</span>
+        <span class="tag">MySQL</span><span class="tag">Spring</span><span class="tag">Spring Boot</span><span class="tag">Hibernate</span>
+        <span class="tag">JPA</span><span class="tag">REST API</span><span class="tag">Maven</span><span class="tag">Git &amp; GitHub</span><span class="tag">Postman</span>
+      </div>
+      <p class="muted text-center small mt-3 mb-0">React.js, Microservices, Docker, cloud platforms and CI/CD can be included as optional advanced extensions depending on batch duration and learning goals.</p>
+    </div>
+    <div class="cta text-center">
+      <div class="section-kicker">Admissions &amp; Enquiries</div>
+      <h2 class="fw-bold mt-2">Ready to Start Learning <span class="gold">Java Full Stack Development?</span></h2>
+      <p class="muted mt-3">Contact KRIYASH Technologies for course fees, batch details, schedule and admission enquiries.</p>
+      <a class="btn btn-success btn-lg rounded-pill px-4 mt-2" href="https://wa.me/917350059415?text=Hello%20KRIYASH%20Technologies%2C%20I%20am%20interested%20in%20the%20Java%20Full%20Stack%20Development%20course.%20Please%20share%20the%20complete%20syllabus%2C%20fees%20and%20batch%20details." target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp me-2"></i>Enquire on WhatsApp</a>
+      <div class="mt-3"><a href="tel:+917350059415" class="text-white">7350059415</a><span class="muted mx-2">|</span><a href="tel:+917208921898" class="text-white">7208921898</a></div>
+      <div class="mt-4"><a href="index.html" class="muted"><i class="bi bi-arrow-left"></i> Back to KRIYASH Homepage</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer text-center">
+  <div class="container">
+    <div class="fw-bold text-white fs-5">KRIYASH <span class="gold">TECHNOLOGIES</span></div>
+    <div class="small mt-1">Learn • Code • Build</div>
+    <div class="small mt-2">Inspired By Guru • Driven By Knowledge</div>
+    <hr class="border-secondary my-3">
+    <small>© <span id="year"></span> KRIYASH Technologies. All rights reserved.</small>
+  </div>
+</footer>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
