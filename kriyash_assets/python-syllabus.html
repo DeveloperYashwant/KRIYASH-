@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Full Stack Development Syllabus | KRIYASH Technologies</title>
+  <meta name="description" content="Complete Python Full Stack Development syllabus at KRIYASH Technologies covering Core Python, HTML, CSS, JavaScript, Bootstrap, Django, REST APIs, MySQL, Git, deployment and real-world projects.">
+  <meta name="keywords" content="Python Full Stack Course, Python Training, Django Course, Python Developer, Django REST Framework, KRIYASH Technologies">
+  <meta name="theme-color" content="#07101f">
+  <link rel="canonical" href="https://kriyashtechnologies.netlify.app/python-full-stack-syllabus.html">
+  <link rel="icon" type="image/webp" href="/kriyash_assets/kriyash-logo.webp">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root{--bg:#050b18;--panel:#0b1730;--panel2:#10213d;--blue:#27b7ff;--gold:#f5bd4f;--muted:#aab8d0;--white:#f6f8ff}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{text-decoration:none}
+    .navbar{background:rgba(5,11,24,.95);backdrop-filter:blur(16px);border-bottom:1px solid #ffffff15}
+    .navbar-brand{display:inline-flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1.2px;color:#fff!important}
+    .navbar-logo{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff;padding:3px}
+    .brand-dot,.gold{color:var(--gold)}
+    .navbar-brand-text{display:flex;flex-direction:column;line-height:1.05}
+    .navbar-brand-text small{font-size:.58rem;letter-spacing:2px;color:var(--gold);font-weight:800;margin-top:4px}
+    .btn-gold{background:linear-gradient(120deg,#f7d17b,#e8a92e);color:#111827;border:0;font-weight:800;border-radius:999px;padding:12px 22px}
+    .btn-gold:hover{background:linear-gradient(120deg,#ffe09a,#f0b83f);color:#111827}
+    .hero{padding:145px 0 75px;background:radial-gradient(ellipse at 78% 35%,#0b3c6b77,transparent 45%),linear-gradient(135deg,#050b18,#07142a 65%,#06101f)}
+    .eyebrow,.section-kicker{color:var(--blue);text-transform:uppercase;letter-spacing:2.5px;font-size:.78rem;font-weight:800}
+    .hero h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.08;font-weight:900}
+    .gradient-text{background:linear-gradient(90deg,#fff,#f5c35c 55%,#54c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .muted{color:var(--muted)}
+    .info-card,.module-card{background:linear-gradient(145deg,#10203bdb,#091326ee);border:1px solid #ffffff20;border-radius:18px}
+    .info-stat{padding:18px 8px}
+    .info-stat strong{display:block;color:var(--gold);font-size:1.55rem}
+    .module-card{margin-bottom:16px;overflow:hidden}
+    .module-card summary{cursor:pointer;list-style:none;padding:21px 24px;font-weight:800;color:#fff;display:flex;align-items:center;gap:14px}
+    .module-card summary::-webkit-details-marker{display:none}
+    .module-card summary:after{content:"+";margin-left:auto;color:var(--gold);font-size:1.5rem}
+    .module-card[open] summary:after{content:"−"}
+    .module-card summary:hover,.module-card[open] summary{background:#102342;color:#8bdcff}
+    .module-number{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#27b7ff18;color:var(--gold)}
+    .module-content{padding:5px 28px 25px 80px}
+    .module-content li{color:#c4d1e5;padding:6px 0;line-height:1.55}
+    .module-content h3{font-size:1rem;color:var(--gold);font-weight:800;margin:15px 0 8px}
+    .project-note{border-left:3px solid var(--blue);background:#27b7ff12;padding:13px 16px;border-radius:8px;color:#d8eaff;margin-top:15px}
+    .tag{display:inline-block;border:1px solid #27b7ff55;background:#27b7ff12;color:#bdeaff;border-radius:30px;padding:7px 12px;margin:4px;font-size:.85rem}
+    .cta{background:radial-gradient(ellipse at 20% 0%,#124e7b88,transparent 55%),linear-gradient(120deg,#0c1b35,#101c33);border:1px solid #2aaeff55;border-radius:24px;padding:38px}
+    .site-footer{background:#030b18;padding:35px 0 20px;border-top:1px solid #00aeff4d;color:#aabbd0}
+    @media(max-width:767px){.hero{padding:120px 0 55px}.module-card summary{padding:17px 15px;font-size:.95rem}.module-content{padding:5px 18px 22px 24px}.cta{padding:25px}}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html" aria-label="KRIYASH Technologies home">
+      <img src="/kriyash_assets/kriyash-logo.webp" class="navbar-logo" alt="KRIYASH Technologies logo" onerror="this.style.display='none'">
+      <span class="navbar-brand-text"><strong>KRIYASH<span class="brand-dot">.</span></strong><small>TECHNOLOGIES</small></span>
+    </a>
+    <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="bi bi-arrow-left"></i> Back to Home</a>
+  </div>
+</nav>
+
+<header class="hero text-center">
+  <div class="container">
+    <div class="eyebrow mb-3"><i class="bi bi-stars"></i> Practical Full Stack Training</div>
+    <h1>Python Full Stack <span class="gradient-text">Development</span></h1>
+    <h4 class="gold mt-3">Python • Django • HTML • CSS • JavaScript • MySQL • REST API</h4>
+    <p class="muted mx-auto mt-3" style="max-width:790px">Start with programming fundamentals and gradually learn frontend, backend, database integration, API development and deployment. Build complete, database-driven web applications through hands-on practice.</p>
+    <a href="#syllabus" class="btn btn-gold mt-3">Explore Complete Syllabus <i class="bi bi-arrow-down"></i></a>
+  </div>
+</header>
+
+<main>
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4"><div class="section-kicker">Course Overview</div><h2 class="fw-bold mt-2">What You Will <span class="gold">Learn</span></h2></div>
+    <div class="info-card p-4 p-lg-5">
+      <p class="muted mb-4">This structured, project-oriented course takes learners from Core Python to full stack web development. Students practise problem-solving, object-oriented programming, responsive UI development, Django backend development, SQL database operations, REST APIs, testing and deployment.</p>
+      <div class="row text-center g-2">
+        <div class="col-6 col-md-3 info-stat"><strong>10</strong><span class="muted small">Learning Modules</span></div>
+        <div class="col-6 col-md-3 info-stat"><strong>Full Stack</strong><span class="muted small">Frontend + Backend</span></div>
+        <div class="col-6 col-md-3 info-stat"><strong>CRUD</strong><span class="muted small">Database Practice</span></div>
+        <div class="col-6 col-md-3 info-stat"><strong>Projects</strong><span class="muted small">Practical Learning</span></div>
+      </div>
+      <div class="text-center mt-3">
+        <span class="tag">Beginner to Advanced</span><span class="tag">Live Coding</span><span class="tag">Assignments</span><span class="tag">Real-World Projects</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="syllabus" class="pt-3 pb-5">
+  <div class="container">
+    <div class="text-center mb-5"><div class="section-kicker">Step-by-Step Learning Path</div><h2 class="fw-bold mt-2">Complete Course <span class="gold">Syllabus</span></h2><p class="muted">Select a module to view its detailed topics and practical work.</p></div>
+
+    <details class="module-card" open>
+      <summary><span class="module-number">01</span><span>Programming Foundations &amp; Core Python</span></summary>
+      <div class="module-content">
+        <h3>Python Introduction</h3>
+        <ul>
+          <li>What is Python? Features, applications and career use cases</li><li>Installing Python, VS Code / PyCharm and Python interpreter</li>
+          <li>Running Python programs, interactive mode and script mode</li><li>Python syntax, indentation, comments and documentation strings</li>
+        </ul>
+        <h3>Core Programming Concepts</h3>
+        <ul>
+          <li>Variables, constants, keywords and identifiers</li><li>Data types: int, float, complex, bool, str, list, tuple, set and dict</li>
+          <li>Type checking, type casting and input/output</li><li>Operators: arithmetic, assignment, comparison, logical, identity and membership</li>
+          <li>Conditional statements: if, if-else, elif and nested if</li><li>Loops: for, while, range(), break, continue and pass</li>
+          <li>Nested loops and pattern programs</li>
+        </ul>
+        <h3>Practical Programs</h3>
+        <ul>
+          <li>Calculator, odd/even, prime number and factorial</li><li>Multiplication table, number guessing and pattern programs</li>
+          <li>Simple bill generator and student marks/grade calculator</li>
+        </ul>
+        <div class="project-note"><strong>Learning Outcome:</strong> Understand Python syntax and write basic programs using variables, conditions and loops.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">02</span><span>Python Data Structures, Functions &amp; Problem Solving</span></summary>
+      <div class="module-content">
+        <h3>Built-in Data Structures</h3>
+        <ul>
+          <li>String operations, indexing, slicing and string methods</li><li>Lists: create, access, update, insert, remove, sort and nested lists</li>
+          <li>Tuples: packing, unpacking and tuple methods</li><li>Sets: add, remove, union, intersection, difference and symmetric difference</li>
+          <li>Dictionaries: keys, values, items, update, delete and nested dictionaries</li>
+          <li>List, set and dictionary comprehensions</li>
+        </ul>
+        <h3>Functions</h3>
+        <ul>
+          <li>Defining and calling functions; parameters and return values</li><li>Positional, keyword, default and variable-length arguments (*args, **kwargs)</li>
+          <li>Local and global scope; lambda functions</li><li>Recursive functions and higher-order functions</li>
+          <li>map(), filter(), reduce(), enumerate() and zip()</li>
+        </ul>
+        <h3>Problem-Solving Practice</h3>
+        <ul>
+          <li>Find duplicate values, count word frequency and sort records</li><li>Student result management using lists and dictionaries</li>
+          <li>Inventory and shopping-cart operations using collections</li>
+        </ul>
+        <div class="project-note"><strong>Practical Task:</strong> Build a menu-driven Student Management System using functions, lists and dictionaries.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">03</span><span>Object-Oriented Programming (OOP) &amp; Advanced Python</span></summary>
+      <div class="module-content">
+        <h3>OOP Concepts</h3>
+        <ul>
+          <li>Introduction to object-oriented programming</li><li>Classes, objects, attributes and methods</li>
+          <li>Constructors (__init__) and self keyword</li><li>Instance, class and static methods</li>
+          <li>Encapsulation, inheritance, polymorphism and abstraction</li><li>Method overriding, super() and multiple inheritance</li>
+          <li>Properties, access conventions and reusable class design</li>
+        </ul>
+        <h3>Advanced Python Concepts</h3>
+        <ul>
+          <li>Modules, packages, built-in modules and custom modules</li><li> pip and virtual environments (venv)</li>
+          <li>Exception handling: try, except, else, finally and raise</li><li>File handling: read, write, append and working with CSV files</li>
+          <li>JSON data handling and serialization</li><li>Iterators, generators and decorators (introduction)</li>
+          <li>Regular expressions and date/time handling</li><li>Debugging, clean code and basic unit testing</li>
+        </ul>
+        <div class="project-note"><strong>Practical Project:</strong> Create an object-oriented Banking / ATM Management application with account operations and file-based data storage.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">04</span><span>Frontend Development: HTML5, CSS3 &amp; Bootstrap</span></summary>
+      <div class="module-content">
+        <h3>HTML5</h3>
+        <ul>
+          <li>HTML document structure, elements, attributes and semantic tags</li><li>Headings, paragraphs, formatting, links and images</li>
+          <li>Ordered, unordered and description lists</li><li>Tables, forms, input types and form validation</li>
+          <li>Audio, video and iframe basics</li>
+        </ul>
+        <h3>CSS3 &amp; Responsive Design</h3>
+        <ul>
+          <li>CSS syntax, selectors, colors, backgrounds and typography</li><li>Box model, margin, padding, border and display properties</li>
+          <li>Positioning, Flexbox and CSS Grid</li><li>Pseudo-classes, transitions, transforms and animations</li>
+          <li>Media queries and responsive layouts</li>
+        </ul>
+        <h3>Bootstrap 5</h3>
+        <ul>
+          <li>Containers, grid system, breakpoints and utilities</li><li>Navbar, buttons, cards, forms, tables and modals</li>
+          <li>Responsive page layouts and Bootstrap Icons</li>
+        </ul>
+        <div class="project-note"><strong>Practical Project:</strong> Design a responsive personal portfolio website with Home, About, Skills, Projects and Contact sections.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">05</span><span>JavaScript &amp; Frontend Interactivity</span></summary>
+      <div class="module-content">
+        <h3>JavaScript Fundamentals</h3>
+        <ul>
+          <li>Introduction to JavaScript and adding scripts to HTML</li><li>Variables: let, const and var; data types and operators</li>
+          <li>Conditions, loops, functions, arrays and objects</li><li>String and array methods; scope and arrow functions</li>
+        </ul>
+        <h3>Browser Programming</h3>
+        <ul>
+          <li>DOM selection and manipulation</li><li>Events, event listeners and form validation</li>
+          <li>JSON, localStorage and sessionStorage</li><li>Promises, async/await and Fetch API</li>
+          <li>Sending HTTP requests to backend APIs and displaying JSON responses</li>
+        </ul>
+        <div class="project-note"><strong>Practical Task:</strong> Create a dynamic form validation page and a JavaScript dashboard that displays data from an API.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">06</span><span>Database Management: SQL &amp; MySQL</span></summary>
+      <div class="module-content">
+        <h3>Database Fundamentals</h3>
+        <ul>
+          <li>Introduction to DBMS, RDBMS, database, tables, rows and columns</li><li>Installing and using MySQL with MySQL Workbench / command line</li>
+          <li>Creating databases and tables; data types and constraints</li>
+          <li>Primary key, foreign key, unique, not null and default constraints</li>
+        </ul>
+        <h3>SQL Queries</h3>
+        <ul>
+          <li>INSERT, SELECT, UPDATE and DELETE</li><li>WHERE, ORDER BY, GROUP BY and HAVING</li>
+          <li>Aggregate functions: COUNT, SUM, AVG, MIN and MAX</li><li>LIKE, IN, BETWEEN and DISTINCT</li>
+          <li>Joins: INNER, LEFT, RIGHT and self join (concept)</li><li>Subqueries, relationships and database normalization basics</li>
+          <li>Indexes, views and transactions (introduction)</li>
+        </ul>
+        <div class="project-note"><strong>Practical Task:</strong> Design a College Management database with Student, Course, Faculty and Fees tables and perform SQL CRUD operations.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">07</span><span>Backend Development with Python &amp; Django</span></summary>
+      <div class="module-content">
+        <h3>Web Backend Fundamentals</h3>
+        <ul>
+          <li>Client-server architecture and frontend vs backend</li><li>HTTP request and response; GET and POST methods</li>
+          <li>Introduction to web frameworks and Django architecture (MVT)</li><li>Installing Django and creating a virtual environment</li>
+        </ul>
+        <h3>Django Project Development</h3>
+        <ul>
+          <li>Creating Django project and applications</li><li>Understanding settings.py, urls.py, views.py, models.py and manage.py</li>
+          <li>URL routing, function-based views and class-based views (introduction)</li><li>Django templates, template variables, tags and filters</li>
+          <li>Template inheritance and reusable layouts</li><li>Static files: CSS, JavaScript and images</li>
+          <li>Handling GET and POST requests</li>
+        </ul>
+        <h3>Models, ORM &amp; Forms</h3>
+        <ul>
+          <li>Creating models and fields</li><li>Migrations: makemigrations and migrate</li>
+          <li>Django ORM: create, retrieve, update and delete records</li><li>Model relationships: One-to-One, ForeignKey and Many-to-Many</li>
+          <li>Django forms, ModelForms and form validation</li><li>Django Admin panel and model registration</li>
+        </ul>
+        <div class="project-note"><strong>Practical Project:</strong> Develop a Django-based Student Management System with add, view, update, delete and search functionality.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">08</span><span>Django Authentication, Security &amp; REST API Development</span></summary>
+      <div class="module-content">
+        <h3>Authentication &amp; Authorization</h3>
+        <ul>
+          <li>Django User model and user registration</li><li>Login, logout and password management</li>
+          <li>Sessions, authentication and authorization</li><li>Groups, permissions and role-based access</li>
+          <li>Protecting pages and handling invalid form submissions</li><li>CSRF protection, safe password handling and input validation</li>
+        </ul>
+        <h3>REST API with Django REST Framework</h3>
+        <ul>
+          <li>What is an API? REST principles and JSON</li><li>Installing and configuring Django REST Framework</li>
+          <li>Serializers and ModelSerializers</li><li>API views, generic views, viewsets and routers</li>
+          <li>GET, POST, PUT, PATCH and DELETE methods</li><li>API CRUD operations and response status codes</li>
+          <li>Authentication, permissions, pagination and filtering (introduction)</li>
+          <li>Testing APIs using Postman</li>
+        </ul>
+        <div class="project-note"><strong>Practical Project:</strong> Build a secure Login and Registration system and create a Student REST API using Django REST Framework.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">09</span><span>Full Stack Integration, Git, Testing &amp; Deployment</span></summary>
+      <div class="module-content">
+        <h3>Frontend + Backend Integration</h3>
+        <ul>
+          <li>Connecting HTML, CSS, Bootstrap and JavaScript frontend with Django backend</li><li>Submitting forms and displaying database records</li>
+          <li>Calling REST APIs using JavaScript Fetch API</li><li>Handling JSON data, errors and loading states</li>
+          <li>File and image upload basics</li>
+        </ul>
+        <h3>Developer Tools &amp; Quality</h3>
+        <ul>
+          <li>Git and GitHub fundamentals: init, add, commit, push, pull and clone</li><li>Project folder structure, requirements.txt and environment variables</li>
+          <li>Debugging, application logs and basic automated testing</li><li>Using Postman for API testing</li>
+          <li>Security basics: validation, CSRF, SQL injection awareness and secret management</li>
+        </ul>
+        <h3>Deployment Basics</h3>
+        <ul>
+          <li>Development vs production environment</li><li>Static and media file configuration</li>
+          <li>Deployment preparation and allowed hosts</li><li>Deploying a Django application on a suitable hosting platform</li>
+          <li>Database configuration, environment variables and live application testing</li>
+        </ul>
+        <div class="project-note"><strong>Learning Outcome:</strong> Integrate frontend, backend, database and APIs, manage code with Git and publish a working application online.</div>
+      </div>
+    </details>
+
+    <details class="module-card">
+      <summary><span class="module-number">10</span><span>Capstone Projects, Interview Preparation &amp; Career Skills</span></summary>
+      <div class="module-content">
+        <h3>End-to-End Project Development</h3>
+        <ul>
+          <li>Requirement gathering and understanding client needs</li><li>Planning modules, user roles and application workflow</li>
+          <li>Database design, UI planning and backend architecture</li><li>Frontend development, Django backend and MySQL integration</li>
+          <li>Authentication, CRUD, search, filters and reports</li><li>Testing, bug fixing, documentation and deployment</li>
+        </ul>
+        <h3>Suggested Capstone Projects</h3>
+        <ul>
+          <li>Student Management System</li><li>Online Course / Learning Management System</li>
+          <li>Employee Management &amp; Attendance System</li><li>Inventory and Billing Management System</li>
+          <li>Job Portal with User Login and Admin Dashboard</li><li>Online Appointment Booking System</li>
+          <li>E-commerce Website with Product, Cart and Order Management</li>
+        </ul>
+        <h3>Interview &amp; Career Preparation</h3>
+        <ul>
+          <li>Core Python, OOP, SQL, Django and REST API interview questions</li><li>Logical coding problems and practical coding tests</li>
+          <li>Project explanation and code walkthrough</li><li>GitHub profile, README and portfolio preparation</li>
+          <li>Resume guidance and mock technical interview</li>
+        </ul>
+        <div class="project-note"><strong>Final Outcome:</strong> Complete and present at least one end-to-end Python Full Stack project with source code, database, documentation and a live demo where deployment is available.</div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="pb-5">
+  <div class="container">
+    <div class="info-card p-4 p-lg-5 mb-4">
+      <div class="section-kicker text-center">Technology Stack</div>
+      <h2 class="fw-bold text-center mt-2 mb-4">Tools &amp; <span class="gold">Technologies</span></h2>
+      <div class="text-center">
+        <span class="tag">Python</span><span class="tag">VS Code</span><span class="tag">HTML5</span><span class="tag">CSS3</span>
+        <span class="tag">JavaScript</span><span class="tag">Bootstrap 5</span><span class="tag">Django</span><span class="tag">Django REST Framework</span>
+        <span class="tag">MySQL</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Postman</span>
+      </div>
+      <p class="muted text-center small mt-3 mb-0">React.js, Flask / FastAPI, Docker and cloud services can be offered as optional advanced extensions depending on batch duration and learning goals.</p>
+    </div>
+    <div class="cta text-center">
+      <div class="section-kicker">Admissions &amp; Enquiries</div>
+      <h2 class="fw-bold mt-2">Ready to Start Learning <span class="gold">Python Full Stack Development?</span></h2>
+      <p class="muted mt-3">Contact KRIYASH Technologies for course fees, batch details, schedule and admission enquiries.</p>
+      <a class="btn btn-success btn-lg rounded-pill px-4 mt-2" href="https://wa.me/917350059415?text=Hello%20KRIYASH%20Technologies%2C%20I%20am%20interested%20in%20the%20Python%20Full%20Stack%20Development%20course.%20Please%20share%20the%20complete%20syllabus%2C%20fees%20and%20batch%20details." target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp me-2"></i>Enquire on WhatsApp</a>
+      <div class="mt-3"><a href="tel:+917350059415" class="text-white">7350059415</a><span class="muted mx-2">|</span><a href="tel:+917208921898" class="text-white">7208921898</a></div>
+      <div class="mt-4"><a href="index.html" class="muted"><i class="bi bi-arrow-left"></i> Back to KRIYASH Homepage</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer text-center">
+  <div class="container">
+    <div class="fw-bold text-white fs-5">KRIYASH <span class="gold">TECHNOLOGIES</span></div>
+    <div class="small mt-1">Learn • Code • Build</div>
+    <div class="small mt-2">Inspired By Guru • Driven By Knowledge</div>
+    <hr class="border-secondary my-3">
+    <small>© <span id="year"></span> KRIYASH Technologies. All rights reserved.</small>
+  </div>
+</footer>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
